@@ -15,7 +15,7 @@ import { getPillar } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Service Marketplace: fixed-price packages for SMEs",
-  description: "Company setup and PRO, accounting and VAT, legal, HR and IT for UAE SMEs, as fixed-price packages from vetted partners. SMEmarket coordinates the work.",
+  description: "Company setup and PRO, accounting and VAT, legal and IT for UAE SMEs, as fixed-price packages from vetted partners. SMEmarket coordinates the work.",
   alternates: { canonical: "/marketplace" },
 };
 
@@ -32,7 +32,7 @@ export default function MarketplacePage() {
       <PageHero
         eyebrow="Service Marketplace · by SMEmarket"
         title="The services every SME needs, at a fixed price."
-        intro="Company setup and PRO, accounting and VAT, legal, HR and IT. Ready-made packages from partners we've vetted, coordinated by our team."
+        intro="Company setup and PRO, accounting and VAT, legal and IT. Ready-made packages from partners we've vetted, coordinated by our team."
         image="/images/accountant.jpg"
         alt="An accountant going through paperwork"
         person={p.person}

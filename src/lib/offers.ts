@@ -95,7 +95,7 @@ export const MARKETING: Offer[] = [
 export type Package = { name: string; cat: string; line: string; includes: string[] };
 
 /** Service Marketplace: fixed-price packages from vetted partners, coordinated by us. */
-export const PACKAGE_CATS = ["Company setup & PRO", "Accounting & tax", "Legal", "HR & payroll", "IT & setup"] as const;
+export const PACKAGE_CATS = ["Company setup & PRO", "Accounting & tax", "Legal", "IT & setup"] as const;
 
 export const PACKAGES: Package[] = [
   { cat: "Company setup & PRO", name: "Trade licence setup", line: "Mainland or free zone, from choosing the activity to the licence in your hand.", includes: ["Activity and jurisdiction advice", "Name reservation and approvals", "Licence issued"] },
@@ -106,8 +106,6 @@ export const PACKAGES: Package[] = [
   { cat: "Accounting & tax", name: "Corporate tax", line: "Registration and your annual corporate tax return, done right.", includes: ["Corporate tax registration", "Annual return prepared and filed", "Small business relief checked"] },
   { cat: "Legal", name: "Contracts & agreements", line: "Partner, supplier and customer agreements drafted or reviewed.", includes: ["Drafting or review", "Plain-English summary", "One round of changes"] },
   { cat: "Legal", name: "Trademark registration", line: "Protect your name and logo in the UAE.", includes: ["Availability search", "Application filed", "Follow-up to registration"] },
-  { cat: "HR & payroll", name: "WPS payroll", line: "Salaries paid through WPS every month, on time.", includes: ["WPS setup", "Monthly payroll run", "Payslips for your team"] },
-  { cat: "HR & payroll", name: "Contracts & HR policies", line: "Employment contracts and a simple handbook that follow UAE labour law.", includes: ["Offer letter and contract templates", "Leave and conduct policies", "Gratuity calculator"] },
   { cat: "IT & setup", name: "Business email & domain", line: "Your own domain and professional email, set up and secured.", includes: ["Domain registered", "Google Workspace or Microsoft 365", "Devices connected"] },
   { cat: "IT & setup", name: "POS & payments", line: "A point-of-sale and card payments set up for your shop or café.", includes: ["POS chosen for your business", "Card terminal and payment links", "Staff shown how to use it"] },
 ];

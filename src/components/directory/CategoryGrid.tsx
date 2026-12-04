@@ -1,13 +1,13 @@
 "use client";
-import { ArrowUpRight, Briefcase, Calculator, Hammer, Megaphone, Monitor, Scale, Truck, Users } from "lucide-react";
+import { ArrowUpRight, Briefcase, Calculator, Hammer, Megaphone, Monitor, Scale } from "lucide-react";
 import { DIRECTORY_CATEGORIES } from "@/lib/site";
 import { useTilt } from "@/lib/useTilt";
 import Image from "next/image";
 import { getLenis } from "@/components/layout/SmoothScroll";
 
-const ICONS = [Briefcase, Calculator, Megaphone, Hammer, Scale, Monitor, Users, Truck];
-const PHOTOS = ["bur-dubai-night", "accounts", "whiteboard", "shop-counter", "signing", "laptop-charts", "team-meeting", "warehouse"];
-const HINTS = ["Visas, licences, Emirates ID", "VAT, bookkeeping, corporate tax", "Social, ads, branding", "Offices, shops, renovations", "Contracts, leases, company setup", "Laptops, networks, software", "WPS payroll, contracts, policies", "Delivery, storage, freight"];
+const ICONS = [Briefcase, Calculator, Megaphone, Hammer, Scale, Monitor];
+const PHOTOS = ["bur-dubai-night", "accounts", "whiteboard", "shop-counter", "signing", "laptop-charts"];
+const HINTS = ["Visas, licences, Emirates ID", "VAT, bookkeeping, corporate tax", "Social, ads, branding", "Offices, shops, renovations", "Contracts, leases, company setup", "Laptops, networks, software"];
 
 /** Category tiles: click one to search the directory for it, right away. */
 export default function CategoryGrid() {

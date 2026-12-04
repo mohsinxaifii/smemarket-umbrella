@@ -127,7 +127,7 @@ export const PILLARS: Pillar[] = [
     name: "Service Marketplace",
     short: "Marketplace",
     job: "Buy a ready-made service",
-    line: "Fixed-price packages from vetted partners: company setup, accounting and VAT, legal, HR and IT. We coordinate the work.",
+    line: "Fixed-price packages from vetted partners: company setup, accounting and VAT, legal and IT. We coordinate the work.",
     bullets: ["Clear scope and a fixed price, agreed upfront", "Delivered by partners we've vetted", "One point of contact: us"],
     href: "/marketplace",
     cta: "See packages",
@@ -169,7 +169,7 @@ export const FEES = [
 
 export const INDUSTRIES = ["Food & beverage", "Retail", "Beauty & grooming", "Health & fitness", "Education", "Services", "E-commerce", "Manufacturing", "Logistics", "Technology", "Hospitality", "Other"];
 
-export const DIRECTORY_CATEGORIES = ["PRO services", "Accounting & bookkeeping", "Marketing", "Fit-out", "Legal", "IT & software", "HR & payroll", "Logistics"];
+export const DIRECTORY_CATEGORIES = ["PRO services", "Accounting & bookkeeping", "Marketing", "Fit-out", "Legal", "IT & software"];
 export const EMIRATES = ["Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Ras Al Khaimah", "Fujairah", "Umm Al Quwain"];
 
 export const FAQ = [
@@ -179,7 +179,7 @@ export const FAQ = [
   { q: "Who can see my listing's details?", a: "Everyone sees the industry, area and figures. Your business name and anything else you share stay with our team until we've spoken to a serious buyer." },
   { q: "Are the figures on listings checked?", a: "We review every listing before it goes up. Price, sales and profit stay claims until a bank statement, VAT return or the books back them up." },
   { q: "How are marketing services priced?", a: "Each monthly service has its own clear price and one number we report on; websites and video shoots are a one-time price. Full prices are on the Growth Studio site, or ask us for a quote." },
-  { q: "What's in the Service Marketplace?", a: "Fixed-price packages for company setup and PRO, accounting and VAT, legal, HR and IT, delivered by partners we've vetted. We coordinate the work and stay your point of contact." },
+  { q: "What's in the Service Marketplace?", a: "Fixed-price packages for company setup and PRO, accounting and VAT, legal and IT, delivered by partners we've vetted. We coordinate the work and stay your point of contact." },
   { q: "Is the directory a recommendation?", a: "Results marked Suggested by SMEmarket are businesses we know. The rest come from public listings: a starting point, so always check a provider yourself." },
 ];
 

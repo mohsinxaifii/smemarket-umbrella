@@ -6,7 +6,7 @@ import { api } from "@/lib/api";
 import Dropdown from "@/components/ui/Dropdown";
 import { EMIRATES, waLink } from "@/lib/site";
 
-const EXAMPLES = ["Accountant for VAT registration", "PRO services for visa renewal", "Office fit-out", "Logistics company"];
+const EXAMPLES = ["Accountant for VAT registration", "PRO services for visa renewal", "Office fit-out", "Trademark lawyer"];
 
 type Place = {
   id: string;
