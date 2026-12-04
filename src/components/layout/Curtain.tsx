@@ -25,6 +25,8 @@ const PEOPLE: P[] = [
   { who: "priya", mood: "calm", body: "Explaining", tone: "bg-[#dbe6ef]", does: "Advice" },
   { who: "james", mood: "happy", body: "Device", tone: "bg-[#d5ece4]", does: "Providers" },
 ];
+/** The intro loader is switched off for now; set to true to bring it back. */
+const SHOW_INTRO = false;
 const LINES = [["Every", "business", "has"], ["a", "next", "chapter."]];
 
 function glide(hash: string, immediate = false) {
@@ -59,6 +61,7 @@ export default function Curtain() {
 
   /* first load */
   useLayoutEffect(() => {
+    if (!SHOW_INTRO) return;
     const el = root.current!;
     el.classList.remove("intro-failsafe");
     const q = gsap.utils.selector(el);
@@ -164,7 +167,7 @@ export default function Curtain() {
   return (
     <>
     <NavProgress api={progress} />
-    <div ref={root} aria-hidden className="intro-failsafe pointer-events-none fixed inset-0 z-[90] overflow-hidden">
+    {SHOW_INTRO && <div ref={root} aria-hidden className="intro-failsafe pointer-events-none fixed inset-0 z-[90] overflow-hidden">
       <div data-sheet className="absolute inset-0 bg-ink text-paper">
         {/* home welcome */}
         <div data-intro className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
@@ -200,7 +203,7 @@ export default function Curtain() {
         </div>
 
       </div>
-    </div>
+    </div>}
     </>
   );
 }

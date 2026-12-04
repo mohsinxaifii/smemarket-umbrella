@@ -62,7 +62,7 @@ export default function ContactPage() {
             <p className="text-[15px] font-semibold text-muted">Send us a message</p>
             <h2 className="display mt-2 text-[clamp(1.8rem,2.8vw,2.4rem)]">We&apos;ll pass it to the right person.</h2>
             <div className="mt-7">
-              <LeadForm type="contact" topics={["Buy a business", "Sell a business", "Advisory", "Find a provider", "Growth services", "AI training", "Something else"]} meta={{ source: "contact" }} />
+              <LeadForm type="contact" topics={["Marketing & growth", "Buy a business", "Sell a business", "Find a provider", "Service package", "AI training", "Something else"]} meta={{ source: "contact" }} />
             </div>
           </div>
 

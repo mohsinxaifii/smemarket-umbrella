@@ -22,6 +22,21 @@ type Place = {
   maps: string;
 };
 type Result = { q: string; area: string; source: "google" | "osm"; places: Place[] };
+/** a provider on our own list, approved by the team */
+type Provider = { id: string; company: string; category: string; area: string | null; website: string | null; phone: string | null; email: string | null; description: string | null };
+const asPlace = (p: Provider): Place => ({
+  id: `sm-${p.id}`,
+  name: p.company,
+  category: p.category,
+  address: [p.description, p.area].filter(Boolean).join(" · ") || null,
+  phone: p.phone,
+  website: p.website,
+  email: p.email,
+  hours: null,
+  rating: null,
+  reviews: null,
+  maps: `https://www.google.com/maps/search/${encodeURIComponent(`${p.company} ${p.area ?? "UAE"}`)}`,
+});
 
 const TONES = ["#d5ece4", "#f6e3b5", "#e3dcf2", "#f4d6cc", "#dbe7f5", "#e8f0c9"];
 const tone = (s: string) => TONES[[...s].reduce((a, c) => a + c.charCodeAt(0), 0) % TONES.length];
@@ -34,12 +49,13 @@ const host = (u: string) => {
 };
 const mapsSearch = (q: string, area: string) => `https://www.google.com/maps/search/${encodeURIComponent(`${q} ${area === "UAE" ? "UAE" : `${area} UAE`}`)}`;
 
-/** Plain-English search over public business listings, with results right under the box. */
+/** Plain-English search: businesses we suggest first, then public business listings, right under the box. */
 export default function DirectorySearch() {
   const [q, setQ] = useState("");
   const [area, setArea] = useState("Dubai");
   const [busy, setBusy] = useState(false);
   const [res, setRes] = useState<Result | null>(null);
+  const [ours, setOurs] = useState<Place[]>([]);
   const [err, setErr] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const areaRef = useRef(area);
@@ -49,6 +65,10 @@ export default function DirectorySearch() {
     if (term.trim().length < 2) return input.current?.focus();
     setBusy(true);
     setErr("");
+    // businesses we suggest come first; public listings fill in the rest
+    api<{ providers: Provider[] }>(`providers?q=${encodeURIComponent(`${term} ${where === "UAE" ? "" : where}`.trim())}`)
+      .then((d) => setOurs(d.providers.map(asPlace)))
+      .catch(() => setOurs([]));
     try {
       setRes(await api<Result>(`directory/search?q=${encodeURIComponent(term)}&area=${encodeURIComponent(where)}`));
     } catch (e) {
@@ -160,10 +180,24 @@ export default function DirectorySearch() {
                 <>Nothing in public listings for “{res.q}” in {res.area === "UAE" ? "the UAE" : res.area} yet.</>
               )}
             </p>
-            <button onClick={() => (setRes(null), setQ(""), input.current?.focus())} className="text-[14px] font-semibold underline underline-offset-4">
+            <button onClick={() => (setRes(null), setOurs([]), setQ(""), input.current?.focus())} className="text-[14px] font-semibold underline underline-offset-4">
               New search
             </button>
           </div>
+
+          {ours.length > 0 && (
+            <div className="mt-4 rounded-[24px] bg-[#e9f1c9] p-3 md:p-4">
+              <p className="flex items-center gap-2 px-1 pb-3 text-[14px] font-semibold">
+                <span className="rounded-full bg-ink px-2.5 py-0.5 text-[12px] text-lime">Suggested by SMEmarket</span>
+                Businesses we know and recommend
+              </p>
+              <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+                {ours.map((p, i) => (
+                  <PlaceCard key={p.id} p={p} i={i} />
+                ))}
+              </ul>
+            </div>
+          )}
 
           {res.places.length > 0 && (
             <ul className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">

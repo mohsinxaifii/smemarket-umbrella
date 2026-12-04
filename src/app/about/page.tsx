@@ -43,8 +43,8 @@ export default function AboutPage() {
             <p className="text-ink">
               <span className="font-semibold">SMEmarket is that place.</span> We check listings before they go up, handle every buyer enquiry ourselves, and stay with both sides until the deal is signed.
             </p>
-            <p>
-              And because owning a business is more than the day you buy it, we added the rest: advice when the decision is hard, a directory when you need a provider, a growth studio when you need customers, and training when your team needs to keep up.
+            <p className="max-sm:hidden">
+              And because owning a business is more than the day you buy it, we added the rest: marketing that brings in customers, providers we can suggest, ready-made service packages, and training with people who have done it.
             </p>
           </div>
         </div>

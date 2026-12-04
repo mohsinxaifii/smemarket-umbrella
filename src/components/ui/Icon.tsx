@@ -1,4 +1,4 @@
-import { Handshake, Compass, Search, TrendingUp, GraduationCap, type LucideProps } from "lucide-react";
+import { Handshake, Compass, Search, TrendingUp, GraduationCap, Store, type LucideProps } from "lucide-react";
 import type { PillarIcon } from "@/lib/site";
 
 const MAP = {
@@ -7,6 +7,7 @@ const MAP = {
   search: Search,
   trending: TrendingUp,
   graduation: GraduationCap,
+  store: Store,
 };
 
 export default function Icon({ name, ...props }: { name: PillarIcon } & LucideProps) {

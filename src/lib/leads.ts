@@ -1,7 +1,7 @@
 import { waLink } from "./site";
 
 export type LeadPayload = {
-  type: "contact" | "brokerage" | "advisory" | "directory-listing" | "listing";
+  type: "contact" | "brokerage" | "advisory" | "directory-listing" | "listing" | "marketing" | "marketplace" | "training";
   name: string;
   phone: string;
   email?: string;

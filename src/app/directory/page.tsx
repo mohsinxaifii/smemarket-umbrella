@@ -8,11 +8,12 @@ import CategoryGrid from "@/components/directory/CategoryGrid";
 import Faq from "@/components/home/Faq";
 import FormBlock from "@/components/ui/FormBlock";
 import LeadForm from "@/components/forms/LeadForm";
+import OtherServices from "@/components/services/OtherServices";
 import { DIRECTORY_CATEGORIES, EMIRATES, getPillar } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "SME services directory",
-  description: "Find PRO, accounting, marketing, fit-out, legal and IT providers anywhere in the UAE. Type what you need and where, and see real businesses from public listings, with phone, website and map.",
+  title: "Directory: providers we suggest",
+  description: "Find PRO, accounting, legal, fit-out and IT providers anywhere in the UAE. Businesses we suggest come first, with phone, website and map.",
   alternates: { canonical: "/directory" },
 };
 
@@ -23,12 +24,12 @@ export default function DirectoryPage() {
       <section className="bg-paper pb-14 pt-[108px] md:pb-20 md:pt-[128px]">
         <div className="container-x grid items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:has-[[data-dir-results]]:grid-cols-1 [&:has([data-dir-results])>div:last-child]:!hidden">
           <div>
-            <p className="label">SME services directory · by SMEmarket</p>
+            <p className="label">Directory · by SMEmarket</p>
             <SplitHeading as="h1" immediate className="display mt-4 text-[clamp(2.6rem,min(5.8vw,10vh),5.4rem)]">
               What do you need help with?
             </SplitHeading>
             <p className="mt-5 max-w-xl animate-[pageIn_.8s_cubic-bezier(.16,1,.3,1)_.3s_both] text-[18px] leading-relaxed text-ink-2 md:text-[20px]">
-              Type a service and an area in the UAE. We look up real businesses in public listings and show you how to reach them.
+              Type a service and an area in the UAE. We suggest businesses we know first, then more from public listings, with how to reach them.
             </p>
             <div className="mt-8 animate-[pageIn_.8s_cubic-bezier(.16,1,.3,1)_.45s_both]">
               <DirectorySearch />
@@ -79,14 +80,14 @@ export default function DirectoryPage() {
             <Reveal as="ol" className="mt-8 space-y-3" stagger={0.1}>
               {[
                 ["Say what you need and where", "“Accountant for VAT registration in Dubai” works. So does “fit-out in Business Bay”."],
-                ["See real businesses, right away", "Name, area, what they do, and how to reach them: phone, website, email or map."],
+                ["See who we suggest, right away", "Businesses we know come first, then more from public listings: phone, website, email or map."],
                 ["Contact them directly", "No middleman, no fee to you. If nobody fits, tell us and we'll find someone."],
               ].map(([t, d], i) => (
                 <li key={t} data-reveal className="flex gap-4 rounded-[22px] bg-paper-2 p-5">
                   <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ink text-[14px] font-semibold text-lime">{i + 1}</span>
                   <span>
                     <span className="block text-[18px] font-semibold">{t}</span>
-                    <span className="mt-1 block text-[15px] leading-relaxed text-ink-2">{d}</span>
+                    <span className="mt-1 hidden text-[15px] leading-relaxed text-ink-2 sm:block">{d}</span>
                   </span>
                 </li>
               ))}
@@ -126,11 +127,13 @@ export default function DirectoryPage() {
         title="The directory, answered."
         items={[
           { q: "Is it free to use?", a: "Yes. Searching and contacting providers is free. You deal with them directly." },
-          { q: "Where do the results come from?", a: "From public business listings and maps. They're a starting point, not a recommendation from SMEmarket. Always check a provider yourself before you hire them." },
+          { q: "Where do the results come from?", a: "Results marked Suggested by SMEmarket are businesses on our own list. The rest come from public business listings and maps: a starting point, not a recommendation. Always check a provider yourself before you hire them." },
           { q: "I can't find what I need.", a: "Try fewer words, or a different area. Still nothing? Message us on WhatsApp with what you need and where, and we'll find someone." },
           { q: "How do I list my company?", a: "Use the form above. We're building our own list of partners and will contact you when it opens." },
         ]}
       />
+
+      <OtherServices current="directory" />
     </>
   );
 }

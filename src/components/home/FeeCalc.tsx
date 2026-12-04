@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useInView } from "@/lib/useInView";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { APP } from "@/lib/site";
 
 const fmt = (n: number) => `AED ${Math.round(n).toLocaleString("en-US")}`;
@@ -48,81 +48,72 @@ export default function FeeCalc() {
   return (
     <section ref={root} className="section-y bg-paper">
       <div className="container-x">
-        <div className="relative overflow-hidden rounded-[28px] bg-ink p-5 text-paper md:rounded-[36px] md:p-12 lg:p-16">
-          <div className="grid gap-8 md:gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
-            <div className="relative z-10">
-              <p className="text-[15px] font-semibold text-lime">Selling with SMEmarket</p>
-              <h2 className="display mt-4 text-section">Free to list. You only pay when it sells.</h2>
-              <p className="mt-5 max-w-md text-[19px] leading-relaxed text-paper/70">No listing fee, no monthly fee, no retainer. One 5% success fee, paid when the Sale &amp; Purchase Agreement is signed. If it doesn&apos;t sell, you pay nothing.</p>
-              <ul className="mt-6 space-y-2 text-[16px]">
-                {["We prepare the listing with you", "Your business name kept private", "We handle every buyer enquiry"].map((t) => (
-                  <li key={t} className="flex items-center gap-2.5">
-                    <span className="grid size-5 place-items-center rounded-full bg-lime text-ink">
-                      <Check className="size-3" strokeWidth={3.5} />
-                    </span>
-                    {t}
-                  </li>
-                ))}
-              </ul>
-              <a href={APP.sell} className="group mt-7 inline-flex h-14 md:mt-9 items-center gap-2 rounded-[10px] bg-lime px-6 text-[16px] font-semibold text-ink transition hover:brightness-95">
-                Start your free listing <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
-              </a>
-              <p className="mt-3 text-[14px] text-paper/50">7 quick questions, about two minutes. No account needed.</p>
-            </div>
+        <div className="relative overflow-hidden rounded-[28px] bg-ink px-5 py-10 text-center text-paper md:rounded-[36px] md:px-12 md:py-16 lg:px-20">
+          <p className="text-[15px] font-semibold text-lime">Selling with SMEmarket</p>
+          <h2 className="display mx-auto mt-4 max-w-3xl text-section">Free to list. You only pay when it sells.</h2>
 
-            {/* the calculator */}
-            <div className="relative z-10 rounded-[22px] bg-paper p-5 text-ink md:rounded-[28px] md:p-8">
-              <label htmlFor="price" className="flex items-baseline justify-between gap-4">
-                <span className="text-[15px] font-medium text-muted">Asking price</span>
-                <span className="whitespace-nowrap text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tabular-nums tracking-tight">{fmt(price)}</span>
-              </label>
-              <input
-                id="price"
-                type="range"
-                min={MIN}
-                max={MAX}
-                step={STEP}
-                value={price}
-                onChange={(e) => (setTouched(true), setPrice(+e.target.value))}
-                onPointerDown={() => setTouched(true)}
-                className="mt-5 h-2 w-full cursor-pointer appearance-none rounded-full bg-paper-2 accent-ink [&::-moz-range-thumb]:size-7 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-4 [&::-moz-range-thumb]:border-lime [&::-moz-range-thumb]:bg-ink [&::-webkit-slider-thumb]:size-7 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-4 [&::-webkit-slider-thumb]:border-lime [&::-webkit-slider-thumb]:bg-ink"
-                style={{ background: `linear-gradient(to right, #15130f ${pct}%, #e8e2d5 ${pct}%)` }}
-              />
-              <div className="mt-2 flex justify-between text-[13px] text-muted">
-                <span>{fmt(MIN)}</span>
-                <span>{fmt(MAX)}+</span>
-              </div>
+          {/* the one number that matters */}
+          <div className="mt-10 md:mt-14">
+            <p className="text-[16px] text-paper/60 md:text-[18px]">You keep</p>
+            <p className="mt-1 text-[clamp(2.8rem,9vw,7.5rem)] font-semibold leading-none tracking-[-0.05em] tabular-nums">{fmt(price * 0.95)}</p>
+            <p className="mt-3 text-[16px] text-paper/60 md:text-[18px]">
+              from a <span className="font-semibold text-paper">{fmt(price)}</span> sale
+            </p>
+          </div>
 
-              <dl className="mt-7 divide-y divide-rule border-y border-rule">
-                <Row k="To list it" v="AED 0" note="today" />
-                <Row k="While it's listed" v="AED 0" note="every month" />
-                <Row k="If it doesn't sell" v="AED 0" note="ever" />
-              </dl>
-              <div className="mt-5 flex flex-col gap-1 rounded-2xl bg-lime p-4 sm:flex-row sm:items-end sm:justify-between sm:gap-4 sm:p-5">
-                <span>
-                  <span className="block text-[15px] font-semibold">When the SPA is signed</span>
-                  <span className="block text-[14px] text-ink/70">5% of the final sale price</span>
-                </span>
-                <span className="whitespace-nowrap text-[clamp(1.4rem,2.6vw,2rem)] font-semibold tabular-nums tracking-tight">{fmt(price * 0.05)}</span>
-              </div>
-              <p className="mt-4 text-[15px] text-ink-2">
-                You keep <span className="font-semibold text-ink">{fmt(price * 0.95)}</span>. Once the SPA is signed, our work is done.
-              </p>
+          <div className="mx-auto mt-8 max-w-3xl md:mt-10">
+            <label htmlFor="price" className="sr-only">
+              Asking price
+            </label>
+            <input
+              id="price"
+              type="range"
+              min={MIN}
+              max={MAX}
+              step={STEP}
+              value={price}
+              onChange={(e) => (setTouched(true), setPrice(+e.target.value))}
+              onPointerDown={() => setTouched(true)}
+              className="h-2.5 w-full cursor-pointer appearance-none rounded-full [&::-moz-range-thumb]:size-8 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-[5px] [&::-moz-range-thumb]:border-ink [&::-moz-range-thumb]:bg-lime [&::-webkit-slider-thumb]:size-8 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-[5px] [&::-webkit-slider-thumb]:border-ink [&::-webkit-slider-thumb]:bg-lime [&::-webkit-slider-thumb]:shadow-[0_0_0_2px_#d4ff3f]"
+              style={{ background: `linear-gradient(to right, #d4ff3f ${pct}%, rgba(242,238,230,.15) ${pct}%)` }}
+            />
+            <div className="mt-3 flex justify-between text-[13px] text-paper/50">
+              <span className="whitespace-nowrap">{fmt(MIN)}</span>
+              <span className="hidden sm:inline">Drag to your asking price</span>
+              <span className="whitespace-nowrap">{fmt(MAX)}+</span>
             </div>
+          </div>
+
+          {/* what it costs, at each moment */}
+          <dl className="mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-2 text-left md:mt-12 lg:grid-cols-4 lg:gap-3">
+            {[
+              ["To list it", "AED 0", "today"],
+              ["While it's listed", "AED 0", "every month"],
+              ["If it doesn't sell", "AED 0", "ever"],
+            ].map(([k, v, n]) => (
+              <div key={k} className="rounded-[20px] border border-rule-dark p-4 md:p-5">
+                <dt className="text-[15px] text-paper/60">{k}</dt>
+                <dd className="mt-2 text-[22px] font-semibold tracking-tight md:text-[26px]">
+                  {v} <span className="text-[14px] font-normal text-paper/50">{n}</span>
+                </dd>
+              </div>
+            ))}
+            <div className="rounded-[20px] bg-lime p-4 text-ink md:p-5">
+              <dt className="text-[15px] font-semibold">When the SPA is signed</dt>
+              <dd className="mt-2 text-[22px] font-semibold tracking-tight tabular-nums md:text-[26px]">
+                {fmt(price * 0.05)} <span className="text-[14px] font-normal text-ink/60">5%</span>
+              </dd>
+            </div>
+          </dl>
+
+          <div className="mt-10 flex flex-col items-center gap-3 md:mt-12">
+            <a href={APP.sell} className="group inline-flex h-14 items-center gap-2 rounded-[12px] bg-lime px-7 text-[16px] font-semibold text-ink transition hover:brightness-95">
+              Start your free listing <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
+            </a>
+            <p className="text-[14px] text-paper/50">7 quick questions, about two minutes.<span className="hidden sm:inline"> No account needed. Your business name stays private.</span></p>
           </div>
         </div>
       </div>
     </section>
-  );
-}
-
-function Row({ k, v, note }: { k: string; v: string; note: string }) {
-  return (
-    <div className="flex items-center justify-between py-3.5">
-      <dt className="text-[16px]">{k}</dt>
-      <dd className="text-right">
-        <span className="text-[18px] font-semibold">{v}</span> <span className="text-[14px] text-muted">{note}</span>
-      </dd>
-    </div>
   );
 }

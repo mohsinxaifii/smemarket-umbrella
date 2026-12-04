@@ -7,6 +7,7 @@ import Footer from "@/components/layout/Footer";
 import WhatsAppFab from "@/components/layout/WhatsAppFab";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import Curtain from "@/components/layout/Curtain";
+import CursorTip from "@/components/ui/CursorTip";
 import Toaster from "@/components/ui/Toast";
 
 const sans = Geist({ subsets: ["latin"], variable: "--ff-sans", display: "swap" });
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <WhatsAppFab />
         <Toaster />
         <Curtain />
+        <CursorTip />
       </body>
     </html>
   );

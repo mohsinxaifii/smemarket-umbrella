@@ -5,8 +5,9 @@ import SmartLink from "@/components/ui/SmartLink";
 import { APP } from "@/lib/site";
 
 const ROUTES = [
+  { href: "/marketing", l: "Marketing & Growth" },
   { href: APP.listings, l: "Businesses for sale" },
-  { href: "/brokerage", l: "Buy or sell a business" },
+  { href: "/advisory", l: "Buy or sell a business" },
   { href: "/directory", l: "Find a provider" },
   { href: "/contact", l: "Talk to our team" },
 ];

@@ -20,34 +20,38 @@ export default function Footer() {
         <div className="grid items-end gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
           <div className="pb-2">
             <h2 className="display max-w-xl text-[clamp(2.4rem,min(4.6vw,8vh),4.2rem)]">What does your business need next?</h2>
-            <p className="mt-4 max-w-md text-[17px] leading-relaxed text-paper/60">Buying, selling, a second opinion or more customers. Message us and a person replies within one business day.</p>
+            <p className="mt-4 max-w-md text-[17px] leading-relaxed text-paper/60">More customers, a business to buy or sell, a provider or a package. Message us and a person replies within one business day.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a href={waLink()} target="_blank" rel="noopener noreferrer" className="flex h-14 items-center justify-center gap-2.5 rounded-[10px] bg-[#25D366] px-6 text-[16px] font-semibold text-white transition hover:brightness-95">
                 <WhatsAppIcon className="size-5" /> Chat on WhatsApp
               </a>
-              <a href={APP.sell} className="group flex h-14 items-center justify-center gap-2 rounded-[10px] bg-lime px-6 text-[16px] font-semibold text-ink transition hover:brightness-95">
-                List your business free <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
+              <a href="/marketing" className="group flex h-14 items-center justify-center gap-2 rounded-[10px] bg-lime px-6 text-[16px] font-semibold text-ink transition hover:brightness-95">
+                Grow my business <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
               </a>
             </div>
           </div>
 
-          {/* the team, together on one stage */}
-          <div className="relative h-[112px] overflow-hidden rounded-[24px] bg-paper-2 sm:h-[230px] sm:rounded-[28px]">
-            <div className="absolute inset-x-0 bottom-0 flex justify-center">
-              {PILLARS.map((p, i) => (
+          {/* the team: one tile each, in their service's colour, standing fully in frame */}
+          <ul className="grid grid-cols-5 gap-1.5 sm:gap-3">
+            {PILLARS.map((p, i) => (
+              <li key={p.slug}>
                 <SmartLink
-                  key={p.slug}
                   href={p.href}
                   aria-label={p.name}
-                  className="group relative -mx-2 transition-transform duration-500 ease-out-expo hover:-translate-y-3"
-                  style={{ zIndex: i === 2 ? 5 : 4 - Math.abs(2 - i) }}
+                  data-tip={`Open ${p.name}`}
+                  className={`group relative flex h-[150px] flex-col overflow-hidden rounded-[16px] transition-transform duration-500 ease-out-expo hover:-translate-y-2 sm:h-[250px] sm:rounded-[24px] ${p.tone}`}
                 >
-                  <span className="pointer-events-none absolute -top-2 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-2.5 py-1 text-[12px] font-semibold text-paper opacity-0 transition-opacity group-hover:opacity-100">{p.short}</span>
-                  <Character who={p.person.who} mood={p.person.mood} body={p.person.body} size={170} className="!h-[clamp(84px,10vw,170px)] !w-[clamp(84px,10vw,170px)] translate-y-[10%]" />
+                  <span className="relative z-10 p-2 sm:p-4">
+                    <span className="block text-[10px] font-semibold tabular-nums text-ink/45 sm:text-[12px]">{p.num}</span>
+                    <span className="mt-0.5 hidden truncate text-[15px] font-semibold leading-tight text-ink sm:block">{p.short}</span>
+                  </span>
+                  <span className="mt-auto flex justify-center transition-transform duration-500 ease-out-expo group-hover:-translate-y-1.5">
+                    <Character who={p.person.who} mood={p.person.mood} body={p.person.body} size={150} className="!h-auto !w-[105%] max-w-none translate-y-[6%] animate-idle" style={{ animationDelay: `${i * -1.1}s` }} />
+                  </span>
                 </SmartLink>
-              ))}
-            </div>
-          </div>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* links */}
@@ -61,7 +65,7 @@ export default function Footer() {
               </li>
             ))}
           </Col>
-          <Col title="Marketplace">
+          <Col title="Buy & sell">
             {[
               [APP.listings, "Businesses for sale"],
               [APP.sell, "Sell your business"],

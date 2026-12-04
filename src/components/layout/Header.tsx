@@ -10,13 +10,14 @@ import { Avatar } from "@/components/ui/Character";
 import { APP, PILLARS, SITE, waLink } from "@/lib/site";
 import { getLenis } from "./SmoothScroll";
 
+/** About first, then the five services with Marketing & Growth leading, in the same order as everywhere else. */
 const NAV = [
-  { href: APP.listings, label: "Buy" },
-  { href: APP.sell, label: "Sell" },
+  { href: "/about", label: "About" },
+  { href: "/marketing", label: "Marketing & Growth" },
   { href: "/advisory", label: "Advisory" },
   { href: "/directory", label: "Directory" },
-  { href: PILLARS[3].href, label: "Grow" },
-  { href: "/about", label: "About" },
+  { href: "/marketplace", label: "Marketplace" },
+  { href: "/training", label: "Training" },
 ];
 
 /** A full-width bar that tightens on scroll, see-through over the home page photo. */
@@ -25,7 +26,7 @@ export default function Header() {
   const [overHero, setOverHero] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const cta = { href: APP.sell, label: "List your business" };
+  const cta = { href: "/marketing#ask", label: "Grow my business" };
 
   useEffect(() => {
     const on = () => {
@@ -63,19 +64,19 @@ export default function Header() {
         <div className={clsx("container-x flex items-center justify-between gap-6 transition-[height] duration-500 ease-out-expo", scrolled ? "h-16" : "h-[76px]")}>
           <Logo onClick={() => setOpen(false)} tone={light ? "dark" : "light"} className="h-6 w-auto md:h-7" />
 
-          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
             {NAV.map((n) => (
               <SmartLink
                 key={n.label}
                 href={n.href}
                 className={clsx(
-                  "group relative px-3.5 py-2 text-[15px] font-medium transition-colors",
+                  "group relative whitespace-nowrap px-3 py-2 text-[15px] font-medium transition-colors xl:px-3.5",
                   light ? "text-paper/85 hover:text-paper" : here(n.href) ? "text-ink" : "text-ink-2 hover:text-ink",
                 )}
               >
                 {n.label}
                 {/* underline grows from the left */}
-                <span className={clsx("absolute inset-x-3.5 bottom-1 h-[2px] origin-left rounded-full transition-transform duration-500 ease-out-expo", light ? "bg-paper" : "bg-ink", here(n.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100")} />
+                <span className={clsx("absolute inset-x-3 bottom-1 xl:inset-x-3.5 h-[2px] origin-left rounded-full transition-transform duration-500 ease-out-expo", light ? "bg-paper" : "bg-ink", here(n.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100")} />
               </SmartLink>
             ))}
           </nav>
@@ -89,7 +90,7 @@ export default function Header() {
               onClick={() => setOpen((o) => !o)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
-              className={clsx("grid size-11 place-items-center rounded-[10px] border lg:hidden", light ? "border-paper/40" : "border-rule-strong")}
+              className={clsx("grid size-11 place-items-center rounded-[10px] border xl:hidden", light ? "border-paper/40" : "border-rule-strong")}
             >
               {open ? (
                 <X className="size-5" />
@@ -108,7 +109,7 @@ export default function Header() {
       <div
         data-lenis-prevent
         className={clsx(
-          "fixed inset-x-0 bottom-0 overflow-y-auto bg-paper transition-[clip-path] duration-700 ease-out-expo lg:hidden",
+          "fixed inset-x-0 bottom-0 overflow-y-auto bg-paper transition-[clip-path] duration-700 ease-out-expo xl:hidden",
           scrolled ? "top-16" : "top-[76px]",
           open ? "[clip-path:inset(0_0_0_0)]" : "pointer-events-none [clip-path:inset(0_0_100%_0)]",
         )}

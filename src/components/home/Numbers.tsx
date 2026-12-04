@@ -12,7 +12,7 @@ export default function Numbers() {
             <p className="label !text-paper/60">Why we exist</p>
             <h2 className="display mt-4 text-section">Small businesses run the UAE.</h2>
           </div>
-          <p className="text-[19px] leading-relaxed text-paper/70 lg:pb-2">Yet buying one, selling one, or finding a good accountant still runs on word of mouth and forwarded messages. They deserve a proper market.</p>
+          <p className="hidden text-[19px] leading-relaxed text-paper/70 sm:block lg:pb-2">Yet buying one, selling one, or finding a good accountant still runs on word of mouth and forwarded messages. They deserve a proper market.</p>
         </div>
         <Reveal className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-[28px] bg-rule-dark lg:grid-cols-4" stagger={0.08}>
           {STATS.items.map((s) => (

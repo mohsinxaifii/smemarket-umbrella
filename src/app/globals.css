@@ -511,3 +511,13 @@ html[data-nav="leaving"] main {
   .text-\[17px\] { font-size: 15.5px; }
   .text-section { font-size: 1.9rem; }
 }
+
+/* the rotating word in the home hero */
+@keyframes wordIn {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}

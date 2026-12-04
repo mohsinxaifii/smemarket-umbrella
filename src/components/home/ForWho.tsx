@@ -3,12 +3,12 @@ import Swipe from "@/components/ui/Swipe";
 import { ArrowUpRight } from "lucide-react";
 import Character, { type Body, type Cast, type Mood } from "@/components/ui/Character";
 import TiltLink from "@/components/ui/TiltLink";
-import { APP, GROWTH } from "@/lib/site";
+import { APP } from "@/lib/site";
 
 const WHO: { who: Cast; mood: Mood; body: Body; tone: string; t: string; d: string; cta: string; href: string; img: string; alt: string }[] = [
+  { who: "zara", mood: "excited", body: "PointingUp", tone: "bg-[#e9f1c9]", t: "Growing what you own", d: "More customers and better numbers, with marketing, advice and trusted providers. And a better price if you ever sell.", cta: "Grow my business", href: "/marketing", img: "/images/dubai-shop-owner.jpg", alt: "A shop owner in his store in Dubai" },
   { who: "lina", mood: "excited", body: "Paper", tone: "bg-[#f6e3b5]", t: "Buying your first business", d: "Skip years of building from zero. Find a business that already has customers, staff and a track record.", cta: "Browse businesses", href: APP.listings, img: "/images/cafe-counter.jpg", alt: "A busy café counter" },
   { who: "rashid", mood: "happy", body: "Coffee", tone: "bg-[#e3dcf2]", t: "Ready to sell yours", d: "Retiring, relocating or moving on. List it free, keep the name private, and let us handle the buyers.", cta: "List for free", href: APP.sell, img: "/images/tailor-owner.jpg", alt: "A business owner at work in her studio" },
-  { who: "zara", mood: "excited", body: "PointingUp", tone: "bg-[#e9f1c9]", t: "Growing what you own", d: "More customers and better numbers, with marketing, advice and trusted providers. And a better price if you ever sell.", cta: "Grow my business", href: GROWTH.url, img: "/images/dubai-shop-owner.jpg", alt: "A shop owner in his store in Dubai" },
 ];
 
 /** Three kinds of owner, each with the one next step that fits. */

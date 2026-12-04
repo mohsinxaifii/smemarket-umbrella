@@ -57,7 +57,7 @@ export const STATS = {
   ],
 };
 
-export type PillarIcon = "handshake" | "compass" | "search" | "trending" | "graduation";
+export type PillarIcon = "handshake" | "compass" | "search" | "trending" | "graduation" | "store";
 
 export type Pillar = {
   slug: string;
@@ -77,43 +77,44 @@ export type Pillar = {
   person: { who: Cast; mood: Mood; body: Body; role: string };
 };
 
+/** The five services, Marketing & Growth first: it leads everywhere (nav, cards, menus). */
 export const PILLARS: Pillar[] = [
   {
-    slug: "brokerage",
+    slug: "marketing",
     num: "01",
-    name: "Business brokerage",
-    short: "Buy & sell",
-    job: "Buy or sell a business",
-    line: "Help buying or selling an SME, with every listing checked and every buyer verified.",
-    bullets: ["Curated listings, reviewed before they go up", "Ask us about any listing", "Free to list. 5% only when it sells"],
-    href: "/brokerage",
-    cta: "Buy or sell",
-    icon: "handshake",
-    tone: "bg-[#f6e3b5]",
-    person: { who: "karim", mood: "explaining", body: "Paper", role: "Your broker" },
+    name: "Marketing & Growth",
+    short: "Marketing",
+    job: "Bring in more customers",
+    line: "Videos, websites, ads, SEO and social media that bring in customers. One team and one clear price per service.",
+    bullets: ["Videography and AI-made video and content", "Websites, SEO, paid ads and social media", "One clear price and one number to watch per service"],
+    href: "/marketing",
+    cta: "Grow my business",
+    icon: "trending",
+    tone: "bg-[#e9f1c9]",
+    person: { who: "zara", mood: "excited", body: "PointingUp", role: "Your growth lead" },
   },
   {
     slug: "advisory",
     num: "02",
-    name: "Strategy & advisory",
-    short: "Advice",
-    job: "Make a big decision",
-    line: "Practical advice from people who've run and invested in businesses.",
-    bullets: ["Positioning: where you win and why", "A plan for the next stage of the business", "A clear next step, not a thick report"],
+    name: "Advisory",
+    short: "Buy & sell",
+    job: "Buy or sell a business",
+    line: "Buy or sell a UAE business with a team that checks every listing and every buyer, and advises you on the big decisions.",
+    bullets: ["Curated businesses for sale, reviewed by us", "Sell quietly: free to list, 5% only when it sells", "Valuation and a second opinion before you sign"],
     href: "/advisory",
-    cta: "Ask about advisory",
-    icon: "compass",
-    tone: "bg-[#dbe6ef]",
-    person: { who: "priya", mood: "calm", body: "Explaining", role: "Your advisor" },
+    cta: "Buy or sell",
+    icon: "handshake",
+    tone: "bg-[#f6e3b5]",
+    person: { who: "karim", mood: "explaining", body: "Paper", role: "Your advisor" },
   },
   {
     slug: "directory",
     num: "03",
-    name: "SME services directory",
+    name: "Directory",
     short: "Directory",
-    job: "Find someone to help",
-    line: "Find PRO, accounting, marketing, fit-out and more, anywhere in the UAE.",
-    bullets: ["Type what you need and where", "A short list of real providers", "PRO, accounting, legal, IT, fit-out and more"],
+    job: "Find a trusted provider",
+    line: "Businesses we suggest for PRO, accounting, legal, fit-out, IT and more, anywhere in the UAE.",
+    bullets: ["Type what you need and where", "A short list of businesses we suggest", "Contact them directly, free"],
     href: "/directory",
     cta: "Find a provider",
     icon: "search",
@@ -121,35 +122,32 @@ export const PILLARS: Pillar[] = [
     person: { who: "james", mood: "happy", body: "Device", role: "Your finder" },
   },
   {
-    slug: "growth",
+    slug: "marketplace",
     num: "04",
-    name: "SME Growth Studio",
-    short: "Growth",
-    job: "Bring in more customers",
-    line: "Marketing that brings in customers: SEO, ads, outreach, social, an enquiry desk and websites.",
-    bullets: ["Six services, one clear price each", "AI agents do the work, our team approves it", "One number per service on your dashboard"],
-    href: GROWTH.url,
-    external: true,
-    cta: "Visit Growth Studio",
-    icon: "trending",
-    tone: "bg-[#e9f1c9]",
-    person: { who: "zara", mood: "excited", body: "PointingUp", role: "Your growth lead" },
+    name: "Service Marketplace",
+    short: "Marketplace",
+    job: "Buy a ready-made service",
+    line: "Fixed-price packages from vetted partners: company setup, accounting and VAT, legal, HR and IT. We coordinate the work.",
+    bullets: ["Clear scope and a fixed price, agreed upfront", "Delivered by partners we've vetted", "One point of contact: us"],
+    href: "/marketplace",
+    cta: "See packages",
+    icon: "store",
+    tone: "bg-[#dbe6ef]",
+    person: { who: "priya", mood: "calm", body: "Explaining", role: "Your coordinator" },
   },
   {
     slug: "training",
     num: "05",
-    name: "AI trainings",
+    name: "Training & Upskilling",
     short: "Training",
-    job: "Get the team using AI",
-    line: "Hands-on AI training for owners and teams, in collaboration with Operators Room.",
-    bullets: ["Built for owners and operators", "Hands-on, with your own work", "Tools your team can use the next day"],
-    href: TRAINING_URL,
-    external: true,
-    cta: "Visit Operators Room",
-    partner: "In collaboration with Operators Room",
+    job: "Put AI to work in your business",
+    line: "Operators Room: half-day AI bootcamps in Dubai where owners set up AI agents on their own work. No tech skills needed.",
+    bullets: ["Half-day, in-person sessions in Dubai", "Build AI agents on your own inbox, diary and pipeline", "For owners of 5 to 100-person firms"],
+    href: "/training",
+    cta: "See the next session",
     icon: "graduation",
     tone: "bg-[#e3dcf2]",
-    person: { who: "faisal", mood: "excited", body: "Explaining", role: "Your trainer" },
+    person: { who: "faisal", mood: "excited", body: "Explaining", role: "Your host" },
   },
 ];
 
@@ -175,13 +173,14 @@ export const DIRECTORY_CATEGORIES = ["PRO services", "Accounting & bookkeeping",
 export const EMIRATES = ["Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Ras Al Khaimah", "Fujairah", "Umm Al Quwain"];
 
 export const FAQ = [
-  { q: "What is SMEmarket?", a: "One place for the work of running an SME in the UAE. Buy or sell a business, get practical advice, find providers, grow with our marketing studio, and train your team on AI." },
+  { q: "What is SMEmarket?", a: "One team for running an SME in the UAE: marketing that brings in customers, help buying or selling a business, providers we suggest, fixed-price service packages, and training with people who've done it." },
   { q: "Do I need an account?", a: "No. Browse every listing freely, ask us about any of them, and list your own business with a short form." },
   { q: "How much does it cost to list my business?", a: "Listing is free. We charge a 5% success fee on the final sale price, payable only when the Sale & Purchase Agreement is signed. If it doesn't sell, you pay nothing." },
   { q: "Who can see my listing's details?", a: "Everyone sees the industry, area and figures. Your business name and anything else you share stay with our team until we've spoken to a serious buyer." },
   { q: "Are the figures on listings checked?", a: "We review every listing before it goes up. Price, sales and profit stay claims until a bank statement, VAT return or the books back them up." },
-  { q: "Is the directory a recommendation?", a: "No. It's a starting point for finding UAE providers. We look up real businesses for what you need and show a short list. Always check them yourself." },
-  { q: "How are growth services priced?", a: "Each service has its own monthly price and one number we report on, and the website is a one-time payment. Full prices are on the Growth Studio site." },
+  { q: "How are marketing services priced?", a: "Each monthly service has its own clear price and one number we report on; websites and video shoots are a one-time price. Full prices are on the Growth Studio site, or ask us for a quote." },
+  { q: "What's in the Service Marketplace?", a: "Fixed-price packages for company setup and PRO, accounting and VAT, legal, HR and IT, delivered by partners we've vetted. We coordinate the work and stay your point of contact." },
+  { q: "Is the directory a recommendation?", a: "Results marked Suggested by SMEmarket are businesses we know. The rest come from public listings: a starting point, so always check a provider yourself." },
 ];
 
 /** Our own sites (this one, the app, Growth Studio) open in the same tab; anything else opens a new one. */
@@ -190,4 +189,4 @@ export const linkProps = (href: string) =>
   href.startsWith("http") && !isOwnSite(href) ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
 /** Pages this site renders. Any other path on the same domain belongs to the app, so it gets a normal page load. */
-export const SITE_ROUTES = ["/", "/brokerage", "/advisory", "/directory", "/about", "/contact", "/privacy", "/listings", "/listing", "/sell", "/login", "/admin"];
+export const SITE_ROUTES = ["/", "/marketing", "/advisory", "/directory", "/marketplace", "/training", "/brokerage", "/about", "/contact", "/privacy", "/listings", "/listing", "/sell", "/login", "/admin"];

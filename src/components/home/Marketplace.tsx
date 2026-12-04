@@ -59,7 +59,7 @@ export default function Marketplace({ head = true, cards = true }: { head?: bool
                 <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ink text-[15px] font-semibold text-lime md:size-10">{i + 1}</span>
                 <span className="block">
                   <h4 className="text-[17px] font-semibold leading-snug md:mt-6 md:text-[20px]">{t.t}</h4>
-                  <p className="mt-1 text-[15px] leading-relaxed text-ink-2 md:mt-2 md:text-[16px]">{t.d}</p>
+                  <p className="mt-1 hidden text-[15px] leading-relaxed text-ink-2 sm:block md:mt-2 md:text-[16px]">{t.d}</p>
                 </span>
               </div>
             ))}
@@ -78,7 +78,7 @@ export default function Marketplace({ head = true, cards = true }: { head?: bool
                 <dt className="text-[15px] text-muted sm:mt-5">{f.k}</dt>
                 <dd>
                   <span className="mt-1 block text-[clamp(1.8rem,3.6vw,3.2rem)] font-semibold leading-none tracking-tight">{f.v}</span>
-                  <span className="mt-2 block text-[15px] leading-relaxed text-ink-2 md:mt-3 md:text-[16px]">{f.d}</span>
+                  <span className="mt-2 hidden text-[15px] leading-relaxed text-ink-2 sm:block md:mt-3 md:text-[16px]">{f.d}</span>
                 </dd>
               </div>
             ))}
