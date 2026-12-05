@@ -7,7 +7,7 @@ import { NEXT_EVENT as E } from "@/lib/offers";
 import { prefill } from "@/lib/prefill";
 
 /**
- * The next live session, in full: date, place, price, the two half-day sessions (pick one to see its agenda),
+ * The next live session, in full: date, place, the two half-day sessions (pick one to see its agenda),
  * what you build and who teaches. Once the day has passed it turns into a "next date coming" note.
  */
 export default function NextEvent() {
@@ -52,7 +52,7 @@ export default function NextEvent() {
               </a>
             </li>
             <li className="flex items-start gap-3">
-              <Ticket className="mt-0.5 size-4 shrink-0 text-lime" /> {E.price}. {E.refund}.
+              <Ticket className="mt-0.5 size-4 shrink-0 text-lime" /> {E.refund}.
             </li>
           </ul>
 

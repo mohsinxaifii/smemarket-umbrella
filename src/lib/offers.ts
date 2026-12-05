@@ -29,7 +29,6 @@ export const MARKETING: Offer[] = [
     bullets: ["Campaigns set up and managed for you", "Creative tested every week", "Cost per enquiry on your dashboard"],
     img: "/images/shop-counter.jpg",
     href: growth("paid-ads"),
-    price: "AED 4,000 / month",
   },
   {
     slug: "seo-optimisation",
@@ -38,7 +37,6 @@ export const MARKETING: Offer[] = [
     bullets: ["Keyword research and on-page fixes", "Google Business Profile kept up to date", "Content that answers what customers search"],
     img: "/images/whiteboard.jpg",
     href: growth("seo-optimisation"),
-    price: "AED 2,500 / month",
   },
   {
     slug: "website-redesign",
@@ -47,7 +45,6 @@ export const MARKETING: Offer[] = [
     bullets: ["Designed and built for your business", "Mobile-first and fast", "Enquiry forms connected from day one"],
     img: "/images/desk-docs.jpg",
     href: growth("website-redesign"),
-    price: "AED 5,000 one-time",
   },
   {
     slug: "videography",
@@ -70,7 +67,6 @@ export const MARKETING: Offer[] = [
     bullets: ["Monthly content plan", "Posts, stories and reels", "Comments and DMs answered"],
     img: "/images/salon.jpg",
     href: growth("social-media-management"),
-    price: "AED 3,000 / month",
   },
   {
     slug: "sdr-outreach",
@@ -79,7 +75,6 @@ export const MARKETING: Offer[] = [
     bullets: ["Target list built for your market", "Email and LinkedIn outreach", "Meetings booked into your calendar"],
     img: "/images/team-meeting.jpg",
     href: growth("sdr-outreach"),
-    price: "AED 3,000 / month",
   },
   {
     slug: "enquiry-desk",
@@ -88,7 +83,6 @@ export const MARKETING: Offer[] = [
     bullets: ["WhatsApp, email and web forms in one place", "Replies in your tone, with your prices", "Hot leads handed to you right away"],
     img: "/images/cafe-owners.jpg",
     href: growth("enquiry-desk"),
-    price: "AED 2,500 / month",
   },
 ];
 
@@ -103,7 +97,6 @@ export const NEXT_EVENT = {
   ends: "2026-12-05T18:00:00+04:00",
   venue: "Dubai Founders HQ, Mezzanine floor, 25hours Hotel One Central, next to Dubai World Trade Centre",
   map: "https://www.google.com/maps/search/?api=1&query=Dubai%20Founders%20HQ%20Campus",
-  price: "AED 1,995 per seat, per session",
   refund: "Full refund if it isn't worth it",
   url: "https://operatorsroom.ai/",
   sessions: [

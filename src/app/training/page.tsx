@@ -59,7 +59,6 @@ export default function TrainingPage() {
         items={[
           { q: "Do I need tech skills?", a: "No. It's built for owners, not engineers, and you work on your own inbox, diary and pipeline with an instructor." },
           { q: "Which session should I pick?", a: `The Grok session (${E.sessions[0].time}) suits people new to AI who want a quick, simple setup. The Claude session (${E.sessions[1].time}) suits people already comfortable with AI who want to go deeper. You can book both.` },
-          { q: "What does it cost?", a: `${E.price}. ${E.refund}.` },
           { q: "What should I bring?", a: "Your laptop, and an active subscription for your session: SuperGrok for the morning, Claude Pro for the afternoon." },
           { q: "Can I bring my ops manager?", a: "Yes. Each person needs their own seat." },
           { q: "Can you train my team privately?", a: "Yes. Pick Training for my team in the form above and we'll plan it with you." },

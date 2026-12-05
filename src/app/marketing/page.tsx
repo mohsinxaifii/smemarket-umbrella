@@ -51,7 +51,7 @@ export default function MarketingPage() {
             </Button>
           </>
         }
-        note={<>{MARKETING.length} services · Studio pricing from AED 2,500 a month</>}
+        note={<>{MARKETING.length} services · month to month, no long contract</>}
       />
 
       <section id="services" className="section-y bg-paper-2">
@@ -86,7 +86,7 @@ export default function MarketingPage() {
             <span className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
             <span className="relative">
               <span className="text-[14px] font-medium uppercase tracking-wide text-lime">SME Growth Studio</span>
-              <span className="display mt-3 block max-w-2xl text-[clamp(2rem,4vw,3.4rem)]">Prices, dashboards and the full detail for every monthly service.</span>
+              <span className="display mt-3 block max-w-2xl text-[clamp(2rem,4vw,3.4rem)]">Dashboards and the full detail for every monthly service.</span>
               <span className="mt-6 inline-flex h-12 items-center gap-2 rounded-[12px] bg-lime px-5 text-[15px] font-medium text-black">
                 Visit Growth Studio <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
               </span>
