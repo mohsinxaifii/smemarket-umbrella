@@ -38,7 +38,7 @@ export function Dock({ slug, pri = 1, className = "" }: { slug: string; pri?: 1 
 }
 
 type Slug = (typeof ORDER)[number];
-type Spot = { x: number; y: number; w: number; pri: number; ok: boolean };
+type Spot = { x: number; y: number; w: number; pri: number; ok: boolean; key: Element };
 
 /**
  * On a service page (`only`), the page's one tile travels between focus points: the hero badge spot
@@ -68,7 +68,7 @@ function headingSpots(): Spot[] {
       const x = gutter ? r.left - size / 2 - 28 : line.right + size / 2 + 20;
       const y = line.top + line.height / 2;
       const ok = (gutter || x + size / 2 < innerWidth - 16) && y > 90 && y < innerHeight - 40;
-      out.push({ x, y, w: size, pri: 1, ok });
+      out.push({ x, y, w: size, pri: 1, ok, key: h });
       continue;
     }
     // phones: no gutter, so sit at the end of a heading line that leaves room (the last line first),
@@ -78,7 +78,7 @@ function headingSpots(): Spot[] {
     const x = fit ? fit.right + size / 2 + 14 : innerWidth - 16 - size / 2;
     const y = fit ? fit.top + fit.height / 2 : r.top - size / 2 - 8;
     const ok = y > 80 && y < innerHeight - 40;
-    out.push({ x, y, w: size, pri: 1, ok });
+    out.push({ x, y, w: size, pri: 1, ok, key: h });
   }
   return out;
 }
@@ -89,7 +89,7 @@ export default function Floaters({ only }: { only?: Slug } = {}) {
   useEffect(() => {
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const list: readonly Slug[] = only ? [only] : ORDER;
-    const st = list.map((_, i) => ({ x: innerWidth / 2, y: -200, s: 0.4, r: i * 40, vx: 0, vy: 0, o: 0 }));
+    const st = list.map((_, i) => ({ x: innerWidth / 2, y: -200, s: 0.4, r: i * 40, vx: 0, vy: 0, o: 0, key: null as Element | null, px: 0, py: 0 }));
     const usable = (el: HTMLElement, r: DOMRect) => {
       if (r.width < 2 || r.bottom < 40 || r.top > innerHeight - 20 || r.right < 0 || r.left > innerWidth) return false;
       const slide = el.closest<HTMLElement>("[data-slide]");
@@ -115,28 +115,37 @@ export default function Floaters({ only }: { only?: Slug } = {}) {
         if (!el) return;
         const spots: Spot[] = [...document.querySelectorAll<HTMLElement>(`[data-dock="${only ? "page" : slug}"]`)].map((d) => {
           const r = d.getBoundingClientRect();
-          return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, pri: +(d.dataset.pri || 1), ok: usable(d, r) };
+          return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, pri: +(d.dataset.pri || 1), ok: usable(d, r), key: d };
         });
         if (only) spots.push(...headingSpots());
         let best: (Spot & { score: number }) | null = null;
         for (const p of spots) {
           // visible spots win by priority, then by closeness to the focus line; hidden ones only as a fallback
-          const score = (p.ok ? 10000 * p.pri : 0) - Math.abs(p.y - focus);
+          // the spot it already holds gets a head start, so it doesn't flick between spots as sections pass
+          const score = (p.ok ? 10000 * p.pri : 0) - Math.abs(p.y - focus) + (p.key === st[i].key ? 160 : 0);
           if (!best || score > best.score) best = { ...p, score };
         }
         const s = st[i];
         if (!best) return;
-        // each shape lags a little differently while travelling, so they drift, not march; once it has arrived
-        // (close to its spot) it holds on tight, so it scrolls with whatever it sits on instead of trailing behind
+        // carried by its spot: if it is chasing the same spot as last frame, it first moves exactly as far as the
+        // spot moved (scroll, pin, card motion), so fast scrolling can never leave it behind; then it eases the
+        // remaining gap. A new spot is flown to with a little lag, so the tiles drift rather than march.
+        if (s.key === best.key) {
+          s.x += best.x - s.px;
+          s.y += best.y - s.py;
+        }
+        s.key = best.key;
+        s.px = best.x;
+        s.py = best.y;
         const near = Math.hypot(best.x - s.x, best.y - s.y) < 60;
-        const k = still ? 1 : near ? 0.6 : 0.11 + i * 0.012;
+        const k = still ? 1 : near ? 0.35 : 0.12 + i * 0.012;
         const nx = s.x + (best.x - s.x) * k, ny = s.y + (best.y - s.y) * k;
         s.vx = nx - s.x;
         s.vy = ny - s.y;
         s.x = nx;
         s.y = ny;
         s.s += (best.w / BASE - s.s) * (still ? 1 : 0.08);
-        s.o += ((best.ok ? 1 : 0) - s.o) * 0.08; // nowhere to sit: fade out while drifting toward the nearest spot
+        s.o += ((best.ok ? 1 : 0) - s.o) * (best.ok ? 0.08 : 0.3); // nowhere to sit: fade out quickly, so it never lingers over other content
         const bob = still ? 0 : Math.sin(t * 1.1 + i * 1.7) * 6;
         const tilt = still ? 0 : Math.max(-14, Math.min(14, s.vx * 0.6 - s.vy * 0.25));
         // stay upright so each symbol reads; just a gentle sway, plus a lean when moving
@@ -149,7 +158,11 @@ export default function Floaters({ only }: { only?: Slug } = {}) {
           el.style.width = el.style.height = `${size}px`;
         }
         el.style.transform = `translate(${s.x - size / 2}px, ${s.y - size / 2 + bob}px) rotate(${s.r + tilt}deg)`;
-        el.style.opacity = s.o.toFixed(3);
+        // a tile flying a long way (fast scroll past several sections) dims while it travels, so passing over text
+        // reads as movement, not as a tile sitting in the wrong place
+        const gap = Math.hypot(best.x - s.x, best.y - s.y);
+        const travel = still ? 1 : Math.max(0.3, Math.min(1, 1 - (gap - 80) / 360));
+        el.style.opacity = (s.o * travel).toFixed(3);
       });
     };
     frame();

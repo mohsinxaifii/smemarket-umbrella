@@ -22,7 +22,9 @@ export default function SmoothScroll() {
     // phones: the address bar showing/hiding resizes the viewport; don't recalculate every pin when it does
     ScrollTrigger.config({ ignoreMobileResize: true });
     if (prefersReducedMotion()) return;
-    lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    // wheel and trackpad: each notch travels a little less and glides out a little longer, so the page feels
+    // weighted and the floating tiles keep up. Touch stays native (a phone's own momentum feels right there).
+    lenis = new Lenis({ lerp: 0.08, wheelMultiplier: 0.85, smoothWheel: true });
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (t: number) => lenis?.raf(t * 1000);
     gsap.ticker.add(tick);
