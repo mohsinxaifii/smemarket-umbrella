@@ -95,7 +95,7 @@ async function google(key: string, q: string, area: string): Promise<Place[]> {
     businessStatus?: string;
   };
   const d = (await res.json()) as { places?: G[] };
-  return (d.places || [])
+  return rankByReviews((d.places || [])
     .filter((p) => p.businessStatus !== "CLOSED_PERMANENTLY" && p.displayName?.text)
     .map((p) => ({
       id: `g_${p.id}`,
@@ -109,7 +109,26 @@ async function google(key: string, q: string, area: string): Promise<Place[]> {
       rating: p.rating ?? null,
       reviews: p.userRatingCount ?? null,
       maps: p.googleMapsUri || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.displayName!.text)}`,
-    }));
+    })));
+}
+
+/**
+ * Best first: a rating weighted by how many people gave it (a Bayesian average). A business with a handful of
+ * reviews is pulled toward the typical rating, so 5.0 from 3 people doesn't outrank 4.7 from 800, and places with
+ * many good reviews rise. Unrated places go last; ties keep Google's relevance order.
+ */
+export function rankByReviews<T extends { rating: number | null; reviews: number | null }>(places: T[]): T[] {
+  const PRIOR = 4.2; // what a typical UAE business scores on Google
+  const WEIGHT = 25; // reviews it takes before a place's own rating counts for more than the prior
+  const score = (p: T) => {
+    if (p.rating == null) return -1;
+    const n = p.reviews ?? 0;
+    return (n / (n + WEIGHT)) * p.rating + (WEIGHT / (n + WEIGHT)) * PRIOR;
+  };
+  return places
+    .map((p, i) => ({ p, i, s: score(p) }))
+    .sort((a, b) => b.s - a.s || a.i - b.i)
+    .map((x) => x.p);
 }
 
 /* ---------------- OpenStreetMap ---------------- */
