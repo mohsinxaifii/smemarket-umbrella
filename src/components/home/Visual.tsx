@@ -1,13 +1,15 @@
 import { Check, Search } from "lucide-react";
 import { NEXT_EVENT } from "@/lib/offers";
 
-const panel = "w-[min(320px,80vw)] rounded-[20px] bg-white/95 p-4 text-black shadow-[0_30px_60px_-20px_rgba(0,0,0,.6)] backdrop-blur";
+// near-opaque white, so no backdrop blur (it cost a re-blur every frame and showed nothing). data-loop: its
+// looping animations only run while it is on screen (see SmoothScroll)
+const panel = "w-[min(320px,80vw)] rounded-[20px] bg-white/95 p-4 text-black shadow-[0_30px_60px_-20px_rgba(0,0,0,.6)]";
 
 /** A small, live-looking picture of each service in use, in black and white. Loops on its own. */
 export default function Visual({ slug }: { slug: string }) {
   if (slug === "marketing")
     return (
-      <div className={panel}>
+      <div data-loop className={panel}>
         <div className="flex items-center justify-between text-[12px]">
           <span className="font-medium">New enquiries</span>
           <span className="rounded-full bg-black px-2 py-0.5 text-white">This month</span>
@@ -27,7 +29,7 @@ export default function Visual({ slug }: { slug: string }) {
 
   if (slug === "advisory")
     return (
-      <div className={panel}>
+      <div data-loop className={panel}>
         <p className="text-[12px] text-black/50">Selling your business</p>
         <ul className="mt-3 space-y-2.5 text-[14px]">
           {["Valued", "Listed quietly", "Buyers checked", "Offer agreed"].map((t, i) => (
@@ -44,7 +46,7 @@ export default function Visual({ slug }: { slug: string }) {
 
   if (slug === "directory")
     return (
-      <div className="w-[min(320px,80vw)] space-y-2">
+      <div data-loop className="w-[min(320px,80vw)] space-y-2">
         <div className={`${panel} !p-3 flex items-center gap-2 text-[14px]`}>
           <Search className="size-4 shrink-0 text-black/40" />
           <span className="v-type overflow-hidden whitespace-nowrap">Accountant in Dubai</span>
@@ -63,7 +65,7 @@ export default function Visual({ slug }: { slug: string }) {
     );
 
   return (
-    <div className={panel}>
+    <div data-loop className={panel}>
       <div className="flex items-center justify-between text-[12px]">
         <span className="font-medium">{NEXT_EVENT.name}</span>
         <span className="text-black/50">Dubai</span>

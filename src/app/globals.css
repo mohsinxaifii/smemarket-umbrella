@@ -623,6 +623,8 @@ html[data-intro="play"] .intro .grain { animation: none; }
 @keyframes vRow { 0%, 38% { opacity: 0; transform: translateY(10px); } 46%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 .v-fill { animation: vFill 2.7s cubic-bezier(0.65, 0, 0.35, 1) infinite both; }
 @keyframes vFill { 0% { transform: scaleX(0); } 60%, 100% { transform: scaleX(1); } }
+/* looping widgets rest while off screen; SmoothScroll marks the ones in view with data-play */
+[data-loop]:not([data-play]) :is(.v-bar, .v-tick, .v-type, .v-caret, .v-row, .v-fill) { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   .v-bar, .v-tick, .v-type, .v-caret, .v-row, .v-fill { animation: none !important; }
   .v-type { width: auto; }

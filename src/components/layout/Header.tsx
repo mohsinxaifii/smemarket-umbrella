@@ -61,7 +61,7 @@ export default function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       {/* main row */}
-      <div className={clsx("border-b transition-colors duration-500", scrolled || open ? "border-white/10 bg-black/70 backdrop-blur-xl" : "border-transparent bg-transparent")}>
+      <div className={clsx("border-b transition-colors duration-500", scrolled || open ? "border-white/10 bg-black/80 backdrop-blur-md" : "border-transparent bg-transparent")}>
         <div className={clsx("container-x flex items-center justify-between gap-6 transition-[height] duration-500 ease-out-expo", scrolled ? "h-16" : "h-[76px]")}>
           <Logo onClick={() => setOpen(false)} tone="dark" className="h-6 w-auto md:h-7" />
 

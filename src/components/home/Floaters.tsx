@@ -16,12 +16,12 @@ const BASE = 160;
 const ICON = { marketing: TrendingUp, advisory: KeyRound, directory: Search, training: GraduationCap } as const;
 
 /** A frosted glass tile with a fine-line icon in the service's colour. */
-export function ServiceTile({ slug }: { slug: (typeof ORDER)[number] }) {
+export function ServiceTile({ slug, glass = true }: { slug: (typeof ORDER)[number]; glass?: boolean }) {
   const c = HUE[slug];
   const Icon = ICON[slug];
   return (
     <div
-      className="relative grid h-full w-full place-items-center overflow-hidden rounded-[30%] border border-white/15 backdrop-blur-xl"
+      className={`relative grid h-full w-full place-items-center overflow-hidden rounded-[30%] border border-white/15 ${glass ? "backdrop-blur-xl" : ""}`}
       style={{
         background: `linear-gradient(150deg, rgba(255,255,255,.16), rgba(255,255,255,.03) 55%), radial-gradient(120% 90% at 50% 120%, ${c}40, transparent 60%)`,
         boxShadow: `inset 0 1px 0 rgba(255,255,255,.25), inset 0 -18px 40px -20px ${c}66, 0 30px 60px -25px rgba(0,0,0,.8)`,
@@ -45,9 +45,9 @@ type Spot = { x: number; y: number; w: number; pri: number; ok: boolean; key: El
  * (<Dock slug="page" />) and every section heading, sitting in the left gutter beside it (or just after the
  * heading's first line when there is no gutter). The heading nearest the upper third of the screen wins.
  */
-function headingSpots(): Spot[] {
+function headingSpots(heads: Iterable<HTMLElement>): Spot[] {
   const out: Spot[] = [];
-  for (const h of document.querySelectorAll<HTMLElement>("main h1, main h2")) {
+  for (const h of heads) {
     const r = h.getBoundingClientRect();
     if (r.width < 2) continue;
     const range = document.createRange();
@@ -104,6 +104,31 @@ export default function Floaters({ only }: { only?: Slug } = {}) {
       if (card && (!top || !card.contains(top))) return false;
       return true;
     };
+    // spots and headings are looked up once a second, not every frame, and only those near the screen
+    // (tracked by an IntersectionObserver) are measured each frame
+    const nearby = new Set<Element>();
+    const io = new IntersectionObserver(
+      (es) =>
+        es.forEach((e) => {
+          if (e.isIntersecting) nearby.add(e.target);
+          else nearby.delete(e.target);
+        }),
+      { rootMargin: "60% 0px" },
+    );
+    let docks: HTMLElement[] = [];
+    let heads: HTMLElement[] = [];
+    const seen = new WeakSet<Element>();
+    const collect = () => {
+      docks = [...document.querySelectorAll<HTMLElement>("[data-dock]")];
+      heads = only ? [...document.querySelectorAll<HTMLElement>("main h1, main h2")] : [];
+      for (const el of [...docks, ...heads])
+        if (!seen.has(el)) {
+          seen.add(el);
+          io.observe(el);
+        }
+    };
+    collect();
+    const every = window.setInterval(collect, 1000);
     let raf = 0;
     const t0 = performance.now();
     const frame = () => {
@@ -113,11 +138,12 @@ export default function Floaters({ only }: { only?: Slug } = {}) {
       list.forEach((slug, i) => {
         const el = refs.current[i];
         if (!el) return;
-        const spots: Spot[] = [...document.querySelectorAll<HTMLElement>(`[data-dock="${only ? "page" : slug}"]`)].map((d) => {
+        const want = only ? "page" : slug;
+        const spots: Spot[] = docks.filter((d) => d.dataset.dock === want && nearby.has(d)).map((d) => {
           const r = d.getBoundingClientRect();
           return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, pri: +(d.dataset.pri || 1), ok: usable(d, r), key: d };
         });
-        if (only) spots.push(...headingSpots());
+        if (only) spots.push(...headingSpots(heads.filter((h) => nearby.has(h))));
         let best: (Spot & { score: number }) | null = null;
         for (const p of spots) {
           // visible spots win by priority, then by closeness to the focus line; hidden ones only as a fallback
@@ -126,7 +152,12 @@ export default function Floaters({ only }: { only?: Slug } = {}) {
           if (!best || score > best.score) best = { ...p, score };
         }
         const s = st[i];
-        if (!best) return;
+        if (!best) {
+          // nothing anywhere near the screen: fade out where it is
+          s.o += (0 - s.o) * 0.3;
+          el.style.opacity = s.o.toFixed(3);
+          return;
+        }
         // carried by its spot: if it is chasing the same spot as last frame, it first moves exactly as far as the
         // spot moved (scroll, pin, card motion), so fast scrolling can never leave it behind; then it eases the
         // remaining gap. A new spot is flown to with a little lag, so the tiles drift rather than march.
@@ -151,7 +182,7 @@ export default function Floaters({ only }: { only?: Slug } = {}) {
         // stay upright so each symbol reads; just a gentle sway, plus a lean when moving
         s.r = still ? 0 : Math.sin(t * 0.8 + i * 2.1) * 9;
         // sized for real (not scaled), so the glass and icon are always drawn sharp at the size they show at
-        const size = Math.round(BASE * s.s * 2) / 2;
+        const size = Math.round(BASE * s.s / 2) * 2; // whole 2px steps, so a growing tile redraws less often
         // only touch the size when it really changes: resizing every frame would force a layout every frame
         if (el.dataset.size !== String(size)) {
           el.dataset.size = String(size);
@@ -166,7 +197,11 @@ export default function Floaters({ only }: { only?: Slug } = {}) {
       });
     };
     frame();
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearInterval(every);
+      io.disconnect();
+    };
   }, [only]);
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-40 overflow-hidden">
@@ -175,7 +210,9 @@ export default function Floaters({ only }: { only?: Slug } = {}) {
           <span className="absolute inset-[-30%] rounded-full opacity-20" style={{ background: `radial-gradient(closest-side, ${HUE[slug]}, transparent)` }} />
           {/* dark backing travels with the tile, so it reads over bright photos */}
           <div className="relative h-full w-full rounded-[30%] bg-black/70">
-            <ServiceTile slug={slug} />
+            {/* no backdrop blur on the moving tiles: re-blurring what's behind them every frame is the costliest
+                thing on a phone, and their dark backing already does the job */}
+            <ServiceTile slug={slug} glass={false} />
           </div>
         </div>
       ))}

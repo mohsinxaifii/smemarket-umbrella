@@ -184,7 +184,7 @@ export default function ListingView() {
       </div>
 
       {/* phones: price and the next step, always within thumb's reach */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-rule bg-paper/95 px-4 py-3 backdrop-blur-xl lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-rule bg-paper/95 px-4 py-3 backdrop-blur-md lg:hidden">
         <div className="flex items-center gap-2">
           <span className="min-w-0 flex-1">
             <span className="block text-[12px] text-muted">Asking price</span>
