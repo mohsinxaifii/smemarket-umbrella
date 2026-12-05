@@ -54,6 +54,34 @@ export default function MarketingPage() {
         note={<>{MARKETING.length} services · month to month, no long contract</>}
       />
 
+      {/* straight after the hero: the way into Growth Studio, where owners see plans and run their marketing online */}
+      <section className="bg-paper pb-10 md:pb-14">
+        <div className="container-x">
+          <a
+            href={GROWTH.url}
+            target="_blank"
+            rel="noopener"
+            className="group relative flex flex-col gap-5 overflow-hidden rounded-[28px] border border-[#d4ff3f]/30 bg-[#d4ff3f]/[0.06] p-6 transition duration-500 hover:border-[#d4ff3f]/60 hover:bg-[#d4ff3f]/[0.1] md:flex-row md:items-center md:justify-between md:p-8"
+          >
+            <span aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-[#d4ff3f]/20 blur-3xl" />
+            <span className="relative">
+              <span className="flex items-center gap-2 text-[14px] font-medium text-lime">
+                <span className="relative flex size-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-60" />
+                  <span className="relative inline-flex size-2 rounded-full bg-lime" />
+                </span>
+                SME Growth Studio
+              </span>
+              <span className="mt-2 block text-[clamp(1.5rem,2.6vw,2.2rem)] font-medium leading-[1.1] tracking-[-0.04em]">Run your marketing online, with live dashboards.</span>
+              <span className="mt-2 block text-[15px] text-white/60 md:text-[16px]">See every plan, start in minutes, and watch your results as they come in.</span>
+            </span>
+            <span className="relative inline-flex h-12 shrink-0 items-center justify-center gap-2 self-start rounded-full bg-lime px-6 text-[15px] font-medium text-black shadow-[0_0_40px_-8px_rgba(212,255,63,.6)] md:self-auto">
+              Open Growth Studio <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
+            </span>
+          </a>
+        </div>
+      </section>
+
       <section id="services" className="section-y bg-paper-2">
         <div className="container-x">
           <SectionHead eyebrow="The services" title="Everything that brings customers in." intro="Hover or tap a service to see what you get, then ask us for a quote." />
