@@ -28,6 +28,12 @@ const HOLD = 7; // seconds per quote
  * swipe to jump. Pauses while pointed at, off screen, or in a hidden tab. Scrolling never drives it.
  */
 export default function Quotes() {
+  // not mounted at all until the quotes are real: its hooks would otherwise run against a section that isn't there
+  if (!QUOTES_ARE_REAL && process.env.NODE_ENV === "production") return null;
+  return <QuotesCarousel />;
+}
+
+function QuotesCarousel() {
   const root = useRef<HTMLElement>(null);
   const [idx, setIdx] = useState(0);
   const prev = useRef(0);
@@ -106,7 +112,6 @@ export default function Quotes() {
     sx.current = null;
   };
 
-  if (!QUOTES_ARE_REAL && process.env.NODE_ENV === "production") return null;
   return (
     <section
       ref={root}
