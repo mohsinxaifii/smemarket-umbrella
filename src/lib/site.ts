@@ -110,34 +110,20 @@ export const PILLARS: Pillar[] = [
   {
     slug: "directory",
     num: "03",
-    name: "Directory",
-    short: "Directory",
+    name: "Service Marketplace",
+    short: "Marketplace",
     job: "Find a trusted provider",
     line: "Businesses we suggest for PRO, accounting, legal, fit-out, IT and more, anywhere in the UAE.",
     bullets: ["Type what you need and where", "A short list of businesses we suggest", "Contact them directly, free"],
-    href: "/directory",
+    href: "/marketplace",
     cta: "Find a provider",
     icon: "search",
     tone: "bg-[#d5ece4]",
     person: { who: "james", mood: "happy", body: "Device", role: "Your finder" },
   },
   {
-    slug: "marketplace",
-    num: "04",
-    name: "Service Marketplace",
-    short: "Marketplace",
-    job: "Buy a ready-made service",
-    line: "Fixed-price packages from vetted partners: company setup, accounting and VAT, legal and IT. We coordinate the work.",
-    bullets: ["Clear scope and a fixed price, agreed upfront", "Delivered by partners we've vetted", "One point of contact: us"],
-    href: "/marketplace",
-    cta: "See packages",
-    icon: "store",
-    tone: "bg-[#dbe6ef]",
-    person: { who: "priya", mood: "calm", body: "Explaining", role: "Your coordinator" },
-  },
-  {
     slug: "training",
-    num: "05",
+    num: "04",
     name: "Training & Upskilling",
     short: "Training",
     job: "Put AI to work in your business",
@@ -173,14 +159,13 @@ export const DIRECTORY_CATEGORIES = ["PRO services", "Accounting & bookkeeping",
 export const EMIRATES = ["Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Ras Al Khaimah", "Fujairah", "Umm Al Quwain"];
 
 export const FAQ = [
-  { q: "What is SMEmarket?", a: "One team for running an SME in the UAE: marketing that brings in customers, help buying or selling a business, providers we suggest, fixed-price service packages, and training with people who've done it." },
+  { q: "What is SMEmarket?", a: "One team for running an SME in the UAE: marketing that brings in customers, help buying or selling a business, a marketplace of service providers we suggest, and training with people who've done it." },
   { q: "Do I need an account?", a: "No. Browse every listing freely, ask us about any of them, and list your own business with a short form." },
   { q: "How much does it cost to list my business?", a: "Listing is free. We charge a 5% success fee on the final sale price, payable only when the Sale & Purchase Agreement is signed. If it doesn't sell, you pay nothing." },
   { q: "Who can see my listing's details?", a: "Everyone sees the industry, area and figures. Your business name and anything else you share stay with our team until we've spoken to a serious buyer." },
   { q: "Are the figures on listings checked?", a: "We review every listing before it goes up. Price, sales and profit stay claims until a bank statement, VAT return or the books back them up." },
   { q: "How are marketing services priced?", a: "Each monthly service has its own clear price and one number we report on; websites and video shoots are a one-time price. Full prices are on the Growth Studio site, or ask us for a quote." },
-  { q: "What's in the Service Marketplace?", a: "Fixed-price packages for company setup and PRO, accounting and VAT, legal and IT, delivered by partners we've vetted. We coordinate the work and stay your point of contact." },
-  { q: "Is the directory a recommendation?", a: "Results marked Suggested by SMEmarket are businesses we know. The rest come from public listings: a starting point, so always check a provider yourself." },
+  { q: "Is the Service Marketplace a recommendation?", a: "Results marked Suggested by SMEmarket are businesses we know. The rest come from public listings: a starting point, so always check a provider yourself." },
 ];
 
 /** Our own sites (this one, the app, Growth Studio) open in the same tab; anything else opens a new one. */
@@ -189,4 +174,4 @@ export const linkProps = (href: string) =>
   href.startsWith("http") && !isOwnSite(href) ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
 /** Pages this site renders. Any other path on the same domain belongs to the app, so it gets a normal page load. */
-export const SITE_ROUTES = ["/", "/marketing", "/advisory", "/directory", "/marketplace", "/training", "/brokerage", "/about", "/contact", "/privacy", "/listings", "/listing", "/sell", "/login", "/admin"];
+export const SITE_ROUTES = ["/", "/marketing", "/advisory", "/marketplace", "/training", "/brokerage", "/about", "/contact", "/privacy", "/listings", "/listing", "/sell", "/login", "/admin"];

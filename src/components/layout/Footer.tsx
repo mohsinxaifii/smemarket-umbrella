@@ -32,7 +32,7 @@ export default function Footer() {
           </div>
 
           {/* the team: one tile each, in their service's colour, standing fully in frame */}
-          <ul className="grid grid-cols-5 gap-1.5 sm:gap-3">
+          <ul className="grid grid-cols-4 gap-1.5 sm:gap-3">
             {PILLARS.map((p, i) => (
               <li key={p.slug}>
                 <SmartLink

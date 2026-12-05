@@ -1,6 +1,5 @@
 import Hero from "@/components/home/Hero";
 import Services from "@/components/home/Services";
-import Featured from "@/components/home/Featured";
 import Numbers from "@/components/home/Numbers";
 import HowItWorks from "@/components/home/HowItWorks";
 import Compare from "@/components/home/Compare";
@@ -12,7 +11,7 @@ import { FAQ } from "@/lib/site";
 
 /**
  * Written for a first-time visitor. In order:
- * what this is → everything we do → what's for sale today → why it matters → how it works →
+ * what this is → everything we do → why it matters → how it works →
  * how it's different → why it's safe → what selling costs → who it's for → questions.
  */
 export default function Home() {
@@ -20,7 +19,6 @@ export default function Home() {
     <>
       <Hero />
       <Services />
-      <Featured />
       <Numbers />
       <HowItWorks />
       <Compare />

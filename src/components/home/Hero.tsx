@@ -13,7 +13,6 @@ const SCENES = [
   { says: "more customers", img: "/images/cafe-owners.jpg", alt: "Two café owners behind their counter" },
   { says: "buying or selling", img: "/images/handshake.jpg", alt: "Two business owners shaking hands on a deal" },
   { says: "trusted providers", img: "/images/desk-docs.jpg", alt: "A business owner going through paperwork" },
-  { says: "ready-made services", img: "/images/accountant.jpg", alt: "An accountant at work" },
   { says: "putting AI to work", img: "/images/team-meeting.jpg", alt: "A team in a workshop" },
 ];
 
@@ -145,7 +144,7 @@ export default function Hero() {
 
       {/* the five services, like stories: the current one fills its line */}
       <nav aria-label="Our services" className="container-x relative z-[4] pb-6 md:pb-10" onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)}>
-        <ul ref={row} className="-mx-5 flex gap-5 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-5 md:gap-6 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
+        <ul ref={row} className="-mx-5 flex gap-5 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
           {PILLARS.map((p, i) => {
             const on = i === k;
             return (

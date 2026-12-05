@@ -92,24 +92,6 @@ export const MARKETING: Offer[] = [
   },
 ];
 
-export type Package = { name: string; cat: string; line: string; includes: string[] };
-
-/** Service Marketplace: fixed-price packages from vetted partners, coordinated by us. */
-export const PACKAGE_CATS = ["Company setup & PRO", "Accounting & tax", "Legal", "IT & setup"] as const;
-
-export const PACKAGES: Package[] = [
-  { cat: "Company setup & PRO", name: "Trade licence setup", line: "Mainland or free zone, from choosing the activity to the licence in your hand.", includes: ["Activity and jurisdiction advice", "Name reservation and approvals", "Licence issued"] },
-  { cat: "Company setup & PRO", name: "Visa processing", line: "Investor, partner and employee visas, handled end to end.", includes: ["Entry permit and status change", "Medical and Emirates ID booking", "Visa stamping"] },
-  { cat: "Company setup & PRO", name: "Licence renewal", line: "Renewed on time, every year, without the paperwork chase.", includes: ["Reminder before it's due", "Documents prepared", "Renewal filed"] },
-  { cat: "Accounting & tax", name: "Monthly bookkeeping", line: "Your books kept up to date every month, ready for VAT and year-end.", includes: ["Bank and sales reconciled", "Monthly profit and loss", "A named accountant"] },
-  { cat: "Accounting & tax", name: "VAT registration & filing", line: "Registered with the FTA and every return filed on time.", includes: ["FTA registration", "Quarterly VAT returns", "Reminders before deadlines"] },
-  { cat: "Accounting & tax", name: "Corporate tax", line: "Registration and your annual corporate tax return, done right.", includes: ["Corporate tax registration", "Annual return prepared and filed", "Small business relief checked"] },
-  { cat: "Legal", name: "Contracts & agreements", line: "Partner, supplier and customer agreements drafted or reviewed.", includes: ["Drafting or review", "Plain-English summary", "One round of changes"] },
-  { cat: "Legal", name: "Trademark registration", line: "Protect your name and logo in the UAE.", includes: ["Availability search", "Application filed", "Follow-up to registration"] },
-  { cat: "IT & setup", name: "Business email & domain", line: "Your own domain and professional email, set up and secured.", includes: ["Domain registered", "Google Workspace or Microsoft 365", "Devices connected"] },
-  { cat: "IT & setup", name: "POS & payments", line: "A point-of-sale and card payments set up for your shop or café.", includes: ["POS chosen for your business", "Card terminal and payment links", "Staff shown how to use it"] },
-];
-
 /** The next live session (from operatorsroom.ai, run by SME Market). After `ends` the Training page says a new date is coming. */
 export const NEXT_EVENT = {
   name: "Operators Room",

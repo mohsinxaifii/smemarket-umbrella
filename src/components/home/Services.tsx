@@ -58,7 +58,7 @@ export default function Services() {
           </div>
 
           {rest.map((p, i) => (
-            <div key={p.slug} data-reveal>
+            <div key={p.slug} data-reveal className={i === rest.length - 1 ? "col-span-2" : undefined}>
               <TiltLink href={p.href} tip={`Open ${p.name}`} className={`group relative flex h-full min-h-[190px] flex-col overflow-hidden rounded-[22px] p-4 text-ink sm:min-h-[230px] sm:rounded-[28px] sm:p-5 transition-[transform] duration-300 ease-out md:p-6 ${p.tone}`}>
                 <div className="flex items-center justify-between">
                   <p className="hidden text-[13px] font-semibold text-ink/60 sm:block">{p.job}</p>

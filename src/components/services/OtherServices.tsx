@@ -12,9 +12,9 @@ export default function OtherServices({ current }: { current: string }) {
       <div className="container-x">
         <p className="label !text-paper/60">More from SMEmarket</p>
         <h2 className="display mt-4 text-section">One team for the rest of your business, too.</h2>
-        <Reveal className="mt-7 grid grid-cols-2 gap-2.5 sm:gap-3 md:mt-12 md:gap-4 lg:grid-cols-4" stagger={0.08}>
-          {rest.map((p) => (
-            <div key={p.slug} data-reveal>
+        <Reveal className="mt-7 grid grid-cols-2 gap-2.5 sm:gap-3 md:mt-12 md:gap-4 lg:grid-cols-3" stagger={0.08}>
+          {rest.map((p, i) => (
+            <div key={p.slug} data-reveal className={i === rest.length - 1 ? "col-span-2 lg:col-span-1" : undefined}>
               <TiltLink href={p.href} tip={`Open ${p.name}`} className={`group relative flex h-full min-h-[150px] flex-col rounded-[20px] p-4 text-ink sm:min-h-[210px] sm:rounded-[24px] sm:p-5 transition-[transform] duration-300 ease-out md:p-6 ${p.tone}`}>
                 <span className="flex items-center justify-between">
                   <span className="grid size-10 place-items-center rounded-xl bg-ink text-lime">

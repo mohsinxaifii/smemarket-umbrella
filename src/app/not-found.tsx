@@ -8,7 +8,7 @@ const ROUTES = [
   { href: "/marketing", l: "Marketing & Growth" },
   { href: APP.listings, l: "Businesses for sale" },
   { href: "/advisory", l: "Buy or sell a business" },
-  { href: "/directory", l: "Find a provider" },
+  { href: "/marketplace", l: "Find a provider" },
   { href: "/contact", l: "Talk to our team" },
 ];
 

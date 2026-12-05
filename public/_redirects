@@ -1,2 +1,6 @@
 /brokerage /advisory 301
 /brokerage/ /advisory/ 301
+/directory /marketplace 301
+/directory/ /marketplace/ 301
+/directory /marketplace 301
+/directory/ /marketplace/ 301

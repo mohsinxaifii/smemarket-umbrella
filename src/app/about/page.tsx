@@ -75,7 +75,7 @@ export default function AboutPage() {
         <div className="container-x">
           <p className="label">One team</p>
           <h2 className="display mt-4 max-w-3xl text-section">Buy. Sell. Grow. With the same people throughout.</h2>
-          <Reveal className="-mx-5 mt-7 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] max-md:[&>*]:w-[46%] max-md:[&>*]:shrink-0 max-md:[&>*]:snap-start max-md:[&>*]:scroll-ml-5 md:mx-0 md:mt-14 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-5 [&::-webkit-scrollbar]:hidden" stagger={0.07}>
+          <Reveal className="-mx-5 mt-7 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] max-md:[&>*]:w-[46%] max-md:[&>*]:shrink-0 max-md:[&>*]:snap-start max-md:[&>*]:scroll-ml-5 md:mx-0 md:mt-14 md:grid md:grid-cols-2 md:gap-4 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden" stagger={0.07}>
             {PILLARS.map((p) => (
               <SmartLink key={p.slug} href={p.href} data-reveal className="group flex flex-col overflow-hidden rounded-[24px] bg-card ring-1 ring-rule">
                 <span className={`relative block h-[140px] md:h-[170px] ${p.tone}`}>

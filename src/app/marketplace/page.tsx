@@ -1,94 +1,87 @@
 import type { Metadata } from "next";
+import { Search } from "lucide-react";
+import { SplitHeading, Reveal } from "@/components/ui/Reveal";
+import Character from "@/components/ui/Character";
 import Image from "next/image";
-import { BadgeCheck, Handshake, ReceiptText } from "lucide-react";
-import PageHero from "@/components/ui/PageHero";
-import Button from "@/components/ui/Button";
+import DirectorySearch from "@/components/directory/DirectorySearch";
+import CategoryGrid from "@/components/directory/CategoryGrid";
+import Faq from "@/components/home/Faq";
 import FormBlock from "@/components/ui/FormBlock";
 import LeadForm from "@/components/forms/LeadForm";
-import SectionHead from "@/components/ui/SectionHead";
-import { Reveal } from "@/components/ui/Reveal";
-import Faq from "@/components/home/Faq";
-import PackageGrid from "@/components/services/PackageGrid";
 import OtherServices from "@/components/services/OtherServices";
-import { PACKAGES, PACKAGE_CATS } from "@/lib/offers";
-import { getPillar } from "@/lib/site";
+import { DIRECTORY_CATEGORIES, EMIRATES, getPillar } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Service Marketplace: fixed-price packages for SMEs",
-  description: "Company setup and PRO, accounting and VAT, legal and IT for UAE SMEs, as fixed-price packages from vetted partners. SMEmarket coordinates the work.",
+  title: "Service Marketplace: providers we suggest",
+  description: "Find PRO, accounting, legal, fit-out and IT providers anywhere in the UAE. Businesses we suggest come first, with phone, website and map.",
   alternates: { canonical: "/marketplace" },
 };
 
-const WHY = [
-  { icon: ReceiptText, t: "A fixed price", d: "Scope and price agreed before anything starts. No hourly surprises." },
-  { icon: BadgeCheck, t: "Vetted partners", d: "Every partner is checked by us before they deliver a single package." },
-  { icon: Handshake, t: "One point of contact", d: "You deal with us. We chase the partner, the paperwork and the deadlines." },
-];
-
 export default function MarketplacePage() {
-  const p = getPillar("marketplace");
+  const p = getPillar("directory");
   return (
     <>
-      <PageHero
-        eyebrow="Service Marketplace · by SMEmarket"
-        title="The services every SME needs, at a fixed price."
-        intro="Company setup and PRO, accounting and VAT, legal and IT. Ready-made packages from partners we've vetted, coordinated by our team."
-        image="/images/accountant.jpg"
-        alt="An accountant going through paperwork"
-        person={p.person}
-        tone={p.tone}
-        actions={
-          <>
-            <Button href="#packages" size="lg" arrow className="!rounded-full">
-              Browse packages
-            </Button>
-            <Button href="#ask" size="lg" variant="outline" className="!rounded-full">
-              Ask for something else
-            </Button>
-          </>
-        }
-        note={<>{PACKAGES.length} packages across {PACKAGE_CATS.length} categories</>}
-      />
-
-      <section className="section-y bg-ink text-paper">
-        <div className="container-x">
-          <SectionHead dark eyebrow="Why buy here" title="Like hiring in-house, without the hiring." />
-          <Reveal className="mt-8 grid gap-3 md:mt-12 md:grid-cols-3 md:gap-4" stagger={0.1}>
-            {WHY.map((w) => (
-              <div key={w.t} data-reveal className="group flex items-center gap-4 rounded-[20px] border border-rule-dark p-4 transition duration-300 hover:border-lime sm:block sm:rounded-[24px] sm:p-6 md:p-8">
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-lime text-ink transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
-                  <w.icon className="size-5" />
-                </span>
-                <h3 className="text-[19px] font-semibold tracking-tight sm:mt-8 sm:text-[22px]">{w.t}</h3>
-                <p className="mt-2 hidden text-[15px] leading-relaxed text-paper/70 sm:block md:text-[16px]">{w.d}</p>
-              </div>
-            ))}
-          </Reveal>
-        </div>
-      </section>
-
-      <section id="packages" className="section-y bg-paper-2">
-        <div className="container-x">
-          <SectionHead eyebrow="Packages" title="Pick a package. We'll quote it today." intro="Filter by what you need, then tap Request. Your choice lands in the form, ready to send." />
-          <div className="mt-8 md:mt-12">
-            <PackageGrid />
+      <section className="bg-paper pb-14 pt-[108px] md:pb-20 md:pt-[128px]">
+        <div className="container-x grid items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:has-[[data-dir-results]]:grid-cols-1 [&:has([data-dir-results])>div:last-child]:!hidden">
+          <div>
+            <p className="label">Service Marketplace · by SMEmarket</p>
+            <SplitHeading as="h1" immediate className="display mt-4 text-[clamp(2.6rem,min(5.8vw,10vh),5.4rem)]">
+              What do you need help with?
+            </SplitHeading>
+            <p className="mt-5 max-w-xl animate-[pageIn_.8s_cubic-bezier(.16,1,.3,1)_.3s_both] text-[18px] leading-relaxed text-ink-2 md:text-[20px]">
+              Type a service and an area in the UAE. We suggest businesses we know first, then more from public listings, with how to reach them.
+            </p>
+            <div className="mt-8 animate-[pageIn_.8s_cubic-bezier(.16,1,.3,1)_.45s_both]">
+              <DirectorySearch />
+            </div>
+          </div>
+          <div className="relative hidden animate-[pageIn_1s_cubic-bezier(.16,1,.3,1)_.2s_both] lg:block">
+            <div className="relative aspect-[4/4.4] overflow-hidden rounded-[32px]">
+              <Image quality={90} src="/images/desk-docs.jpg" alt="A business owner going through paperwork at her desk" fill priority sizes="40vw" className="object-cover object-[40%_center]" />
+            </div>
+            <div className={`absolute -bottom-6 -left-6 overflow-hidden rounded-[24px] ring-4 ring-paper ${p.tone}`}>
+              <Character who={p.person.who} mood={p.person.mood} body={p.person.body} size={150} className="translate-y-[8%]" eager />
+            </div>
           </div>
         </div>
       </section>
 
+      <section className="section-y bg-paper-2">
+        <div className="container-x">
+          <p className="label">Categories</p>
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <h2 className="display mt-4 max-w-2xl text-section">The help every SME needs, sooner or later.</h2>
+            <p className="text-[16px] text-muted">Tap a category to search it.</p>
+          </div>
+          <CategoryGrid />
+          <p className="mt-8 text-[16px] text-ink-2">
+            Across all seven emirates: <span className="text-muted">{EMIRATES.join(" · ")}</span>
+          </p>
+        </div>
+      </section>
+
+      {/* how it works */}
       <section className="section-y bg-paper">
-        <div className="container-x grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
-          <div className="relative aspect-[16/11] overflow-hidden rounded-[28px]">
-            <Image src="/images/signing.jpg" alt="Someone signing a document" fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
+        <div className="container-x grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+          <div className="relative">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[24px] md:aspect-[4/3.4] md:rounded-[32px]">
+              <Image src="/images/dubai-shop-owner.jpg" alt="A shop owner in Dubai" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
+            </div>
+            <p className="absolute -bottom-5 right-5 flex max-w-[280px] items-center gap-2.5 rounded-2xl bg-ink px-4 py-3 text-[15px] font-semibold leading-snug text-paper shadow-xl">
+              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-lime text-ink">
+                <Search className="size-4" />
+              </span>
+              “PRO services for visa renewal in Dubai”
+            </p>
           </div>
           <div>
             <p className="label">How it works</p>
-            <h2 className="display mt-4 text-section">Request, approve, done.</h2>
+            <h2 className="display mt-4 text-section">Ask in plain words. Get a short list.</h2>
             <Reveal as="ol" className="mt-8 space-y-3" stagger={0.1}>
               {[
-                ["Request a package", "Or tell us what you need if it isn't listed."],
-                ["Get a fixed quote", "Scope, price and timeline, from a partner we've vetted."],
-                ["We coordinate it", "We keep the partner on time and keep you posted until it's done."],
+                ["Say what you need and where", "“Accountant for VAT registration in Dubai” works. So does “fit-out in Business Bay”."],
+                ["See who we suggest, right away", "Businesses we know come first, then more from public listings: phone, website, email or map."],
+                ["Contact them directly", "No middleman, no fee to you. If nobody fits, tell us and we'll find someone."],
               ].map(([t, d], i) => (
                 <li key={t} data-reveal className="flex gap-4 rounded-[22px] bg-paper-2 p-5">
                   <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ink text-[14px] font-semibold text-lime">{i + 1}</span>
@@ -104,38 +97,43 @@ export default function MarketplacePage() {
       </section>
 
       <FormBlock
-        id="ask"
-        eyebrow="Request a package"
-        title="What do you need done?"
-        intro="Pick a category, or just describe it. We'll come back with a fixed quote from a vetted partner."
+        id="add"
+        eyebrow="For providers"
+        title="Add your services to our marketplace."
+        intro="Offer services to UAE SMEs? Send us your company now. Our own partner list is coming soon, and we'll be in touch."
         person={p.person}
         tone={p.tone}
-        wa="Hi SMEmarket, I'd like a quote for a service package."
+        wa="Hi SMEmarket, I'd like to add my company to the Service Marketplace."
       >
         <LeadForm
-          type="marketplace"
-          topics={[...PACKAGE_CATS, "Something else"]}
-          topicLabel="Category"
-          messageLabel="What do you need?"
-          messagePlaceholder="The package, or what you need done, and by when."
-          messageRequired
-          submitLabel="Get a quote"
-          meta={{ source: "marketplace" }}
+          type="directory-listing"
+          businessRequired
+          businessLabel="Company name"
+          selects={[
+            { name: "category", label: "Category", options: DIRECTORY_CATEGORIES },
+            { name: "area", label: "Area", options: [...EMIRATES, "UAE-wide / other"], optional: true },
+          ]}
+          askSite
+          messagePlaceholder="What you offer and who you work with."
+          submitLabel="Add my company"
+          doneTitle="Thanks"
+          doneBody="Thanks. We'll be in touch as our partner list opens, usually within a few business days."
+          meta={{ source: "directory" }}
         />
       </FormBlock>
 
       <Faq
         tone="bg-paper-2"
-        title="The marketplace, answered."
+        title="The Service Marketplace, answered."
         items={[
-          { q: "Who does the work?", a: "Partners we've vetted: licensed PRO agents, accountants, lawyers and IT firms. We coordinate and stay your point of contact." },
-          { q: "How is the price set?", a: "Each package has a fixed scope. You get a fixed quote before anything starts, and that's what you pay." },
-          { q: "What if what I need isn't listed?", a: "Ask anyway. Use the form with Something else and we'll find the right partner." },
-          { q: "Are you a partner? Can I offer my services here?", a: "Yes. Send your company through the Directory page and tell us what you'd like to offer." },
+          { q: "Is it free to use?", a: "Yes. Searching and contacting providers is free. You deal with them directly." },
+          { q: "Where do the results come from?", a: "Results marked Suggested by SMEmarket are businesses on our own list. The rest come from public business listings and maps: a starting point, not a recommendation. Always check a provider yourself before you hire them." },
+          { q: "I can't find what I need.", a: "Try fewer words, or a different area. Still nothing? Message us on WhatsApp with what you need and where, and we'll find someone." },
+          { q: "How do I list my company?", a: "Use the form above. We're building our own list of partners and will contact you when it opens." },
         ]}
       />
 
-      <OtherServices current="marketplace" />
+      <OtherServices current="directory" />
     </>
   );
 }

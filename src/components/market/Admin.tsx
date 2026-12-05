@@ -51,7 +51,7 @@ export default function Admin() {
   const count = (rows: Row[] | undefined, k: string, v: string) => rows?.filter((r) => r[k] === v).length ?? 0;
   const tabs: { k: Tab; l: string; n: number }[] = [
     { k: "listings", l: "Listings", n: count(d?.listings, "status", "pending") },
-    { k: "providers", l: "Directory", n: count(d?.providers, "status", "pending") },
+    { k: "providers", l: "Marketplace", n: count(d?.providers, "status", "pending") },
     { k: "leads", l: "Leads", n: count(d?.leads, "status", "new") },
   ];
   const btn = "inline-flex h-9 items-center gap-1.5 rounded-[8px] px-3 text-[14px] font-semibold";
