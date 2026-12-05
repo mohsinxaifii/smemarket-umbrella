@@ -1,180 +1,161 @@
 "use client";
-import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import clsx from "clsx";
-import { ArrowUpRight } from "lucide-react";
-import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import { onReveal } from "@/lib/reveal";
-import { PILLARS } from "@/lib/site";
-import SmartLink from "@/components/ui/SmartLink";
+import { useEffect, useRef } from "react";
+import { ArrowDown } from "lucide-react";
+import { Cluster } from "./Floaters";
+import { HUE } from "@/lib/hues";
 
-/** One scene per service, in the same order as PILLARS: what the line says, and the photo behind it. */
-const SCENES = [
-  { says: "more customers", img: "/images/cafe-owners.jpg", alt: "Two café owners behind their counter" },
-  { says: "buying or selling", img: "/images/handshake.jpg", alt: "Two business owners shaking hands on a deal" },
-  { says: "trusted providers", img: "/images/desk-docs.jpg", alt: "A business owner going through paperwork" },
-  { says: "putting AI to work", img: "/images/team-meeting.jpg", alt: "A team in a workshop" },
+const ell = (rx: number, ry: number) => `M ${rx} 0 A ${rx} ${ry} 0 1 1 ${-rx} 0 A ${rx} ${ry} 0 1 1 ${rx} 0`;
+const ORBIT_DOTS = [
+  { c: HUE.marketing, path: ell(92, 44), t: 38, delay: 0 },
+  { c: HUE.advisory, path: ell(66, 31), t: 28, delay: -9 },
+  { c: HUE.directory, path: ell(92, 44), t: 38, delay: -19 },
+  { c: HUE.training, path: ell(66, 31), t: 28, delay: -23 },
 ];
 
-const MS = 3600;
+import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
+import { getLenis } from "@/components/layout/SmoothScroll";
+import { onReveal } from "@/lib/reveal";
 
 /**
- * One promise over a full-screen photo that changes with each service. Every few seconds the next service's
- * photo fades in over the last, the line under the headline changes, and its name along the bottom fills
- * its progress line, like stories. Hover a name to jump to it.
+ * Black and grainy.
+ * A soft light follows the cursor. One line rises word by word; the four services sit beneath it.
  */
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
-  const row = useRef<HTMLUListElement>(null);
-  const [k, setK] = useState(0);
-  const [held, setHeld] = useState(false);
-  const [live, setLive] = useState(false);
-
-  const show = (i: number) => setK(i);
-  // hovering across the names shouldn't flick through every photo: wait a beat before switching
-  const hover = useRef(0);
-  const hoverTo = (i: number) => {
-    clearTimeout(hover.current);
-    hover.current = window.setTimeout(() => show(i), 140);
-  };
-  useEffect(() => () => clearTimeout(hover.current), []);
-
-  // phones: keep the current service's name in view as the row scrolls sideways
-  useEffect(() => {
-    const ul = row.current;
-    const li = ul?.children[k] as HTMLElement | undefined;
-    if (!ul || !li || ul.scrollWidth <= ul.clientWidth) return;
-    ul.scrollTo({ left: li.offsetLeft - 20, behavior: "smooth" });
-  }, [k]);
-
-  useEffect(() => {
-    if (held || prefersReducedMotion()) return;
-    let t = 0;
-    const cancel = onReveal(() => {
-      setLive(true);
-      t = window.setInterval(() => show((k + 1) % SCENES.length), MS);
-    });
-    return () => {
-      cancel();
-      clearInterval(t);
-    };
-  }, [held, k]);
-
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
-      const intro = gsap.timeline({ paused: true });
-      intro
-        .fromTo("[data-photo-wrap]", { scale: 1.15 }, { scale: 1, duration: 2.4, ease: "expo.out" }, 0)
-        .from("[data-line]", { yPercent: 110, duration: 1.1, ease: "expo.out", stagger: 0.1 }, 0.1)
-        .from("[data-fade]", { y: 16, opacity: 0, duration: 0.8, ease: "power3.out", stagger: 0.08 }, 0.45)
-        .from("[data-tab]", { y: 24, opacity: 0, duration: 0.8, ease: "expo.out", stagger: 0.07 }, 0.7);
-      const cancel = onReveal(() => intro.play());
+      const q = gsap.utils.selector(root);
+      gsap.set(q("[data-word]"), { yPercent: 110 });
+      gsap.set(q("[data-in]"), { autoAlpha: 0, y: 20 });
+      const cancel = onReveal(() => {
+        gsap
+          .timeline({ delay: 0.1 })
+          .to(q("[data-word]"), { yPercent: 0, duration: 1.2, ease: "expo.out", stagger: 0.06 }, 0.1)
+          .to(q("[data-in]"), { autoAlpha: 1, y: 0, duration: 1, ease: "expo.out", stagger: 0.1 }, 0.6);
+      });
       return cancel;
     },
     { scope: root },
   );
 
+  // cursor: a light that follows with a little lag, lighting up the grain beneath it; the four tiles drift
+  // against the pointer at different depths so the hero feels like a space you can look around in
+  useEffect(() => {
+    const el = root.current!;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fine = matchMedia("(pointer: fine)").matches;
+    const tiles = [...el.querySelectorAll<HTMLElement>("[data-cluster] > span")];
+    const tx = tiles.map((t) => gsap.quickTo(t, "x", { duration: 1.2, ease: "power3.out" }));
+    const ty = tiles.map((t) => gsap.quickTo(t, "y", { duration: 1.2, ease: "power3.out" }));
+    const DEPTH = [38, -26, -44, 30];
+    const head = el.querySelector("h1");
+    // with no cursor on the hero (not arrived yet, left, or a touch screen) the light rests on the heading and drifts slowly round it
+    let over = false;
+    const idle = (time: number) => {
+      const r = el.getBoundingClientRect();
+      const h = head?.getBoundingClientRect();
+      const cx = h ? h.left - r.left + h.width / 2 : r.width / 2;
+      const cy = h ? h.top - r.top + h.height / 2 : r.height * 0.45;
+      const s = still ? 0 : time / 1000;
+      tgt.x = cx + Math.sin(s * 0.35) * (h ? h.width * 0.3 : 200);
+      tgt.y = cy + Math.sin(s * 0.5 + 1) * (h ? h.height * 0.35 : 80);
+      tgt.a = 0.8;
+    };
+    const cur = { x: innerWidth / 2, y: innerHeight * 0.45, a: 0 };
+    const tgt = { ...cur };
+    const onMove = (e: PointerEvent) => {
+      if (!fine || still) return;
+      over = true;
+      const r = el.getBoundingClientRect();
+      tgt.x = e.clientX - r.left;
+      tgt.y = e.clientY - r.top;
+      tgt.a = 1;
+      const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
+      tiles.forEach((_, i) => {
+        tx[i](nx * DEPTH[i]);
+        ty[i](ny * DEPTH[i]);
+      });
+    };
+    const onLeave = () => (over = false);
+    let raf = 0;
+    // only run while the hero is on screen
+    let seen = true;
+    const io = new IntersectionObserver(([e]) => {
+      const was = seen;
+      seen = e.isIntersecting;
+      if (seen && !was) raf = requestAnimationFrame(tick);
+    });
+    io.observe(el);
+    const tick = (time: number) => {
+      if (!seen) return;
+      raf = requestAnimationFrame(tick);
+      if (!over) idle(time);
+      const k = over ? 0.12 : 0.04;
+      cur.x += (tgt.x - cur.x) * k;
+      cur.y += (tgt.y - cur.y) * k;
+      cur.a += (tgt.a - cur.a) * 0.05;
+      el.style.setProperty("--mx", `${cur.x}px`);
+      el.style.setProperty("--my", `${cur.y}px`);
+      el.style.setProperty("--ma", cur.a.toFixed(3));
+    };
+    idle(performance.now());
+    cur.x = tgt.x;
+    cur.y = tgt.y;
+    raf = requestAnimationFrame(tick);
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerleave", onLeave);
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerleave", onLeave);
+    };
+  }, []);
+
   return (
-    <section ref={root} className="relative flex min-h-[100svh] flex-col overflow-hidden bg-ink text-paper md:min-h-[max(100svh,680px)]">
-      {/* the photos: a slow crossfade between services; each settles from a light zoom while it shows,
-          and only resets once it's hidden again, so nothing ever jumps */}
-      <div data-photo-wrap className="absolute inset-0">
-        {SCENES.map((s, i) => {
-          const on = i === k;
-          return (
-            <div
-              key={s.img}
-              aria-hidden={!on}
-              className={clsx("absolute inset-0 overflow-hidden transition-opacity duration-[1200ms] ease-in-out will-change-[opacity]", on ? "z-[2] opacity-100" : "z-[1] opacity-0")}
-            >
-              <Image
-                src={s.img}
-                alt={s.alt}
-                fill
-                {...(i === 0 ? { priority: true } : { loading: "eager" as const })}
-                quality={90}
-                sizes="100vw"
-                className={clsx(
-                  "object-cover will-change-transform",
-                  on && live ? "scale-100 transition-transform duration-[7000ms] ease-out" : "scale-[1.08] transition-transform delay-[1200ms] duration-0",
-                )}
-              />
-            </div>
-          );
-        })}
-      </div>
-      <div className="absolute inset-0 z-[3] bg-ink/55" />
-      <div className="absolute inset-x-0 bottom-0 z-[3] h-3/4 bg-gradient-to-t from-ink via-ink/60 to-transparent" />
-      <div className="absolute inset-x-0 top-0 z-[3] h-40 bg-gradient-to-b from-ink/60 to-transparent" />
+    <section ref={root} data-dark className="hero-light relative flex min-h-svh flex-col overflow-hidden text-white">
+      {/* the cursor light and the grain it reveals */}
+      <div aria-hidden className="hero-glow pointer-events-none absolute inset-0" />
+      <div aria-hidden className="hero-grain pointer-events-none absolute inset-0" />
 
-      {/* the promise */}
-      <div className="container-x relative z-[4] flex flex-1 flex-col items-center justify-center pb-10 pt-[120px] text-center md:pt-[clamp(110px,15vh,150px)]">
-        <h1 className="font-semibold leading-[0.95] tracking-[-0.055em]">
-          <span className="-mx-[0.12em] -mb-[0.14em] block overflow-hidden px-[0.12em] pb-[0.16em]">
-            <span data-line className="block text-[clamp(3.2rem,min(8.4vw,13vh),8.5rem)]">
-              One stop for
+      {/* two thin orbits the four services sit on, with a dot of each colour travelling round */}
+      <svg aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[118vh] w-[min(150vw,1700px)] -translate-x-1/2 -translate-y-1/2 opacity-90" viewBox="-100 -60 200 120" preserveAspectRatio="xMidYMid meet">
+        <ellipse rx="92" ry="44" fill="none" stroke="rgba(255,255,255,.09)" strokeWidth=".15" />
+        <ellipse rx="66" ry="31" fill="none" stroke="rgba(255,255,255,.06)" strokeWidth=".15" strokeDasharray=".6 1.2" className="orbit-spin" />
+        {ORBIT_DOTS.map((d) => (
+          <circle key={d.c} r=".55" fill={d.c} style={{ offsetPath: `path("${d.path}")`, animation: `orbit ${d.t}s linear infinite`, animationDelay: `${d.delay}s`, filter: `drop-shadow(0 0 1.2px ${d.c})` }} />
+        ))}
+      </svg>
+
+      <Cluster layout="hero" />
+
+      <div className="container-x relative flex flex-1 flex-col items-center justify-center pb-24 pt-32 text-center">
+        <h1 className="max-w-[13ch] text-[clamp(3rem,min(7.6vw,12.5vh),7.6rem)] font-medium leading-[0.98] tracking-[-0.06em]">
+          {"One team for your whole business.".split(" ").map((w, i) => (
+            <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+              <span data-word className={`inline-block ${i >= 4 ? "hero-word-c" : "hero-word"}`}>
+                {w}&nbsp;
+              </span>
             </span>
-          </span>
-          <span className="-mx-[0.12em] -mb-[0.14em] block overflow-hidden px-[0.12em] pb-[0.16em]">
-            <span data-line className="block text-[clamp(3.2rem,min(8.4vw,13vh),8.5rem)]">
-              your <span className="text-lime">SME.</span>
-            </span>
-          </span>
+          ))}
         </h1>
-
-        <p data-fade className="mt-[clamp(0.8rem,2.4vh,1.4rem)] text-[clamp(1.15rem,min(1.8vw,3vh),1.65rem)] font-medium text-paper/75">
-          We help with{" "}
-          <span className="relative inline-flex overflow-hidden align-bottom">
-            <span key={k} className="inline-block animate-[wordIn_.7s_cubic-bezier(.16,1,.3,1)_both] font-semibold text-paper">
-              {SCENES[k].says}.
-            </span>
-          </span>
-        </p>
-
-        <div data-fade className="mt-[clamp(1.4rem,4vh,2.4rem)] flex flex-col gap-3 sm:flex-row">
-          <SmartLink href={PILLARS[0].href} className="group inline-flex h-14 items-center justify-center gap-2 rounded-[14px] bg-lime px-7 text-[17px] font-semibold text-ink transition hover:brightness-95">
-            Grow my business <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:rotate-45" />
-          </SmartLink>
-          <a href="#services" className="inline-flex h-14 items-center justify-center rounded-[14px] border border-paper/30 px-7 text-[17px] font-semibold backdrop-blur-sm transition hover:border-paper hover:bg-paper hover:text-ink">
-            See all services
+        <div data-in className="mt-10 md:mt-12">
+          <a
+            href="#services"
+            onClick={(e) => {
+              e.preventDefault();
+              const to = root.current!.offsetTop + root.current!.offsetHeight;
+              const l = getLenis();
+              if (l) l.scrollTo(to, { duration: 1.1, lock: true, force: true });
+              else scrollTo({ top: to, behavior: "smooth" });
+            }}
+            className="glow-btn group inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-[16px] font-medium text-black transition-colors hover:bg-white/90"
+          >
+            See how we help <ArrowDown className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" />
           </a>
         </div>
       </div>
-
-      {/* the five services, like stories: the current one fills its line */}
-      <nav aria-label="Our services" className="container-x relative z-[4] pb-6 md:pb-10" onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)}>
-        <ul ref={row} className="-mx-5 flex gap-5 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
-          {PILLARS.map((p, i) => {
-            const on = i === k;
-            return (
-              <li key={p.slug} data-tab className="w-[62%] shrink-0 md:w-auto">
-                <SmartLink
-                  href={p.href}
-                  data-tip={p.name}
-                  data-tip-num={p.num}
-                  data-tip-body={p.line}
-                  data-tip-list={p.bullets.join("|")}
-                  data-tip-cta="Click to open"
-                  onMouseEnter={() => hoverTo(i)} onMouseLeave={() => clearTimeout(hover.current)} onFocus={() => show(i)} className="group block">
-                  <span className="block h-[3px] overflow-hidden rounded-full bg-paper/20">
-                    <span
-                      key={on ? `${k}-${held}` : "x"}
-                      className="block h-full origin-left rounded-full bg-lime"
-                      style={on ? (held || !live ? undefined : { animation: `grow ${MS}ms linear both` }) : { transform: "scaleX(0)" }}
-                    />
-                  </span>
-                  <span className="mt-4 flex items-baseline gap-2">
-                    <span className={clsx("text-[13px] font-semibold tabular-nums transition-colors duration-500", on ? "text-lime" : "text-paper/40")}>{p.num}</span>
-                    <span className={clsx("text-[17px] font-semibold leading-tight tracking-tight transition-colors duration-500 md:text-[19px]", on ? "text-paper" : "text-paper/55 group-hover:text-paper")}>{p.name}</span>
-                  </span>
-                  <span className={clsx("mt-1 block pl-[26px] text-[14px] transition-colors duration-500", on ? "text-paper/70" : "text-paper/35")}>{p.job}</span>
-                </SmartLink>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
     </section>
   );
 }

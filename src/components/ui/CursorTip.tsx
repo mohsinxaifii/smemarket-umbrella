@@ -100,7 +100,7 @@ export default function CursorTip() {
       >
         {tip && (
           <div key={tip.title}>
-            <p className="flex items-baseline gap-2 text-[16px] font-semibold leading-snug tracking-tight">
+            <p className="flex items-baseline gap-2 text-[16px] font-medium leading-snug tracking-tight">
               {tip.num && <span className="text-[12px] tabular-nums text-muted">{tip.num}</span>}
               {tip.title}
             </p>
@@ -109,7 +109,7 @@ export default function CursorTip() {
               <ul className="mt-3 space-y-1.5 border-t border-rule pt-3">
                 {tip.list.map((l, i) => (
                   <li key={l} className="flex items-start gap-2 text-[13px] font-medium" style={{ animation: `pageIn .4s cubic-bezier(.16,1,.3,1) ${80 + i * 60}ms both` }}>
-                    <span className="mt-px grid size-4 shrink-0 place-items-center rounded-full bg-ink text-lime">
+                    <span className="mt-px grid size-4 shrink-0 place-items-center rounded-full bg-paper-2 text-lime">
                       <Check className="size-2.5" strokeWidth={3.5} />
                     </span>
                     {l}
@@ -118,7 +118,7 @@ export default function CursorTip() {
               </ul>
             )}
             {tip.cta && (
-              <p className={clsx("flex items-center gap-1.5 text-[13px] font-semibold", tip.body || tip.list ? "mt-3 rounded-lg bg-lime px-2.5 py-1.5" : "mt-0.5 text-muted")}>
+              <p className={clsx("flex items-center gap-1.5 text-[13px] font-medium", tip.body || tip.list ? "mt-3 rounded-lg bg-lime px-2.5 py-1.5" : "mt-0.5 text-muted")}>
                 {tip.cta} <ArrowUpRight className="size-3.5" />
               </p>
             )}

@@ -42,11 +42,11 @@ export default function ContactPage() {
             {WAYS.map((w) => (
               <li key={w.k} className="border-b border-rule-strong">
                 <a href={w.href} {...(w.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="group grid grid-cols-[auto_1fr_auto] items-center gap-4 py-5 md:grid-cols-[180px_1fr_1fr_auto] md:gap-8 md:py-7">
-                  <span className="flex items-center gap-3 text-[16px] font-semibold">
-                    <span className="grid size-10 place-items-center rounded-full bg-paper-2 transition-colors duration-300 group-hover:bg-ink group-hover:text-lime">{w.icon}</span>
+                  <span className="flex items-center gap-3 text-[16px] font-medium">
+                    <span className="grid size-10 place-items-center rounded-full bg-paper-2 transition-colors duration-300 group-hover:bg-paper-2 group-hover:text-lime">{w.icon}</span>
                     <span className="hidden md:inline">{w.k}</span>
                   </span>
-                  <span className="min-w-0 truncate text-[clamp(1.25rem,2.6vw,2.2rem)] font-semibold tracking-tight transition-transform duration-500 ease-out-expo group-hover:translate-x-1.5">{w.v}</span>
+                  <span className="min-w-0 truncate text-[clamp(1.25rem,2.6vw,2.2rem)] font-medium tracking-tight transition-transform duration-500 ease-out-expo group-hover:translate-x-1.5">{w.v}</span>
                   <span className="hidden text-[16px] text-muted md:block">{w.d}</span>
                   <ArrowUpRight className="size-6 transition-transform duration-300 group-hover:rotate-45" />
                 </a>
@@ -59,7 +59,7 @@ export default function ContactPage() {
       <section data-hide-bar className="bg-paper-2 section-y">
         <div className="container-x grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
           <div className="min-w-0 rounded-[28px] bg-card p-6 shadow-[0_40px_80px_-60px_rgba(21,19,15,.6)] ring-1 ring-rule md:p-9">
-            <p className="text-[15px] font-semibold text-muted">Send us a message</p>
+            <p className="text-[15px] font-medium text-muted">Send us a message</p>
             <h2 className="display mt-2 text-[clamp(1.8rem,2.8vw,2.4rem)]">We&apos;ll pass it to the right person.</h2>
             <div className="mt-7">
               <LeadForm type="contact" topics={["Marketing & growth", "Buy a business", "Sell a business", "Find a provider", "Service package", "AI training", "Something else"]} meta={{ source: "contact" }} />
@@ -75,7 +75,7 @@ export default function ContactPage() {
                     <SmartLink href={p.href} className="group flex items-center gap-4 rounded-[20px] bg-card p-2.5 pr-5 ring-1 ring-rule transition hover:ring-ink">
                       <Avatar who={p.person.who} mood={p.person.mood} body={p.person.body} size={52} tone={p.tone} />
                       <span className="min-w-0 flex-1">
-                        <span className="block text-[17px] font-semibold leading-tight">{p.job}</span>
+                        <span className="block text-[17px] font-medium leading-tight">{p.job}</span>
                         <span className="block text-[14px] text-muted">{p.name}</span>
                       </span>
                       <ArrowUpRight className="size-5 shrink-0 transition-transform duration-300 group-hover:rotate-45" />
@@ -83,10 +83,10 @@ export default function ContactPage() {
                   </li>
                 ))}
                 <li>
-                  <a href={APP.listings} className="group flex items-center justify-between rounded-[20px] bg-ink p-5 text-paper">
+                  <a href={APP.listings} className="group flex items-center justify-between rounded-[20px] bg-paper-2 p-5 text-ink">
                     <span>
-                      <span className="block text-[17px] font-semibold">Businesses for sale</span>
-                      <span className="block text-[14px] text-paper/60">Browse curated UAE listings</span>
+                      <span className="block text-[17px] font-medium">Businesses for sale</span>
+                      <span className="block text-[14px] text-ink/60">Browse curated UAE listings</span>
                     </span>
                     <ArrowUpRight className="size-5 text-lime transition-transform duration-300 group-hover:rotate-45" />
                   </a>
@@ -96,13 +96,13 @@ export default function ContactPage() {
 
             <div className="relative mt-2 min-h-[240px] flex-1 overflow-hidden rounded-[28px]">
               <Image quality={90} src="/images/marina-dusk.jpg" alt="The Dubai skyline at dusk" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent" />
-              <p className="absolute inset-x-0 bottom-0 flex items-start gap-3 p-6 text-[15px] leading-relaxed text-paper">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+              <p className="absolute inset-x-0 bottom-0 flex items-start gap-3 p-6 text-[15px] leading-relaxed text-ink">
                 <MapPin className="mt-0.5 size-5 shrink-0" />
                 <span>
-                  <span className="block font-semibold">{SITE.legal}</span>
+                  <span className="block font-medium">{SITE.legal}</span>
                   {SITE.address} · Licence {SITE.licence}
-                  <span className="block text-paper/70">Working with owners in all seven emirates</span>
+                  <span className="block text-ink/70">Working with owners in all seven emirates</span>
                 </span>
               </p>
             </div>

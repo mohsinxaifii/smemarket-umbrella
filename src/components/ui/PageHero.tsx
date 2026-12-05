@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { SplitHeading } from "@/components/ui/Reveal";
-import Character, { type Body, type Cast, type Mood } from "@/components/ui/Character";
+import type { Body, Cast, Mood } from "@/components/ui/Character";
+import { Dock } from "@/components/home/Floaters";
 
 /** Top of an inner page: words on the left, a photo with the person who looks after this on the right. */
 export default function PageHero({
@@ -40,14 +41,14 @@ export default function PageHero({
         <div className="relative animate-[pageIn_1s_cubic-bezier(.16,1,.3,1)_.2s_both]">
           <div className={`relative aspect-[16/10] overflow-hidden rounded-[24px] sm:aspect-[4/3.4] sm:rounded-[32px] ${tone}`}>
             {image && <Image quality={90} src={image} alt={alt ?? ""} fill priority sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />}
-            {image && <div className="absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent" />}
+            {image && <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />}
           </div>
           {person && (
-            <div className="absolute -bottom-6 left-4 flex items-end gap-3 md:left-6">
-              <div className={`overflow-hidden rounded-[22px] ring-4 ring-paper ${tone === "bg-paper-2" ? "bg-card" : tone}`}>
-                <Character who={person.who} mood={person.mood} body={person.body} size={130} className="translate-y-[8%] max-sm:!size-[92px]" eager />
-              </div>
-              <span className="mb-3 rounded-full bg-card px-3.5 py-1.5 text-[14px] font-semibold shadow-[0_10px_30px_-15px_rgba(21,19,15,.5)]">{person.role}</span>
+            <div className="absolute bottom-4 left-4 flex items-center gap-3 md:bottom-6 md:left-6">
+              <span className="relative block size-14 shrink-0 md:size-[72px]">
+                <Dock slug="page" pri={2} className="absolute inset-0 !aspect-auto" />
+              </span>
+              <span className="rounded-full border border-white/15 bg-black/45 px-4 py-2 text-[14px] font-medium text-white backdrop-blur-md">{person.role}</span>
             </div>
           )}
         </div>

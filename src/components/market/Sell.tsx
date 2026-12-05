@@ -119,7 +119,7 @@ export default function Sell() {
                   <Lock className="size-3.5" /> Saved on this device
                 </span>
               </div>
-              <div className="mt-2 h-1.5 rounded-full bg-ink/10">
+              <div className="mt-2 h-1.5 rounded-full bg-black/10">
                 <div className="h-full rounded-full bg-ink transition-all duration-500 ease-out-expo" style={{ width: `${pct}%` }} />
               </div>
             </div>
@@ -140,9 +140,9 @@ export default function Sell() {
                           set(q.key, o);
                           setTimeout(() => setStep((s) => s + 1), 180);
                         }}
-                        className={clsx("flex items-center gap-3 rounded-2xl border px-4 py-3.5 text-left text-[17px] font-medium transition", a[q.key] === o ? "border-ink bg-ink text-paper" : "border-rule-strong hover:border-ink")}
+                        className={clsx("flex items-center gap-3 rounded-2xl border px-4 py-3.5 text-left text-[17px] font-medium transition", a[q.key] === o ? "border-white bg-white text-black" : "border-rule-strong hover:border-ink")}
                       >
-                        <span className={clsx("grid size-7 shrink-0 place-items-center rounded-lg border text-[13px] font-semibold", a[q.key] === o ? "border-paper/30" : "border-rule-strong text-muted")}>{String.fromCharCode(65 + i)}</span>
+                        <span className={clsx("grid size-7 shrink-0 place-items-center rounded-lg border text-[13px] font-medium", a[q.key] === o ? "border-ink/30" : "border-rule-strong text-muted")}>{String.fromCharCode(65 + i)}</span>
                         {o}
                       </button>
                     ))}
@@ -151,14 +151,14 @@ export default function Sell() {
                   <textarea ref={input} value={a[q.key] || ""} onChange={(e) => set(q.key, e.target.value)} rows={5} placeholder={q.placeholder} className="field resize-none text-[18px]" />
                 ) : (
                   <div className="relative">
-                    {q.kind === "money" && <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[20px] font-semibold text-muted">AED</span>}
+                    {q.kind === "money" && <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[20px] font-medium text-muted">AED</span>}
                     <input
                       ref={input}
                       value={a[q.key] || ""}
                       onChange={(e) => set(q.key, q.kind === "text" ? e.target.value : e.target.value.replace(/[^\d,]/g, ""))}
                       inputMode={q.kind === "text" ? "text" : "numeric"}
                       placeholder={q.placeholder}
-                      className={clsx("field h-16 text-[22px] font-semibold", q.kind === "money" && "pl-16")}
+                      className={clsx("field h-16 text-[22px] font-medium", q.kind === "money" && "pl-16")}
                     />
                   </div>
                 )}
@@ -176,11 +176,11 @@ export default function Sell() {
                 </div>
               )}
               <div className="mt-8 flex items-center gap-3">
-                <button onClick={back} className="flex h-12 items-center gap-2 rounded-[10px] border border-ink/30 px-4 text-[15px] font-semibold">
+                <button onClick={back} className="flex h-12 items-center gap-2 rounded-[10px] border border-ink/30 px-4 text-[15px] font-medium">
                   <ArrowLeft className="size-4" /> Back
                 </button>
                 {q.kind !== "choice" && (
-                  <button onClick={next} className="flex h-12 items-center gap-2 rounded-[10px] bg-ink px-6 text-[15px] font-semibold text-paper">
+                  <button onClick={next} className="flex h-12 items-center gap-2 rounded-[10px] bg-ink px-6 text-[15px] font-medium text-black">
                     {q.optional && !(a[q.key] || "").trim() ? "Skip" : "Next"} <ArrowRight className="size-4 text-lime" />
                   </button>
                 )}
@@ -217,10 +217,10 @@ export default function Sell() {
                 </div>
               )}
               <div className="mt-8 flex items-center gap-3">
-                <button type="button" onClick={back} className="flex h-12 items-center gap-2 rounded-[10px] border border-ink/30 px-4 text-[15px] font-semibold">
+                <button type="button" onClick={back} className="flex h-12 items-center gap-2 rounded-[10px] border border-ink/30 px-4 text-[15px] font-medium">
                   <ArrowLeft className="size-4" /> Back
                 </button>
-                <button type="submit" disabled={busy} className="flex h-12 items-center gap-2 rounded-[10px] bg-ink px-6 text-[15px] font-semibold text-paper disabled:opacity-60">
+                <button type="submit" disabled={busy} className="flex h-12 items-center gap-2 rounded-[10px] bg-ink px-6 text-[15px] font-medium text-black disabled:opacity-60">
                   {busy && <Loader2 className="size-4 animate-spin" />} Send to our team
                 </button>
               </div>
@@ -237,16 +237,16 @@ export default function Sell() {
                 <h2 className="display mt-6 text-[clamp(2.2rem,4.4vw,3.6rem)]">Thank you. It&apos;s with our team.</h2>
                 <p className="mt-3 text-[18px] text-ink-2">We&apos;ll call you within one business day to go through the details and put your listing live.</p>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <Link href={APP.listings} className="flex h-12 items-center rounded-[10px] bg-ink px-6 text-[15px] font-semibold text-paper">
+                  <Link href={APP.listings} className="flex h-12 items-center rounded-[10px] bg-ink px-6 text-[15px] font-medium text-black">
                     See businesses for sale
                   </Link>
-                  <Link href="/" className="flex h-12 items-center rounded-[10px] border border-ink/30 px-6 text-[15px] font-semibold">
+                  <Link href="/" className="flex h-12 items-center rounded-[10px] border border-ink/30 px-6 text-[15px] font-medium">
                     Back to home
                   </Link>
                 </div>
               </div>
-              <div className="relative hidden h-[340px] overflow-hidden rounded-[32px] bg-lime md:block">
-                <Character who="rashid" mood="excited" body="PointingUp" size={300} className="absolute -bottom-4 left-1/2 -translate-x-1/2" />
+              <div className="relative hidden h-[340px] overflow-hidden rounded-[32px] bg-[#ff6a3d]/10 md:block">
+                <Character who="rashid" mood="excited" body="PointingUp" size={300} className="absolute inset-0 m-auto" />
               </div>
             </div>
           )}

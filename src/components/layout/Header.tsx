@@ -25,13 +25,15 @@ export default function Header() {
   const [overHero, setOverHero] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const cta = { href: "/marketing#ask", label: "Grow my business" };
+  const cta = { href: "/contact", label: "Talk to us" };
 
   useEffect(() => {
     const on = () => {
       setScrolled(window.scrollY > 40);
-      // the home hero is dark: the bar goes see-through and light until you scroll past it
-      setOverHero((pathname === "/" || pathname === "") && window.scrollY < window.innerHeight - 90);
+      // over a dark section of the home page the bar goes see-through and light
+      const home = pathname === "/" || pathname === "";
+      const under = home ? document.elementsFromPoint(window.innerWidth / 2, 40).find((el) => el.closest("main section")) : undefined;
+      setOverHero(!!under?.closest("[data-dark]"));
     };
     on();
     window.addEventListener("scroll", on, { passive: true });
@@ -59,9 +61,9 @@ export default function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       {/* main row */}
-      <div className={clsx("border-b transition-colors duration-500", light ? "border-paper/15 bg-transparent text-paper" : scrolled || open ? "border-rule bg-paper/90 backdrop-blur-xl" : "border-transparent bg-paper")}>
+      <div className={clsx("border-b transition-colors duration-500", scrolled || open ? "border-white/10 bg-black/70 backdrop-blur-xl" : "border-transparent bg-transparent")}>
         <div className={clsx("container-x flex items-center justify-between gap-6 transition-[height] duration-500 ease-out-expo", scrolled ? "h-16" : "h-[76px]")}>
-          <Logo onClick={() => setOpen(false)} tone={light ? "dark" : "light"} className="h-6 w-auto md:h-7" />
+          <Logo onClick={() => setOpen(false)} tone="dark" className="h-6 w-auto md:h-7" />
 
           <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
             {NAV.map((n) => (
@@ -70,33 +72,33 @@ export default function Header() {
                 href={n.href}
                 className={clsx(
                   "group relative whitespace-nowrap px-3 py-2 text-[15px] font-medium transition-colors xl:px-3.5",
-                  light ? "text-paper/85 hover:text-paper" : here(n.href) ? "text-ink" : "text-ink-2 hover:text-ink",
+                  light ? "text-ink/85 hover:text-ink" : here(n.href) ? "text-ink" : "text-ink-2 hover:text-ink",
                 )}
               >
                 {n.label}
                 {/* underline grows from the left */}
-                <span className={clsx("absolute inset-x-3 bottom-1 xl:inset-x-3.5 h-[2px] origin-left rounded-full transition-transform duration-500 ease-out-expo", light ? "bg-paper" : "bg-ink", here(n.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100")} />
+                <span className={clsx("absolute inset-x-3 bottom-1 xl:inset-x-3.5 h-[2px] origin-left rounded-full transition-transform duration-500 ease-out-expo", "bg-ink", here(n.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100")} />
               </SmartLink>
             ))}
           </nav>
 
           <div className="flex items-center gap-2">
-            <a href={cta.href} className={clsx("group hidden h-11 items-center gap-2 rounded-[10px] pl-5 pr-4 text-[15px] font-semibold transition sm:flex", light ? "bg-paper text-ink hover:bg-white" : "bg-ink text-paper hover:bg-ink-3")}>
+            <a href={cta.href} className={clsx("group hidden h-11 items-center gap-2 rounded-full pl-5 pr-4 text-[15px] font-medium transition sm:flex", "bg-white text-black hover:bg-white/85")}>
               {cta.label}
-              <ArrowUpRight className={clsx("size-4 transition-transform duration-300 group-hover:rotate-45", light ? "text-ink" : "text-lime")} />
+              <ArrowUpRight className={clsx("size-4 transition-transform duration-300 group-hover:rotate-45", "text-black")} />
             </a>
             <button
               onClick={() => setOpen((o) => !o)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
-              className={clsx("grid size-11 place-items-center rounded-[10px] border xl:hidden", light ? "border-paper/40" : "border-rule-strong")}
+              className={clsx("grid size-11 place-items-center rounded-[10px] border xl:hidden", light ? "border-ink/40" : "border-rule-strong")}
             >
               {open ? (
                 <X className="size-5" />
               ) : (
                 <span className="grid gap-[5px]">
-                  <span className={clsx("block h-[2px] w-5 rounded-full", light ? "bg-paper" : "bg-ink")} />
-                  <span className={clsx("block h-[2px] w-3.5 rounded-full", light ? "bg-paper" : "bg-ink")} />
+                  <span className="block h-[2px] w-5 rounded-full bg-ink" />
+                  <span className="block h-[2px] w-3.5 rounded-full bg-ink" />
                 </span>
               )}
             </button>
@@ -126,7 +128,7 @@ export default function Header() {
               >
                 <Avatar who={p.person.who} mood={p.person.mood} body={p.person.body} size={48} tone={p.tone} />
                 <span className="flex-1">
-                  <span className="block text-[18px] font-semibold leading-tight">{p.job}</span>
+                  <span className="block text-[18px] font-medium leading-tight">{p.job}</span>
                   <span className="block text-[14px] text-muted">{p.name}</span>
                 </span>
                 <ArrowUpRight className="size-4 text-muted" />
@@ -146,14 +148,14 @@ export default function Header() {
             ))}
           </div>
           <div className="mt-6 grid gap-3">
-            <a href={cta.href} className="flex h-14 items-center justify-center gap-2 rounded-[10px] bg-ink text-[16px] font-semibold text-paper">
+            <a href={cta.href} className="flex h-14 items-center justify-center gap-2 rounded-[10px] bg-ink text-[16px] font-medium text-black">
               {cta.label} <ArrowUpRight className="size-4 text-lime" />
             </a>
             <div className="grid grid-cols-2 gap-3">
-              <a href={waLink()} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center justify-center gap-2 rounded-[10px] bg-[#25D366] text-[15px] font-semibold text-white">
+              <a href={waLink()} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center justify-center gap-2 rounded-[10px] bg-[#25D366] text-[15px] font-medium text-white">
                 <WhatsAppIcon className="size-4" /> WhatsApp
               </a>
-              <a href={SITE.phoneHref} className="flex h-12 items-center justify-center gap-2 rounded-[10px] border border-rule-strong text-[15px] font-semibold">
+              <a href={SITE.phoneHref} className="flex h-12 items-center justify-center gap-2 rounded-[10px] border border-rule-strong text-[15px] font-medium">
                 <Phone className="size-4" /> Call
               </a>
             </div>

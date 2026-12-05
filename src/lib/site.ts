@@ -90,7 +90,7 @@ export const PILLARS: Pillar[] = [
     href: "/marketing",
     cta: "Grow my business",
     icon: "trending",
-    tone: "bg-[#e9f1c9]",
+    tone: "bg-[#d4ff3f]/10",
     person: { who: "zara", mood: "excited", body: "PointingUp", role: "Your growth lead" },
   },
   {
@@ -104,7 +104,7 @@ export const PILLARS: Pillar[] = [
     href: "/advisory",
     cta: "Buy or sell",
     icon: "handshake",
-    tone: "bg-[#f6e3b5]",
+    tone: "bg-[#ff6a3d]/10",
     person: { who: "karim", mood: "explaining", body: "Paper", role: "Your advisor" },
   },
   {
@@ -118,7 +118,7 @@ export const PILLARS: Pillar[] = [
     href: "/marketplace",
     cta: "Find a provider",
     icon: "search",
-    tone: "bg-[#d5ece4]",
+    tone: "bg-[#5b7cff]/10",
     person: { who: "james", mood: "happy", body: "Device", role: "Your finder" },
   },
   {
@@ -132,7 +132,7 @@ export const PILLARS: Pillar[] = [
     href: "/training",
     cta: "See the next session",
     icon: "graduation",
-    tone: "bg-[#e3dcf2]",
+    tone: "bg-[#c9a6ff]/10",
     person: { who: "faisal", mood: "excited", body: "Explaining", role: "Your host" },
   },
 ];
@@ -174,4 +174,4 @@ export const linkProps = (href: string) =>
   href.startsWith("http") && !isOwnSite(href) ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
 /** Pages this site renders. Any other path on the same domain belongs to the app, so it gets a normal page load. */
-export const SITE_ROUTES = ["/", "/marketing", "/advisory", "/marketplace", "/training", "/brokerage", "/about", "/contact", "/privacy", "/listings", "/listing", "/sell", "/login", "/admin"];
+export const SITE_ROUTES = ["/", "/marketing", "/advisory", "/marketplace", "/training", "/about", "/contact", "/privacy", "/listings", "/listing", "/sell", "/login", "/admin"];

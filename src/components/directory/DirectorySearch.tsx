@@ -128,7 +128,7 @@ export default function DirectorySearch() {
             }}
             className="flex-1 sm:w-[190px] sm:flex-none"
           />
-          <button type="submit" disabled={busy} className="flex h-12 shrink-0 items-center justify-center gap-2 rounded-[16px] bg-ink px-5 text-[16px] font-semibold text-paper transition hover:bg-ink-3 disabled:opacity-70 sm:px-6">
+          <button type="submit" disabled={busy} className="flex h-12 shrink-0 items-center justify-center gap-2 rounded-[16px] bg-ink px-5 text-[16px] font-medium text-black transition hover:bg-ink-2 disabled:opacity-70 sm:px-6">
             {busy ? <Loader2 className="size-4 animate-spin" /> : <Search className="size-4 sm:hidden" />}
             <span className="hidden sm:inline">{busy ? "Searching" : "Search"}</span>
           </button>
@@ -147,7 +147,7 @@ export default function DirectorySearch() {
                   setQ(e);
                   search(e);
                 }}
-                className="rounded-full border border-rule-strong px-3.5 py-2 text-[14px] transition hover:border-ink hover:bg-ink hover:text-paper"
+                className="rounded-full border border-rule-strong px-3.5 py-2 text-[14px] transition hover:border-ink hover:bg-ink hover:text-black"
               >
                 {e}
               </button>
@@ -174,20 +174,20 @@ export default function DirectorySearch() {
             <p className="text-[15px] text-muted">
               {res.places.length ? (
                 <>
-                  <span className="font-semibold text-ink">{res.places.length}</span> {res.places.length === 1 ? "business" : "businesses"} for “{res.q}” in {res.area === "UAE" ? "the UAE" : res.area}
+                  <span className="font-medium text-ink">{res.places.length}</span> {res.places.length === 1 ? "business" : "businesses"} for “{res.q}” in {res.area === "UAE" ? "the UAE" : res.area}
                 </>
               ) : (
                 <>Nothing in public listings for “{res.q}” in {res.area === "UAE" ? "the UAE" : res.area} yet.</>
               )}
             </p>
-            <button onClick={() => (setRes(null), setOurs([]), setQ(""), input.current?.focus())} className="text-[14px] font-semibold underline underline-offset-4">
+            <button onClick={() => (setRes(null), setOurs([]), setQ(""), input.current?.focus())} className="text-[14px] font-medium underline underline-offset-4">
               New search
             </button>
           </div>
 
           {ours.length > 0 && (
-            <div className="mt-4 rounded-[24px] bg-[#e9f1c9] p-3 md:p-4">
-              <p className="flex items-center gap-2 px-1 pb-3 text-[14px] font-semibold">
+            <div className="mt-4 rounded-[24px] bg-[#d4ff3f]/10 p-3 md:p-4">
+              <p className="flex items-center gap-2 px-1 pb-3 text-[14px] font-medium">
                 <span className="rounded-full bg-ink px-2.5 py-0.5 text-[12px] text-lime">Suggested by SMEmarket</span>
                 Businesses we know and recommend
               </p>
@@ -209,11 +209,11 @@ export default function DirectorySearch() {
 
           <div className="mt-5 flex flex-col gap-3 rounded-2xl bg-paper-2 p-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-[15px] text-ink-2">{res.places.length ? "Want more options?" : "Try fewer words or another area, or look wider:"}</p>
-            <div className="flex flex-wrap gap-2 text-[14px] font-semibold">
+            <div className="flex flex-wrap gap-2 text-[14px] font-medium">
               <a href={mapsSearch(res.q, res.area)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 rounded-full bg-card px-3.5 py-2 ring-1 ring-rule-strong transition hover:ring-ink">
                 <MapPin className="size-3.5" /> Search Google Maps
               </a>
-              <a href={waLink(`Hi SMEmarket, I'm looking for: ${res.q} (${res.area})`)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-2 text-paper transition hover:bg-ink-3">
+              <a href={waLink(`Hi SMEmarket, I'm looking for: ${res.q} (${res.area})`)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-2 text-black transition hover:bg-ink-2">
                 Ask us to find one <ArrowUpRight className="size-3.5 text-lime" />
               </a>
             </div>
@@ -231,11 +231,11 @@ function PlaceCard({ p, i }: { p: Place; i: number }) {
   const btn = "flex items-center gap-1.5 rounded-full border border-rule-strong px-3 py-1.5 transition hover:border-ink hover:bg-ink hover:text-paper";
   return (
     <li style={{ animation: `pageIn .55s cubic-bezier(.16,1,.3,1) ${Math.min(i, 10) * 45}ms both` }} className="group flex gap-4 rounded-[20px] bg-card p-4 ring-1 ring-rule transition hover:shadow-[0_20px_40px_-30px_rgba(21,19,15,.5)] hover:ring-ink/25 md:p-5">
-      <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-2xl text-[18px] font-semibold transition-transform duration-300 group-hover:-rotate-6" style={{ background: tone(p.name) }}>
+      <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-2xl text-[18px] font-medium transition-transform duration-300 group-hover:-rotate-6" style={{ background: tone(p.name) }}>
         {p.name.replace(/[^A-Za-z0-9]/g, "").charAt(0).toUpperCase() || "•"}
       </span>
       <div className="min-w-0 flex-1">
-        <p className="text-[17px] font-semibold leading-snug">{p.name}</p>
+        <p className="text-[17px] font-medium leading-snug">{p.name}</p>
         <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted">
           <span className="rounded-full bg-paper-2 px-2 py-0.5 font-medium text-ink-2">{p.category}</span>
           {p.rating != null && (
@@ -256,7 +256,7 @@ function PlaceCard({ p, i }: { p: Place; i: number }) {
             <Clock className="mt-0.5 size-3.5 shrink-0" /> <span className="min-w-0 truncate">{p.hours}</span>
           </p>
         )}
-        <div className="mt-3 flex flex-wrap gap-2 text-[13px] font-semibold">
+        <div className="mt-3 flex flex-wrap gap-2 text-[13px] font-medium">
           {p.phone && (
             <a href={`tel:${p.phone.replace(/[^\d+]/g, "")}`} className={btn}>
               <Phone className="size-3.5" /> {p.phone}

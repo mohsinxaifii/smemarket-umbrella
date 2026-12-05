@@ -1,3 +1,4 @@
+import Floaters from "@/components/home/Floaters";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight, Compass, Map, Route, Scale } from "lucide-react";
@@ -46,6 +47,7 @@ export default function AdvisoryPage() {
   const p = getPillar("advisory");
   return (
     <>
+      <Floaters only="advisory" />
       <PageHero
         eyebrow="Advisory · by SMEmarket"
         title="Buy or sell a UAE business."
@@ -79,24 +81,24 @@ export default function AdvisoryPage() {
               { side: "Buying", steps: BUY, href: APP.listings, cta: "Browse businesses", dark: false, img: "/images/cafe-counter.jpg", alt: "A café counter, the kind of business you could own" },
               { side: "Selling", steps: SELL, href: APP.sell, cta: "Start your listing", dark: true, img: "/images/handshake.jpg", alt: "Two business owners shaking hands on a deal" },
             ].map((c) => (
-              <div key={c.side} className={`group flex h-full flex-col overflow-hidden rounded-[24px] md:rounded-[28px] ${c.dark ? "bg-ink text-paper" : "bg-card ring-1 ring-rule"}`}>
+              <div key={c.side} className={`group flex h-full flex-col overflow-hidden rounded-[24px] md:rounded-[28px] ${c.dark ? "bg-paper-2 text-ink" : "bg-card ring-1 ring-rule"}`}>
                 <div className="relative aspect-[16/7] overflow-hidden">
                   <Image src={c.img} alt={c.alt} fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]" />
-                  <span className={`absolute left-5 top-5 rounded-full px-3 py-1 text-[14px] font-semibold ${c.dark ? "bg-lime text-ink" : "bg-paper text-ink"}`}>{c.side}</span>
+                  <span className={`absolute left-5 top-5 rounded-full px-3 py-1 text-[14px] font-medium ${c.dark ? "bg-lime text-black" : "bg-paper text-ink"}`}>{c.side}</span>
                 </div>
                 <div className="flex flex-1 flex-col p-5 pt-1 md:p-9 md:pt-3">
                 <Reveal as="ul" stagger={0.08}>
                   {c.steps.map((s, i) => (
                     <li key={s.t} data-reveal className={`flex gap-3.5 border-b py-4 last:border-0 md:gap-4 md:py-5 ${c.dark ? "border-rule-dark" : "border-rule"}`}>
-                      <span className={`grid size-9 shrink-0 place-items-center rounded-full text-[14px] font-semibold ${c.dark ? "bg-lime text-ink" : "bg-ink text-lime"}`}>{i + 1}</span>
+                      <span className={`grid size-9 shrink-0 place-items-center rounded-full text-[14px] font-medium ${c.dark ? "bg-lime text-black" : "bg-paper-2 text-lime"}`}>{i + 1}</span>
                       <span>
-                        <span className="block text-[17px] font-semibold md:text-[19px]">{s.t}</span>
-                        <span className={`mt-1 hidden text-[15px] leading-relaxed sm:block md:text-[16px] ${c.dark ? "text-paper/70" : "text-ink-2"}`}>{s.d}</span>
+                        <span className="block text-[17px] font-medium md:text-[19px]">{s.t}</span>
+                        <span className={`mt-1 hidden text-[15px] leading-relaxed sm:block md:text-[16px] ${c.dark ? "text-ink/70" : "text-ink-2"}`}>{s.d}</span>
                       </span>
                     </li>
                   ))}
                 </Reveal>
-                <a href={c.href} className={`group mt-6 inline-flex h-12 w-fit items-center gap-2 rounded-full px-5 text-[15px] font-semibold ${c.dark ? "bg-lime text-ink" : "bg-ink text-paper"}`}>
+                <a href={c.href} className={`group mt-6 inline-flex h-12 w-fit items-center gap-2 rounded-full px-5 text-[15px] font-medium ${c.dark ? "bg-lime text-black" : "bg-paper-2 text-ink"}`}>
                   {c.cta} <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
                 </a>
                 </div>
@@ -122,14 +124,14 @@ export default function AdvisoryPage() {
                   </span>
                 </span>
                 <span className="self-center md:self-auto md:px-3 md:pb-3 md:pt-5">
-                  <span className="block text-[18px] font-semibold tracking-tight md:text-[21px]">{a.t}</span>
+                  <span className="block text-[18px] font-medium tracking-tight md:text-[21px]">{a.t}</span>
                   <span className="mt-1 hidden text-[15px] leading-relaxed text-ink-2 sm:block">{a.d}</span>
                 </span>
               </div>
             ))}
           </Reveal>
           <div className="mt-10 md:mt-14">
-            <p className="mb-4 text-[16px] font-semibold">Owners ask us most. Tap one to send it:</p>
+            <p className="mb-4 text-[16px] font-medium">Owners ask us most. Tap one to send it:</p>
             <AskBoard
               form="advisory"
               items={[

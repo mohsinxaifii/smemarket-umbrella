@@ -19,11 +19,11 @@ import { Avatar, type Body, type Cast, type Mood } from "@/components/ui/Charact
 
 type P = { who: Cast; mood: Mood; body: Body; tone: string; does: string };
 const PEOPLE: P[] = [
-  { who: "lina", mood: "excited", body: "Paper", tone: "bg-[#f6e3b5]", does: "Buy" },
-  { who: "rashid", mood: "happy", body: "Coffee", tone: "bg-[#e3dcf2]", does: "Sell" },
-  { who: "zara", mood: "excited", body: "PointingUp", tone: "bg-[#e9f1c9]", does: "Grow" },
-  { who: "priya", mood: "calm", body: "Explaining", tone: "bg-[#dbe6ef]", does: "Advice" },
-  { who: "james", mood: "happy", body: "Device", tone: "bg-[#d5ece4]", does: "Providers" },
+  { who: "lina", mood: "excited", body: "Paper", tone: "bg-[#ff6a3d]/10", does: "Buy" },
+  { who: "rashid", mood: "happy", body: "Coffee", tone: "bg-[#c9a6ff]/10", does: "Sell" },
+  { who: "zara", mood: "excited", body: "PointingUp", tone: "bg-[#d4ff3f]/10", does: "Grow" },
+  { who: "priya", mood: "calm", body: "Explaining", tone: "bg-[#5b7cff]/10", does: "Advice" },
+  { who: "james", mood: "happy", body: "Device", tone: "bg-[#5b7cff]/10", does: "Providers" },
 ];
 /** The intro loader is switched off for now; set to true to bring it back. */
 const SHOW_INTRO = false;
@@ -168,10 +168,10 @@ export default function Curtain() {
     <>
     <NavProgress api={progress} />
     {SHOW_INTRO && <div ref={root} aria-hidden className="intro-failsafe pointer-events-none fixed inset-0 z-[90] overflow-hidden">
-      <div data-sheet className="absolute inset-0 bg-ink text-paper">
+      <div data-sheet className="absolute inset-0 bg-paper-2 text-ink">
         {/* home welcome */}
         <div data-intro className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
-          <p className="text-[clamp(2.1rem,8vw,7.6rem)] font-semibold leading-[0.98] tracking-[-0.055em]">
+          <p className="text-[clamp(2.1rem,8vw,7.6rem)] font-medium leading-[0.98] tracking-[-0.055em]">
             {LINES.map((line, i) => (
               <span key={i} className="flex flex-wrap justify-center gap-x-[0.24em]">
                 {line.map((w) => (
@@ -184,7 +184,7 @@ export default function Curtain() {
               </span>
             ))}
           </p>
-          <p data-sub className="mt-5 max-w-xl text-[clamp(1rem,1.6vw,1.35rem)] leading-snug text-paper/70">
+          <p data-sub className="mt-5 max-w-xl text-[clamp(1rem,1.6vw,1.35rem)] leading-snug text-ink/70">
             Buy one, sell yours, or grow the one you have. SMEmarket is where it happens.
           </p>
           <ul className="mt-10 flex gap-3 md:mt-12 md:gap-6">
@@ -194,7 +194,7 @@ export default function Curtain() {
                   <Avatar who={p.who} mood={p.mood} body={p.body} tone={p.tone} size={56} className="md:hidden" />
                   <Avatar who={p.who} mood={p.mood} body={p.body} tone={p.tone} size={92} className="hidden md:block" />
                 </span>
-                <span data-does className="mt-2 text-[12px] font-semibold text-paper/60 md:text-[14px]">
+                <span data-does className="mt-2 text-[12px] font-medium text-ink/60 md:text-[14px]">
                   {p.does}
                 </span>
               </li>

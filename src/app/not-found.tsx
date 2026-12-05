@@ -23,7 +23,7 @@ export default function NotFound() {
           <ul className="mt-8 max-w-md border-t border-rule-strong">
             {ROUTES.map((r) => (
               <li key={r.href} className="border-b border-rule-strong">
-                <SmartLink href={r.href} className="group flex items-center justify-between py-4 text-[20px] font-semibold">
+                <SmartLink href={r.href} className="group flex items-center justify-between py-4 text-[20px] font-medium">
                   <span className="transition-transform duration-500 ease-out-expo group-hover:translate-x-1">{r.l}</span>
                   <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:rotate-45" />
                 </SmartLink>
@@ -37,8 +37,8 @@ export default function NotFound() {
           </div>
         </div>
 
-        <div className="relative h-[min(520px,60vh)] min-h-[360px] animate-[pageIn_1s_cubic-bezier(.16,1,.3,1)_.15s_both] overflow-hidden rounded-[32px] bg-[#f6e3b5] text-ink">
-          <span className="absolute left-6 top-4 select-none text-[clamp(6rem,14vw,11rem)] font-semibold leading-none tracking-tighter text-ink/10">404</span>
+        <div className="relative h-[min(520px,60vh)] min-h-[360px] animate-[pageIn_1s_cubic-bezier(.16,1,.3,1)_.15s_both] overflow-hidden rounded-[32px] bg-[#ff6a3d]/10 text-ink">
+          <span className="absolute left-6 top-4 select-none text-[clamp(6rem,14vw,11rem)] font-medium leading-none tracking-tighter text-ink/10">404</span>
           <div className="absolute -bottom-4 left-1/2 -translate-x-1/2">
             <Character who="hana" mood="thinking" body="Paper" size={340} className="h-[300px] w-[300px] sm:h-[340px] sm:w-[340px]" />
           </div>

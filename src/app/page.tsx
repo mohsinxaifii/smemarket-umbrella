@@ -1,31 +1,25 @@
 import Hero from "@/components/home/Hero";
 import Services from "@/components/home/Services";
-import Numbers from "@/components/home/Numbers";
-import HowItWorks from "@/components/home/HowItWorks";
-import Compare from "@/components/home/Compare";
-import DealFlow from "@/components/home/DealFlow";
-import FeeCalc from "@/components/home/FeeCalc";
-import ForWho from "@/components/home/ForWho";
-import Faq from "@/components/home/Faq";
-import { FAQ } from "@/lib/site";
+import Verbs from "@/components/home/Verbs";
+import WhoWeHelp from "@/components/home/WhoWeHelp";
+import Quotes from "@/components/home/Quotes";
+import Closing from "@/components/home/Closing";
+import Floaters from "@/components/home/Floaters";
 
-/**
- * Written for a first-time visitor. In order:
- * what this is → everything we do → why it matters → how it works →
- * how it's different → why it's safe → what selling costs → who it's for → questions.
- */
+/** One flowing page: four coloured shapes (one per service) travel down through every section. Equal weight for all four. */
 export default function Home() {
   return (
-    <>
-      <Hero />
-      <Services />
-      <Numbers />
-      <HowItWorks />
-      <Compare />
-      <DealFlow />
-      <FeeCalc />
-      <ForWho />
-      <Faq items={FAQ} tone="bg-paper-2" />
-    </>
+    <div className="relative isolate bg-black text-white">
+      <div aria-hidden className="page-grain" />
+      <Floaters />
+      <div className="relative z-[1]">
+        <Hero />
+        <Services />
+        <Verbs />
+        <WhoWeHelp />
+        <Quotes />
+        <Closing />
+      </div>
+    </div>
   );
 }

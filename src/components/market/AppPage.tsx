@@ -18,7 +18,7 @@ export default function AppPage({ eyebrow, title, intro, aside, children, tone =
 }
 
 export function Notice({ tone = "info", children }: { tone?: "info" | "error" | "ok"; children: React.ReactNode }) {
-  const cls = { info: "bg-paper-2 text-ink-2", error: "border border-stamp/40 bg-stamp/5 text-stamp", ok: "bg-lime/60 text-ink" }[tone];
+  const cls = { info: "bg-paper-2 text-ink-2", error: "border border-stamp/40 bg-stamp/5 text-stamp", ok: "bg-lime/60 text-black" }[tone];
   return (
     <div role={tone === "error" ? "alert" : "status"} className={`rounded-xl px-4 py-3 text-[15px] ${cls}`}>
       {children}
@@ -42,7 +42,7 @@ export function Field({ label, hint, optional, error, children }: { label: strin
 export function Empty({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
     <div className="rounded-[24px] border border-dashed border-rule-strong px-6 py-12 text-center">
-      <p className="text-[19px] font-semibold">{title}</p>
+      <p className="text-[19px] font-medium">{title}</p>
       {children && <div className="mx-auto mt-2 max-w-md text-[16px] text-ink-2">{children}</div>}
     </div>
   );

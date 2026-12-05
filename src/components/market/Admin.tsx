@@ -41,7 +41,7 @@ export default function Admin() {
   if (!user)
     return (
       <AppPage title="Admin">
-        <Link href={`${APP.login}?next=${encodeURIComponent(APP.admin)}`} className="inline-flex h-12 items-center rounded-[10px] bg-ink px-6 text-[15px] font-semibold text-paper">
+        <Link href={`${APP.login}?next=${encodeURIComponent(APP.admin)}`} className="inline-flex h-12 items-center rounded-[10px] bg-ink px-6 text-[15px] font-medium text-black">
           Team log in
         </Link>
       </AppPage>
@@ -54,14 +54,14 @@ export default function Admin() {
     { k: "providers", l: "Marketplace", n: count(d?.providers, "status", "pending") },
     { k: "leads", l: "Leads", n: count(d?.leads, "status", "new") },
   ];
-  const btn = "inline-flex h-9 items-center gap-1.5 rounded-[8px] px-3 text-[14px] font-semibold";
+  const btn = "inline-flex h-9 items-center gap-1.5 rounded-[8px] px-3 text-[14px] font-medium";
 
   return (
     <AppPage eyebrow="Admin" title="The desk." intro={d ? `${d.listings.length} listings · ${d.leads.length} enquiries` : undefined}>
       {err && <Notice tone="error">{err}</Notice>}
       <div role="tablist" className="flex flex-wrap gap-1 border-b border-rule-strong">
         {tabs.map((t) => (
-          <button key={t.k} role="tab" aria-selected={tab === t.k} onClick={() => setTab(t.k)} className={clsx("-mb-px flex items-center gap-2 border-b-2 px-4 py-3 text-[16px] font-semibold", tab === t.k ? "border-ink" : "border-transparent text-muted hover:text-ink")}>
+          <button key={t.k} role="tab" aria-selected={tab === t.k} onClick={() => setTab(t.k)} className={clsx("-mb-px flex items-center gap-2 border-b-2 px-4 py-3 text-[16px] font-medium", tab === t.k ? "border-ink" : "border-transparent text-muted hover:text-ink")}>
             {t.l}
             {t.n > 0 && <span className="rounded-full bg-ink px-2 text-[13px] text-lime">{t.n}</span>}
           </button>
@@ -78,7 +78,7 @@ export default function Admin() {
                 <div key={String(l.id)} className="rounded-[20px] bg-card p-5 ring-1 ring-rule">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="text-[18px] font-semibold">
+                      <p className="text-[18px] font-medium">
                         {l.business_name || l.title} {l.business_name ? <span className="font-normal text-muted">· {l.title}</span> : null}
                       </p>
                       <p className="text-[14px] text-muted">
@@ -89,12 +89,12 @@ export default function Admin() {
                       </p>
                       {l.summary && <p className="mt-2 max-w-3xl text-[15px] text-ink-2">{l.summary}</p>}
                     </div>
-                    <span className={clsx("rounded-full px-3 py-1 text-[13px] font-semibold", l.status === "live" ? "bg-lime" : l.status === "pending" ? "bg-[#f6e3b5]" : "bg-paper-2")}>{l.status}</span>
+                    <span className={clsx("rounded-full px-3 py-1 text-[13px] font-medium", l.status === "live" ? "bg-lime" : l.status === "pending" ? "bg-[#ff6a3d]/10" : "bg-paper-2")}>{l.status}</span>
                   </div>
                   <div className="mt-4 flex flex-wrap items-center gap-2">
                     <input value={note[String(l.id)] ?? String(l.review_note ?? "")} onChange={(e) => setNote((n) => ({ ...n, [String(l.id)]: e.target.value }))} placeholder="Team note (optional)" className="field h-9 max-w-sm py-1 text-[14px]" />
                     {l.status !== "live" && (
-                      <button onClick={() => run(`admin/listings/${l.id}`, { status: "live", review_note: note[String(l.id)] ?? l.review_note ?? "" })} className={`${btn} bg-ink text-paper`}>
+                      <button onClick={() => run(`admin/listings/${l.id}`, { status: "live", review_note: note[String(l.id)] ?? l.review_note ?? "" })} className={`${btn} bg-paper-2 text-ink`}>
                         <Check className="size-4" /> Publish
                       </button>
                     )}
@@ -128,16 +128,16 @@ export default function Admin() {
               d.providers.map((p) => (
                 <div key={String(p.id)} className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] bg-card p-5 ring-1 ring-rule">
                   <div className="min-w-0">
-                    <p className="text-[17px] font-semibold">
+                    <p className="text-[17px] font-medium">
                       {p.company} <span className="font-normal text-muted">· {p.category}</span>
                     </p>
                     <p className="text-[14px] text-muted">{[p.area, p.website, p.email, p.phone, p.contact_name].filter(Boolean).join(" · ")}</p>
                     {p.description && <p className="mt-1 text-[15px] text-ink-2">{p.description}</p>}
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className={clsx("rounded-full px-3 py-1 text-[13px] font-semibold", p.status === "live" ? "bg-lime" : "bg-paper-2")}>{p.status}</span>
+                    <span className={clsx("rounded-full px-3 py-1 text-[13px] font-medium", p.status === "live" ? "bg-lime" : "bg-paper-2")}>{p.status}</span>
                     {p.status !== "live" && (
-                      <button onClick={() => run(`admin/providers/${p.id}`, { status: "live" })} className={`${btn} bg-ink text-paper`}>
+                      <button onClick={() => run(`admin/providers/${p.id}`, { status: "live" })} className={`${btn} bg-paper-2 text-ink`}>
                         <Check className="size-4" /> Publish
                       </button>
                     )}
@@ -167,7 +167,7 @@ export default function Admin() {
                   <div key={String(l.id)} className={clsx("rounded-[20px] p-5 ring-1 ring-rule", l.status === "new" ? "bg-card" : "bg-paper-2 opacity-70")}>
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
-                        <p className="text-[17px] font-semibold">
+                        <p className="text-[17px] font-medium">
                           {l.name || "No name"} <span className="font-normal text-muted">· {l.type}</span>
                         </p>
                         <p className="text-[14px] text-muted">{[l.phone, l.email, p.business, ago(Number(l.created_at))].filter(Boolean).join(" · ")}</p>

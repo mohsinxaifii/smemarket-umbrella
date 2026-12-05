@@ -28,8 +28,8 @@ export default function Toaster() {
   return (
     <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-5 z-[80] flex flex-col items-center gap-2 px-4">
       {items.map((t) => (
-        <div key={t.id} className="pointer-events-auto flex animate-[chipIn_.5s_cubic-bezier(.34,1.56,.64,1)_both] items-center gap-3 rounded-full bg-ink py-2.5 pl-2.5 pr-5 text-[15px] font-medium text-paper shadow-[0_20px_40px_-16px_rgba(21,19,15,.7)]">
-          <span className={clsx("grid size-7 place-items-center rounded-full", t.tone === "error" ? "bg-stamp text-white" : t.tone === "info" ? "bg-paper/15" : "bg-lime text-ink")}>
+        <div key={t.id} className="pointer-events-auto flex animate-[chipIn_.5s_cubic-bezier(.34,1.56,.64,1)_both] items-center gap-3 rounded-full bg-paper-2 py-2.5 pl-2.5 pr-5 text-[15px] font-medium text-ink shadow-[0_20px_40px_-16px_rgba(21,19,15,.7)]">
+          <span className={clsx("grid size-7 place-items-center rounded-full", t.tone === "error" ? "bg-stamp text-white" : t.tone === "info" ? "bg-paper/15" : "bg-lime text-black")}>
             {t.tone === "error" ? <X className="size-4" /> : t.tone === "info" ? <Info className="size-4" /> : <Check className="size-4" strokeWidth={3} />}
           </span>
           {t.text}

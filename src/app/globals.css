@@ -6,17 +6,18 @@
    Lime is the brand mark: logo + highlighter only.
    ───────────────────────────────────────────── */
 @theme {
-  --color-paper: #f2eee6;
-  --color-paper-2: #e8e2d5;
-  --color-card: #fbf9f4;
-  --color-ink: #15130f;
-  --color-ink-2: #24211c;
-  --color-ink-3: #33302a;
-  --color-muted: #6c665b;
-  --color-faint: #9b9488;
-  --color-rule: rgb(21 19 15 / 0.14);
-  --color-rule-strong: rgb(21 19 15 / 0.28);
-  --color-rule-dark: rgb(242 238 230 / 0.14);
+  /* dark theme (Dec 2026): "paper" is the page (near black), "ink" is the text (white) */
+  --color-paper: #050505;
+  --color-paper-2: #0e0e0e;
+  --color-card: #141414;
+  --color-ink: #ffffff;
+  --color-ink-2: #d4d4d4;
+  --color-ink-3: #b5b5b5;
+  --color-muted: #9a9a9a;
+  --color-faint: #8a8a8a;
+  --color-rule: rgb(255 255 255 / 0.12);
+  --color-rule-strong: rgb(255 255 255 / 0.24);
+  --color-rule-dark: rgb(255 255 255 / 0.12);
   --color-stamp: #e0402a;
   --color-lime: #d4ff3f;
 
@@ -28,7 +29,7 @@
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 html {
@@ -56,7 +57,7 @@ body {
 
 ::selection {
   background: var(--color-lime);
-  color: var(--color-ink);
+  color: #000;
 }
 :focus-visible {
   outline: 2px solid var(--color-stamp);
@@ -81,16 +82,17 @@ body {
   .label {
     font-family: var(--font-sans);
     font-size: 15px;
-    font-weight: 500;
-    color: var(--color-muted);
+    font-weight: 400;
+    color: rgb(255 255 255 / 0.5);
     display: block;
   }
 
+  /* headings match the home page: medium weight, tight tracking, tight leading */
   .display {
     font-family: var(--font-sans);
-    font-weight: 600;
-    letter-spacing: -0.035em;
-    line-height: 1.06;
+    font-weight: 500;
+    letter-spacing: -0.055em;
+    line-height: 1;
     text-wrap: balance;
   }
   .display em {
@@ -114,7 +116,7 @@ body {
   .field:focus {
     outline: none;
     border-color: var(--color-ink);
-    box-shadow: 0 0 0 3px rgb(21 19 15 / 0.08);
+    box-shadow: 0 0 0 3px rgb(255 255 255 / 0.08);
   }
   .field[aria-invalid="true"] {
     border-color: var(--color-stamp);
@@ -242,7 +244,7 @@ button:disabled {
     font-size: clamp(2.6rem, min(5.6vw, 10vh), 5.8rem);
   }
   .text-section {
-    font-size: clamp(2rem, min(3.6vw, 6.4vh), 3.6rem);
+    font-size: clamp(2.2rem, min(4.6vw, 8vh), 4.4rem);
   }
   .text-footer {
     font-size: clamp(2.6rem, min(7vw, 12vh), 6.5rem);
@@ -520,4 +522,182 @@ html[data-nav="leaving"] main {
   to {
     transform: none;
   }
+}
+
+/* ---------- Atmosphere: black, one slow drifting light, film grain (intro, home) ---------- */
+.atmos i {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  will-change: transform;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.5), transparent);
+}
+.atmos-a { width: 70vmax; height: 70vmax; left: 50%; top: 50%; margin: -35vmax 0 0 -35vmax; opacity: 0.12; animation: glowA 14s ease-in-out infinite alternate; }
+.atmos-strong .atmos-a { opacity: 0.18; animation-duration: 9s; }
+@keyframes glowA { from { transform: translate(-12vw, -8vh) scale(0.9); } to { transform: translate(12vw, 8vh) scale(1.1); } }
+.grain {
+  position: absolute;
+  inset: -50%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px;
+  opacity: 0.1;
+  mix-blend-mode: overlay;
+  animation: grain 0.9s steps(5) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-6%, 4%); }
+  40% { transform: translate(4%, -7%); }
+  60% { transform: translate(-3%, 8%); }
+  80% { transform: translate(7%, 2%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ---------- Home intro: only rendered on a first home visit, shown only once the gate script says so ---------- */
+.intro { display: none; }
+html[data-intro="play"] .intro { display: block; animation: introOut 1.3s cubic-bezier(0.45, 0, 0.55, 1) 3.9s forwards; }
+/* calm while the line shows: still grain, slow light */
+html[data-intro="play"] .intro .grain { animation: none; }
+/* the line: plain white, rising softly (opacity and transform only, so it stays smooth) */
+.intro-line {
+  animation:
+    lineIn 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both,
+    lineOut 1.1s cubic-bezier(0.45, 0, 0.55, 1) 3.3s forwards;
+}
+/* a star glint: a bright point with a long thin flare across and a shorter one up, flashing once */
+.intro-spark {
+  position: absolute;
+  width: 0.6em;
+  height: 0.6em;
+  translate: -50% -50%;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background: radial-gradient(closest-side, #fff 0 10%, rgba(255, 255, 255, 0.55) 22%, rgba(220, 225, 255, 0.12) 55%, transparent);
+}
+.intro-spark::before,
+.intro-spark::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  border-radius: 9999px;
+}
+.intro-spark::before { width: 1.1em; height: 1px; background: linear-gradient(90deg, transparent, #fff 50%, transparent); }
+.intro-spark::after { width: 1px; height: 0.6em; background: linear-gradient(180deg, transparent, #fff 50%, transparent); }
+.intro-spark { animation: spark 1.1s cubic-bezier(0.25, 0.6, 0.3, 1) forwards; }
+@keyframes spark {
+  0% { opacity: 0; transform: scale(0.3) rotate(-15deg); }
+  35% { opacity: 0.9; transform: scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: scale(0.6) rotate(8deg); }
+}
+@keyframes lineIn { from { opacity: 0; transform: translateY(16px); } }
+@keyframes lineOut { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes introOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atmos i, .grain { animation: none !important; }
+}
+
+/* ---------- Home: cursor light, photo reel, outlined type, looping service visuals ---------- */
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 40%), rgba(255, 255, 255, 0.09), transparent 70%);
+}
+.v-bar { animation: vBar 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite both; }
+@keyframes vBar { 0% { transform: scaleY(0.08); } 35%, 85% { transform: scaleY(1); } 100% { transform: scaleY(0.08); } }
+.v-tick { animation: vTick 3.6s ease infinite both; }
+@keyframes vTick { 0%, 10% { background: transparent; color: transparent; } 18%, 90% { background: #000; color: #fff; border-color: #000; } 100% { background: transparent; color: transparent; } }
+.v-type { width: 0; animation: vType 4s steps(19) infinite; }
+@keyframes vType { 0% { width: 0; } 35%, 90% { width: 19ch; } 100% { width: 0; } }
+.v-caret { animation: vCaret 0.9s steps(1) infinite; }
+@keyframes vCaret { 50% { opacity: 0; } }
+.v-row { animation: vRow 4s cubic-bezier(0.16, 1, 0.3, 1) infinite both; }
+@keyframes vRow { 0%, 38% { opacity: 0; transform: translateY(10px); } 46%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.v-fill { animation: vFill 2.7s cubic-bezier(0.65, 0, 0.35, 1) infinite both; }
+@keyframes vFill { 0% { transform: scaleX(0); } 60%, 100% { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .v-bar, .v-tick, .v-type, .v-caret, .v-row, .v-fill { animation: none !important; }
+  .v-type { width: auto; }
+}
+
+/* ---------- Home: tech layer ---------- */
+/* grain over the whole page, visible on black and white alike */
+.page-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  overflow: hidden;
+}
+/* the grain itself is larger than the screen so it can jitter; its box clips it, so it never widens the page */
+.page-grain::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px;
+  opacity: 0.09;
+  animation: grain 0.9s steps(5) infinite;
+}
+.grain { opacity: 0.22 !important; mix-blend-mode: normal; }
+/* phones and tablets: still grain. A full-screen layer moving all the time costs battery and smoothness there */
+@media (pointer: coarse) {
+  .page-grain::before { animation: none; }
+}
+.hero-word { background: linear-gradient(180deg, #fff 30%, rgba(255, 255, 255, 0.55)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.glow-btn { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4), 0 0 40px -4px rgba(255, 255, 255, 0.45); }
+@media (prefers-reduced-motion: reduce) {
+  .caret, .page-grain::before { animation: none !important; }
+}
+
+.caret { animation: vCaret 0.9s steps(1) infinite; }
+
+/* light layers fade out at section edges, so black sections run into each other without a seam */
+.fade-bottom .atmos-glow, .spot::before { mask-image: linear-gradient(to bottom, #000 40%, transparent 100%); }
+.fade-top .atmos-glow { mask-image: linear-gradient(to bottom, transparent 0%, #000 60%); }
+
+/* hero: a cursor light (tinted with the four service colours) and the grain lit up beneath it */
+.hero-glow {
+  opacity: var(--ma, 0);
+  background:
+    radial-gradient(260px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.16), transparent 70%),
+    radial-gradient(620px circle at var(--mx) var(--my), rgba(201, 166, 255, 0.10), rgba(91, 124, 255, 0.06) 45%, transparent 75%);
+}
+.hero-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px;
+  mix-blend-mode: screen;
+  opacity: calc(0.55 * var(--ma, 0));
+  -webkit-mask-image: radial-gradient(380px circle at var(--mx) var(--my), #000, transparent 75%);
+  mask-image: radial-gradient(380px circle at var(--mx) var(--my), #000, transparent 75%);
+}
+.hero-word-c {
+  background: linear-gradient(100deg, #fff 0%, #d4ff3f 22%, #fff 40%, #c9a6ff 62%, #5b7cff 80%, #fff 100%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: wordHue 9s ease-in-out infinite alternate;
+}
+@keyframes wordHue { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+.orbit-spin { transform-origin: 0 0; animation: spin 120s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes orbit { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-word-c, .orbit-spin, .hero-light circle { animation: none !important; }
+}
+
+.footer-name {
+  background: linear-gradient(100deg, rgba(255,255,255,.07) 0%, rgba(212,255,63,.16) 25%, rgba(255,106,61,.14) 45%, rgba(91,124,255,.16) 65%, rgba(201,166,255,.16) 85%, rgba(255,255,255,.07) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

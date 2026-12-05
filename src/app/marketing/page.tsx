@@ -1,3 +1,4 @@
+import Floaters from "@/components/home/Floaters";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
@@ -31,6 +32,7 @@ export default function MarketingPage() {
   const p = getPillar("marketing");
   return (
     <>
+      <Floaters only="marketing" />
       <PageHero
         eyebrow="Marketing & Growth · by SMEmarket"
         title="More customers, from one team."
@@ -66,9 +68,9 @@ export default function MarketingPage() {
           <SectionHead eyebrow="How it works" title="From goal to results in four steps." />
           <Reveal className="mt-8 grid gap-3 md:mt-12 md:grid-cols-2 md:gap-4 lg:grid-cols-4" stagger={0.1}>
             {HOW.map((h, i) => (
-              <div key={h.t} data-reveal className="group flex items-center gap-4 rounded-[20px] bg-paper-2 p-4 transition duration-300 hover:-translate-y-1 hover:bg-[#e9f1c9] sm:block sm:rounded-[24px] sm:p-6">
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-[15px] font-semibold text-lime transition-transform duration-500 group-hover:rotate-[360deg]">{i + 1}</span>
-                <h3 className="text-[18px] font-semibold tracking-tight sm:mt-8 sm:text-[21px]">{h.t}</h3>
+              <div key={h.t} data-reveal className="group flex items-center gap-4 rounded-[20px] bg-paper-2 p-4 transition duration-300 hover:-translate-y-1 hover:bg-[#d4ff3f]/10 sm:block sm:rounded-[24px] sm:p-6">
+                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-paper-2 text-[15px] font-medium text-lime transition-transform duration-500 group-hover:rotate-[360deg]">{i + 1}</span>
+                <h3 className="text-[18px] font-medium tracking-tight sm:mt-8 sm:text-[21px]">{h.t}</h3>
                 <p className="mt-2 hidden text-[15px] leading-relaxed text-ink-2 sm:block">{h.d}</p>
               </div>
             ))}
@@ -79,13 +81,13 @@ export default function MarketingPage() {
       {/* the Growth Studio: where the monthly services live in full */}
       <section className="bg-paper pb-14 md:pb-24">
         <div className="container-x">
-          <a href={GROWTH.url} target="_blank" rel="noopener" className="group relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-[32px] bg-ink p-6 text-paper md:min-h-[380px] md:p-12">
+          <a href={GROWTH.url} target="_blank" rel="noopener" className="group relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-[32px] bg-paper-2 p-6 text-ink md:min-h-[380px] md:p-12">
             <Image src="/images/marina-dusk.jpg" alt="" fill sizes="100vw" className="object-cover opacity-60 transition-transform duration-1000 ease-out-expo group-hover:scale-[1.04]" />
-            <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
+            <span className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
             <span className="relative">
-              <span className="text-[14px] font-semibold uppercase tracking-wide text-lime">SME Growth Studio</span>
+              <span className="text-[14px] font-medium uppercase tracking-wide text-lime">SME Growth Studio</span>
               <span className="display mt-3 block max-w-2xl text-[clamp(2rem,4vw,3.4rem)]">Prices, dashboards and the full detail for every monthly service.</span>
-              <span className="mt-6 inline-flex h-12 items-center gap-2 rounded-[12px] bg-lime px-5 text-[15px] font-semibold text-ink">
+              <span className="mt-6 inline-flex h-12 items-center gap-2 rounded-[12px] bg-lime px-5 text-[15px] font-medium text-black">
                 Visit Growth Studio <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
               </span>
             </span>

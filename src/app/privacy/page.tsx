@@ -54,7 +54,7 @@ function render(blocks: Block[]) {
             <thead>
               <tr className="border-b border-ink">
                 {head.map((h) => (
-                  <th key={h} className="py-2.5 pr-4 font-semibold text-ink">
+                  <th key={h} className="py-2.5 pr-4 font-medium text-ink">
                     {h}
                   </th>
                 ))}
@@ -78,7 +78,7 @@ function render(blocks: Block[]) {
     }
     nodes.push(
       b.tag === "h3" ? (
-        <h3 key={k} className="pt-2 text-[19px] font-semibold text-ink">
+        <h3 key={k} className="pt-2 text-[19px] font-medium text-ink">
           {b.text}
         </h3>
       ) : (
@@ -105,7 +105,7 @@ export default function PrivacyPage() {
 
         <div className="mt-12 grid gap-12 lg:grid-cols-[260px_1fr] lg:gap-16">
           <nav aria-label="Contents" className="min-w-0 lg:sticky lg:top-28 lg:self-start">
-            <p className="text-[14px] font-semibold text-muted">Contents</p>
+            <p className="text-[14px] font-medium text-muted">Contents</p>
             <ol className="mt-3 space-y-1.5 border-l border-rule-strong pl-4 text-[15px]">
               {out.map((p) => (
                 <li key={p.id}>
@@ -121,7 +121,7 @@ export default function PrivacyPage() {
             <div className="space-y-4 text-[19px] text-ink">{render(intro)}</div>
             {out.map((p) => (
               <article key={p.id} id={p.id} className="scroll-mt-28 border-t border-rule-strong pt-8">
-                <h2 className="text-[clamp(1.5rem,2.4vw,2rem)] font-semibold tracking-tight text-ink">{p.title}</h2>
+                <h2 className="text-[clamp(1.5rem,2.4vw,2rem)] font-medium tracking-tight text-ink">{p.title}</h2>
                 <div className="mt-4 space-y-4">{render(p.blocks)}</div>
               </article>
             ))}

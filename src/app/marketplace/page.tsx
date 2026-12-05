@@ -1,7 +1,7 @@
+import Floaters, { Dock } from "@/components/home/Floaters";
 import type { Metadata } from "next";
 import { Search } from "lucide-react";
 import { SplitHeading, Reveal } from "@/components/ui/Reveal";
-import Character from "@/components/ui/Character";
 import Image from "next/image";
 import DirectorySearch from "@/components/directory/DirectorySearch";
 import CategoryGrid from "@/components/directory/CategoryGrid";
@@ -21,6 +21,7 @@ export default function MarketplacePage() {
   const p = getPillar("directory");
   return (
     <>
+      <Floaters only="directory" />
       <section className="bg-paper pb-14 pt-[108px] md:pb-20 md:pt-[128px]">
         <div className="container-x grid items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:has-[[data-dir-results]]:grid-cols-1 [&:has([data-dir-results])>div:last-child]:!hidden">
           <div>
@@ -39,8 +40,8 @@ export default function MarketplacePage() {
             <div className="relative aspect-[4/4.4] overflow-hidden rounded-[32px]">
               <Image quality={90} src="/images/desk-docs.jpg" alt="A business owner going through paperwork at her desk" fill priority sizes="40vw" className="object-cover object-[40%_center]" />
             </div>
-            <div className={`absolute -bottom-6 -left-6 overflow-hidden rounded-[24px] ring-4 ring-paper ${p.tone}`}>
-              <Character who={p.person.who} mood={p.person.mood} body={p.person.body} size={150} className="translate-y-[8%]" eager />
+            <div className="absolute bottom-6 left-6">
+              <span className="relative block size-[84px]"><Dock slug="page" pri={2} className="absolute inset-0 !aspect-auto" /></span>
             </div>
           </div>
         </div>
@@ -67,8 +68,8 @@ export default function MarketplacePage() {
             <div className="relative aspect-[16/10] overflow-hidden rounded-[24px] md:aspect-[4/3.4] md:rounded-[32px]">
               <Image src="/images/dubai-shop-owner.jpg" alt="A shop owner in Dubai" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
             </div>
-            <p className="absolute -bottom-5 right-5 flex max-w-[280px] items-center gap-2.5 rounded-2xl bg-ink px-4 py-3 text-[15px] font-semibold leading-snug text-paper shadow-xl">
-              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-lime text-ink">
+            <p className="absolute -bottom-5 right-5 flex max-w-[280px] items-center gap-2.5 rounded-2xl bg-ink px-4 py-3 text-[15px] font-medium leading-snug text-black shadow-xl">
+              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-lime text-black">
                 <Search className="size-4" />
               </span>
               “PRO services for visa renewal in Dubai”
@@ -84,9 +85,9 @@ export default function MarketplacePage() {
                 ["Contact them directly", "No middleman, no fee to you. If nobody fits, tell us and we'll find someone."],
               ].map(([t, d], i) => (
                 <li key={t} data-reveal className="flex gap-4 rounded-[22px] bg-paper-2 p-5">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ink text-[14px] font-semibold text-lime">{i + 1}</span>
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-paper-2 text-[14px] font-medium text-lime">{i + 1}</span>
                   <span>
-                    <span className="block text-[18px] font-semibold">{t}</span>
+                    <span className="block text-[18px] font-medium">{t}</span>
                     <span className="mt-1 hidden text-[15px] leading-relaxed text-ink-2 sm:block">{d}</span>
                   </span>
                 </li>

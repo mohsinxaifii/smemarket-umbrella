@@ -78,13 +78,13 @@ export default function Browse() {
       }
     >
       {/* search + filters */}
-      <div className="rounded-[22px] bg-card p-2 ring-1 ring-rule">
+      <div className="rounded-[22px] bg-card p-2 ring-1 ring-rule transition focus-within:ring-white/40">
         <div className="flex items-center gap-2">
           <span className="flex flex-1 items-center gap-3 pl-3">
             <Search className="size-5 shrink-0 text-muted" />
             <input value={f.q} onChange={set("q")} placeholder="Search: café, salon, JLT, e-commerce…" aria-label="Search businesses" className="h-12 w-full min-w-0 bg-transparent text-[17px] outline-none placeholder:text-faint" />
           </span>
-          <button onClick={() => setShowFilters((s) => !s)} className="flex h-12 items-center gap-2 rounded-[14px] px-4 text-[15px] font-semibold hover:bg-paper-2 md:hidden" aria-expanded={showFilters}>
+          <button onClick={() => setShowFilters((s) => !s)} className="flex h-12 items-center gap-2 rounded-[14px] px-4 text-[15px] font-medium hover:bg-paper-2 md:hidden" aria-expanded={showFilters}>
             <SlidersHorizontal className="size-4" /> Filters
           </button>
         </div>

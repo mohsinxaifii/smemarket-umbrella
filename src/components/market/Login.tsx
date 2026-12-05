@@ -46,14 +46,14 @@ export default function Login() {
           <div className="relative mt-10 max-w-[520px]">
             <div className="relative aspect-[16/10] overflow-hidden rounded-[28px]">
               <Image src="/images/cafe-counter.jpg" alt="A busy café counter" fill sizes="520px" className="object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/55 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent" />
             </div>
             <div className="absolute -bottom-8 -right-4 flex items-end">
-              <span className="overflow-hidden rounded-full bg-[#f6e3b5] ring-4 ring-paper">
-                <Character who="lina" mood="excited" body="Paper" size={96} className="translate-y-[10%] animate-idle" />
+              <span className="overflow-hidden rounded-full bg-[#ff6a3d]/10 ring-4 ring-paper">
+                <Character who="zara" mood="excited" body="Paper" size={96} />
               </span>
-              <span className="-ml-4 overflow-hidden rounded-full bg-[#e3dcf2] ring-4 ring-paper">
-                <Character who="rashid" mood="happy" body="Device" size={112} className="translate-y-[10%] animate-idle [animation-delay:-1.5s]" />
+              <span className="-ml-4 overflow-hidden rounded-full bg-[#c9a6ff]/10 ring-4 ring-paper">
+                <Character who="rashid" mood="happy" body="Device" size={112} />
               </span>
             </div>
           </div>
@@ -62,9 +62,9 @@ export default function Login() {
         <div className="mx-auto w-full max-w-[480px] rounded-[28px] bg-card p-6 shadow-[0_40px_80px_-60px_rgba(21,19,15,.6)] ring-1 ring-rule md:p-9">
           {allowSignup && (
           <div role="tablist" className="relative mb-7 grid grid-cols-2 rounded-full bg-paper-2 p-1">
-            <span className={clsx("absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-ink transition-transform duration-500 ease-out-expo", tab === "login" && "translate-x-full")} />
+            <span className={clsx("absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-white transition-transform duration-500 ease-out-expo", tab === "login" && "translate-x-full")} />
             {(["signup", "login"] as const).map((t) => (
-              <button key={t} role="tab" aria-selected={tab === t} onClick={() => (setTab(t), setErr(""))} className={clsx("relative z-10 h-11 rounded-full text-[15px] font-semibold transition-colors", tab === t ? "text-paper" : "text-ink")}>
+              <button key={t} role="tab" aria-selected={tab === t} onClick={() => (setTab(t), setErr(""))} className={clsx("relative z-10 h-11 rounded-full text-[15px] font-medium transition-colors", tab === t ? "text-black" : "text-ink/70 hover:text-ink")}>
                 {t === "signup" ? "Sign up" : "Log in"}
               </button>
             ))}
@@ -95,7 +95,7 @@ export default function Login() {
               </span>
             </Field>
             {err && <Notice tone="error">{err}</Notice>}
-            <button type="submit" disabled={busy} className="mt-1 flex h-14 items-center justify-center gap-2 rounded-[10px] bg-ink text-[16px] font-semibold text-paper transition hover:bg-ink-3 disabled:opacity-60">
+            <button type="submit" disabled={busy} className="mt-1 flex h-14 items-center justify-center gap-2 rounded-[10px] bg-ink text-[16px] font-medium text-black transition hover:bg-ink-2 disabled:opacity-60">
               {busy && <Loader2 className="size-4 animate-spin" />}
               {tab === "signup" ? "Create account" : "Log in"}
             </button>

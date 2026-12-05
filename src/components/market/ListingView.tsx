@@ -54,7 +54,7 @@ export default function ListingView() {
         <div className="container-x">
           <h1 className="display text-[clamp(2.2rem,4vw,3.4rem)]">This business isn&apos;t available.</h1>
           <p className="mt-3 max-w-xl text-[18px] text-ink-2">It may have sold, or the link is wrong. Here are the businesses for sale right now.</p>
-          <Link href={APP.listings} className="mt-6 inline-flex items-center gap-2 font-semibold">
+          <Link href={APP.listings} className="mt-6 inline-flex items-center gap-2 font-medium">
             <ArrowLeft className="size-4" /> All businesses
           </Link>
         </div>
@@ -91,15 +91,15 @@ export default function ListingView() {
           {/* the business */}
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-paper-2 px-3 py-1 text-[14px] font-semibold">{l.industry}</span>
-              {l.status !== "live" && <span className="rounded-full bg-[#f6e3b5] px-3 py-1 text-[14px] font-semibold">Not live yet</span>}
+              <span className="rounded-full bg-paper-2 px-3 py-1 text-[14px] font-medium">{l.industry}</span>
+              {l.status !== "live" && <span className="rounded-full bg-[#ff6a3d]/10 px-3 py-1 text-[14px] font-medium">Not live yet</span>}
             </div>
             <h1 className="display mt-4 text-[clamp(2.2rem,min(4.4vw,8vh),3.8rem)]">{l.title}</h1>
             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
               <p className="flex items-center gap-1.5 text-[17px] text-ink-2">
                 <MapPin className="size-4" /> {place}
               </p>
-              <button onClick={share} className="flex items-center gap-1.5 rounded-full border border-rule-strong px-3 py-1.5 text-[14px] font-semibold transition hover:border-ink hover:bg-ink hover:text-paper active:scale-95">
+              <button onClick={share} className="flex items-center gap-1.5 rounded-full border border-rule-strong px-3 py-1.5 text-[14px] font-medium transition hover:border-ink hover:bg-ink hover:text-black active:scale-95">
                 <Link2 className="size-4" /> Share
               </button>
             </div>
@@ -108,9 +108,9 @@ export default function ListingView() {
               <Image src={listingImage(l).src} alt={listingImage(l).alt} fill priority sizes="(min-width:1024px) 60vw, 100vw" className="object-cover" />
             </div>
 
-            <div className="mt-4 rounded-[24px] bg-ink p-6 text-paper md:p-8">
-              <p className="text-[15px] text-paper/60">Asking price</p>
-              <p className="text-[clamp(2.2rem,4vw,3.2rem)] font-semibold tracking-tight">{aed(l.asking_price)}</p>
+            <div className="mt-4 rounded-[24px] bg-paper-2 p-6 text-ink md:p-8">
+              <p className="text-[15px] text-ink/60">Asking price</p>
+              <p className="text-[clamp(2.2rem,4vw,3.2rem)] font-medium tracking-tight">{aed(l.asking_price)}</p>
               <div className="mt-5 grid grid-cols-3 gap-3 border-t border-rule-dark pt-5">
                 {[
                   [short(l.revenue), "Revenue"],
@@ -118,8 +118,8 @@ export default function ListingView() {
                   [l.multiple ? `${l.multiple}x` : "—", "Multiple"],
                 ].map(([v, k]) => (
                   <span key={k}>
-                    <span className="block text-[22px] font-semibold">{v}</span>
-                    <span className="block text-[13px] text-paper/55">{k}</span>
+                    <span className="block text-[22px] font-medium">{v}</span>
+                    <span className="block text-[13px] text-ink/55">{k}</span>
                   </span>
                 ))}
               </div>
@@ -127,7 +127,7 @@ export default function ListingView() {
 
             {l.summary && (
               <div className="mt-8">
-                <h2 className="text-[20px] font-semibold">About the business</h2>
+                <h2 className="text-[20px] font-medium">About the business</h2>
                 <p className="mt-2 whitespace-pre-line text-[17px] leading-relaxed text-ink-2">{l.summary}</p>
               </div>
             )}
@@ -136,7 +136,7 @@ export default function ListingView() {
               {facts.map(([k, v]) => (
                 <div key={k} className="flex justify-between gap-4 border-b border-rule-strong py-3.5 sm:odd:pr-6 sm:even:pl-6">
                   <dt className="text-[15px] text-muted">{k}</dt>
-                  <dd className="text-right text-[15px] font-semibold">{v}</dd>
+                  <dd className="text-right text-[15px] font-medium">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -149,9 +149,9 @@ export default function ListingView() {
           <aside id="enquire" className="lg:sticky lg:top-28 lg:self-start">
             <div className="overflow-hidden rounded-[28px] bg-card ring-1 ring-rule">
               <div className="p-6 md:p-7">
-                <p className="text-[21px] font-semibold leading-snug">Interested in this business?</p>
+                <p className="text-[21px] font-medium leading-snug">Interested in this business?</p>
                 <p className="mt-1.5 text-[15px] text-ink-2">Ask us anything: the name, the books, the lease, a visit. A person replies within one business day.</p>
-                <a href={waLink(ask)} target="_blank" rel="noopener noreferrer" className="mt-5 flex h-12 items-center justify-center gap-2 rounded-[10px] bg-[#25d366] text-[15px] font-semibold text-ink transition hover:brightness-95">
+                <a href={waLink(ask)} target="_blank" rel="noopener noreferrer" className="mt-5 flex h-12 items-center justify-center gap-2 rounded-[10px] bg-[#25d366] text-[15px] font-medium text-ink transition hover:brightness-95">
                   <WhatsAppIcon className="size-5" /> Ask on WhatsApp
                 </a>
                 <div className="my-5 flex items-center gap-3 text-[13px] text-muted">
@@ -168,10 +168,10 @@ export default function ListingView() {
                   meta={{ Listing: l.title, "Listing ID": l.id, Price: aed(l.asking_price), Location: place }}
                 />
               </div>
-              <div className="relative flex items-end gap-3 bg-[#f6e3b5] px-6 pt-4">
+              <div className="relative flex items-end gap-3 bg-[#ff6a3d]/10 px-6 pt-4">
                 <p className="pb-5 text-[14px] leading-snug text-ink-2">
                   Prefer to talk? Call us on{" "}
-                  <a href={SITE.phoneHref} className="font-semibold underline">
+                  <a href={SITE.phoneHref} className="font-medium underline">
                     {SITE.phone}
                   </a>
                   .
@@ -188,12 +188,12 @@ export default function ListingView() {
         <div className="flex items-center gap-2">
           <span className="min-w-0 flex-1">
             <span className="block text-[12px] text-muted">Asking price</span>
-            <span className="block truncate text-[18px] font-semibold tracking-tight">{aed(l.asking_price)}</span>
+            <span className="block truncate text-[18px] font-medium tracking-tight">{aed(l.asking_price)}</span>
           </span>
           <a href={waLink(ask)} target="_blank" rel="noopener noreferrer" aria-label="Ask on WhatsApp" className="grid size-12 place-items-center rounded-[10px] bg-[#25d366] text-ink">
             <WhatsAppIcon className="size-5" />
           </a>
-          <button onClick={toForm} className="flex h-12 items-center gap-2 rounded-[10px] bg-ink px-4 text-[15px] font-semibold text-paper">
+          <button onClick={toForm} className="flex h-12 items-center gap-2 rounded-[10px] bg-ink px-4 text-[15px] font-medium text-black">
             <MessageCircle className="size-4 text-lime" /> Ask about it
           </button>
         </div>

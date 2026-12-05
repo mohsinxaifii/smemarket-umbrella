@@ -25,21 +25,21 @@ export default function SectionHead({
   if (center)
     return (
       <div className="mx-auto max-w-3xl text-center">
-        <p className={clsx("label", dark && "!text-paper/60")}>{eyebrow}</p>
+        <p className={clsx("label", dark && "!text-ink/60")}>{eyebrow}</p>
         <Tag className={clsx("display mt-4", size)}>{title}</Tag>
-        {intro && <p className={clsx("mx-auto mt-5 hidden max-w-2xl text-[19px] leading-relaxed sm:block", dark ? "text-paper/75" : "text-ink-2")}>{intro}</p>}
+        {intro && <p className={clsx("mx-auto mt-5 hidden max-w-2xl text-[19px] leading-relaxed sm:block", dark ? "text-ink/75" : "text-ink-2")}>{intro}</p>}
         {aside && <div className="mt-7 flex justify-center">{aside}</div>}
       </div>
     );
   return (
     <div className={clsx("grid gap-6", (intro || aside) && "lg:grid-cols-[1.6fr_1fr] lg:items-end lg:gap-12")}>
       <div>
-        <p className={clsx("label", dark && "!text-paper/60")}>{eyebrow}</p>
+        <p className={clsx("label", dark && "!text-ink/60")}>{eyebrow}</p>
         <Tag className={clsx("display mt-4", size)}>{title}</Tag>
       </div>
       {(intro || aside) && (
         <div className={clsx("lg:pb-2", !intro && "lg:justify-self-end", !aside && "max-sm:hidden")}>
-          {intro && <p className={clsx("text-[19px] leading-relaxed max-sm:hidden", dark ? "text-paper/75" : "text-ink-2")}>{intro}</p>}
+          {intro && <p className={clsx("text-[19px] leading-relaxed max-sm:hidden", dark ? "text-ink/75" : "text-ink-2")}>{intro}</p>}
           {aside && <div className={clsx(intro && "sm:mt-6")}>{aside}</div>}
         </div>
       )}

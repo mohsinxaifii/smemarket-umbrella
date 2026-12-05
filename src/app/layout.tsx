@@ -7,6 +7,8 @@ import Footer from "@/components/layout/Footer";
 import WhatsAppFab from "@/components/layout/WhatsAppFab";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import Curtain from "@/components/layout/Curtain";
+import Intro from "@/components/home/Intro";
+import { INTRO_GATE } from "@/lib/intro";
 import CursorTip from "@/components/ui/CursorTip";
 import Toaster from "@/components/ui/Toast";
 
@@ -55,10 +57,13 @@ const orgLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_GATE }} />
+      </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-black">
           Skip to content
         </a>
         <SmoothScroll />
@@ -70,6 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <WhatsAppFab />
         <Toaster />
         <Curtain />
+        <Intro />
         <CursorTip />
       </body>
     </html>

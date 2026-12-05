@@ -40,12 +40,12 @@ export default function ListingCard({ l, badge, style }: { l: PublicListing; bad
       <div className="relative aspect-[16/10] overflow-hidden rounded-[16px] bg-paper-2">
         <Image src={img.src} alt={img.alt} fill sizes="(min-width:1024px) 400px, (min-width:640px) 50vw, 90vw" className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.06]" />
         <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 p-3">
-          <span className="truncate rounded-full bg-paper/95 px-3 py-1 text-[12px] font-semibold backdrop-blur">{l.industry}</span>
+          <span className="truncate rounded-full bg-paper/95 px-3 py-1 text-[12px] font-medium backdrop-blur">{l.industry}</span>
           {badge}
         </div>
       </div>
       <div className="flex flex-1 flex-col px-2 md:px-3">
-      <h3 className="mt-4 text-[20px] font-semibold leading-snug tracking-tight">
+      <h3 className="mt-4 text-[20px] font-medium leading-snug tracking-tight">
         {/* the stretched link: the whole card is clickable */}
         <Link href={APP.listing(l.id)} className="after:absolute after:inset-0 after:z-[1] after:rounded-[24px] after:content-['']">
           {l.business_name ?? l.title}
@@ -55,7 +55,7 @@ export default function ListingCard({ l, badge, style }: { l: PublicListing; bad
         <MapPin className="size-3.5" /> {[l.area, l.city].filter(Boolean).join(", ")}
       </p>
       <p className="mt-5 text-[13px] text-muted">Asking price</p>
-      <p className="text-[26px] font-semibold tracking-tight">{aed(l.asking_price)}</p>
+      <p className="text-[26px] font-medium tracking-tight">{aed(l.asking_price)}</p>
       <div className="mt-4 grid grid-cols-3 gap-2 border-t border-rule pt-4 text-center">
         {[
           [short(l.revenue), "Revenue"],
@@ -63,13 +63,13 @@ export default function ListingCard({ l, badge, style }: { l: PublicListing; bad
           [l.multiple ? `${l.multiple}x` : "—", "Multiple"],
         ].map(([v, k]) => (
           <span key={k}>
-            <span className="block text-[17px] font-semibold">{v}</span>
+            <span className="block text-[17px] font-medium">{v}</span>
             <span className="block text-[12px] text-muted">{k}</span>
           </span>
         ))}
       </div>
       <div className="mt-5">
-        <span className="flex h-11 items-center justify-center gap-2 rounded-[10px] bg-ink text-[15px] font-semibold text-paper transition group-hover:bg-ink-3">
+        <span className="flex h-11 items-center justify-center gap-2 rounded-[10px] bg-ink text-[15px] font-medium text-black transition group-hover:bg-ink-2">
           View business <ArrowUpRight className="size-4 text-lime transition-transform duration-300 group-hover:rotate-45" />
         </span>
       </div>

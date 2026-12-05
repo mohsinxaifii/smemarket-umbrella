@@ -1,3 +1,4 @@
+import Floaters from "@/components/home/Floaters";
 import type { Metadata } from "next";
 import FormBlock from "@/components/ui/FormBlock";
 import LeadForm from "@/components/forms/LeadForm";
@@ -19,6 +20,7 @@ export default function TrainingPage() {
   const p = getPillar("training");
   return (
     <>
+      <Floaters only="training" />
       <EventHero />
 
       {/* the full detail: sessions, agenda, what you build, who teaches */}

@@ -19,6 +19,8 @@ export default function SmoothScroll() {
   const pathname = usePathname();
 
   useEffect(() => {
+    // phones: the address bar showing/hiding resizes the viewport; don't recalculate every pin when it does
+    ScrollTrigger.config({ ignoreMobileResize: true });
     if (prefersReducedMotion()) return;
     lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
     lenis.on("scroll", ScrollTrigger.update);

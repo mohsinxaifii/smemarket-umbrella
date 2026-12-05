@@ -7,7 +7,6 @@ import { spawn, execFileSync } from "node:child_process";
 import { mkdirSync, rmSync } from "node:fs";
 
 const reset = process.argv.includes("--reset");
-execFileSync("node", ["scripts/build-peeps.mjs"], { stdio: "inherit" });
 execFileSync("node", ["scripts/seed-local.mjs", ...(reset ? ["--reset"] : [])], { stdio: "inherit" });
 
 // leads go to the local database only; no emails to the real inbox while testing

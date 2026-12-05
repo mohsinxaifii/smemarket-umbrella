@@ -101,7 +101,7 @@ export default function Dropdown({
         onKeyDown={onKey}
         className={clsx(
           "flex h-12 w-full items-center gap-2 rounded-[16px] pl-3.5 pr-3 text-left text-[15px] font-medium outline-none transition",
-          open ? "bg-ink text-paper" : "bg-paper-2 hover:bg-[#e6dfd0] focus-visible:ring-2 focus-visible:ring-ink",
+          open ? "bg-paper-2 text-ink ring-1 ring-white/30" : "bg-paper-2 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-ink",
         )}
       >
         {icon && <span className={clsx("shrink-0 transition-colors", open ? "text-lime" : "text-muted")}>{icon}</span>}
@@ -135,11 +135,11 @@ export default function Dropdown({
               className={clsx(
                 "flex cursor-pointer items-center justify-between gap-6 whitespace-nowrap rounded-[12px] px-3.5 py-2.5 text-[15px] transition-colors",
                 i === active ? "bg-paper-2" : "",
-                sel && "font-semibold",
+                sel && "font-medium",
               )}
             >
               {o.label}
-              <span className={clsx("grid size-5 place-items-center rounded-full transition", sel ? "bg-lime text-ink" : "opacity-0")}>
+              <span className={clsx("grid size-5 place-items-center rounded-full transition", sel ? "bg-lime text-black" : "opacity-0")}>
                 <Check className="size-3" strokeWidth={3} />
               </span>
             </li>

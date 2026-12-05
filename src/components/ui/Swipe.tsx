@@ -101,7 +101,7 @@ export default function Swipe({
       {count > 1 && (
         <div className={clsx("mt-3 flex justify-center gap-1.5", hideDots)}>
           {Array.from({ length: count }).map((_, i) => (
-            <button key={i} onClick={() => go(i)} aria-label={`Go to card ${i + 1}`} className={clsx("h-1.5 rounded-full transition-all duration-500 ease-out-expo", i === active ? clsx("w-6", dark ? "bg-paper" : "bg-ink") : clsx("w-1.5", dark ? "bg-paper/25" : "bg-ink/20"))} />
+            <button key={i} onClick={() => go(i)} aria-label={`Go to card ${i + 1}`} className={clsx("h-1.5 rounded-full transition-all duration-500 ease-out-expo", i === active ? clsx("w-6", dark ? "bg-paper" : "bg-paper-2") : clsx("w-1.5", dark ? "bg-paper/25" : "bg-black/20"))} />
           ))}
         </div>
       )}

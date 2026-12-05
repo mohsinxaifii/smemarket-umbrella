@@ -1,4 +1,4 @@
-import { Avatar } from "@/components/ui/Character";
+import { Dock } from "@/components/home/Floaters";
 import type { Body, Cast, Mood } from "@/components/ui/Character";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { waLink } from "@/lib/site";
@@ -31,13 +31,15 @@ export default function FormBlock({
           <h2 className="display mt-4 text-section">{title}</h2>
           <p className="mt-5 hidden max-w-md text-[19px] leading-relaxed text-ink-2 sm:block">{intro}</p>
           <div className="mt-8 hidden items-center gap-4 sm:flex">
-            <Avatar who={person.who} mood={person.mood} body={person.body} size={64} tone={tone} />
+            <span className="relative block size-16 shrink-0">
+              <Dock slug="page" pri={2} className="absolute inset-0 !aspect-auto" />
+            </span>
             <p className="text-[16px] leading-snug">
-              <span className="block font-semibold">A person reads every message</span>
+              <span className="block font-medium">A person reads every message</span>
               <span className="text-muted">and replies within one business day.</span>
             </p>
           </div>
-          <a href={waLink(wa)} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex h-12 items-center gap-2.5 rounded-full bg-[#25D366] sm:mt-6 px-5 text-[15px] font-semibold text-white transition hover:brightness-95">
+          <a href={waLink(wa)} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex h-12 items-center gap-2.5 rounded-full bg-[#25D366] sm:mt-6 px-5 text-[15px] font-medium text-white transition hover:brightness-95">
             <WhatsAppIcon className="size-5" /> Rather WhatsApp us?
           </a>
         </div>

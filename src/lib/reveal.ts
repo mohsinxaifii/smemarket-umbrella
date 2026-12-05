@@ -15,8 +15,10 @@ export function setCovered(v: boolean) {
 }
 
 /** Runs `fn` now if nothing covers the page, otherwise the moment the cover starts lifting. Returns a canceller. */
+const introPlaying = () => typeof document !== "undefined" && document.documentElement.dataset.intro === "play";
+
 export function onReveal(fn: () => void) {
-  if (!covered) {
+  if (!covered && !introPlaying()) {
     fn();
     return () => {};
   }

@@ -1,98 +1,143 @@
-import { ArrowUpRight, Check } from "lucide-react";
-import Character from "@/components/ui/Character";
-import TiltLink from "@/components/ui/TiltLink";
-import { Reveal } from "@/components/ui/Reveal";
+"use client";
+import { useRef } from "react";
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { PILLARS } from "@/lib/site";
-import { MARKETING } from "@/lib/offers";
+import SmartLink from "@/components/ui/SmartLink";
+import { Dock } from "./Floaters";
+import { HUE } from "@/lib/hues";
+import Visual from "./Visual";
+
+const PHOTO: Record<string, string> = {
+  marketing: "cafe-owners",
+  advisory: "handshake",
+  directory: "desk-docs",
+  training: "team-meeting",
+};
 
 /**
- * Everything SMEmarket does, right under the hero: Marketing & Growth as the big card (our lead service,
- * with every marketing service on it), the other four beside it. Cards tilt toward the cursor, the people hop
- * up, and on hover each small card turns over to show what you get.
+ * Carries on from the black hero. Pinned: the heading fills the screen, then the first card rises over it
+ * and the heading sinks back into the dark. Each card rises over the last; on the final step all four spread
+ * into a 2×2 grid. Each step follows the scroll directly.
  */
 export default function Services() {
-  const [main, ...rest] = PILLARS;
+  const root = useRef<HTMLElement>(null);
+  useGSAP(
+    () => {
+      // phones get a plain scrolling list (pinning there fought the address bar and felt jumpy)
+      if (prefersReducedMotion() || innerWidth < 768) return;
+      const q = gsap.utils.selector(root);
+      const box = q("[data-box]")[0] as HTMLElement;
+      const cards = q("[data-card]") as HTMLElement[];
+      const dims = q("[data-dim]") as HTMLElement[];
+      const GAP = 16;
+      const s = () => (box.offsetWidth - GAP) / 2 / box.offsetWidth;
+      const dx = (i: number) => ((i % 2 ? 1 : -1) * (box.offsetWidth * s() + GAP)) / 2;
+      const dy = (i: number) => ((i < 2 ? -1 : 1) * (box.offsetHeight * s() + GAP)) / 2;
+      const n = cards.length;
+      const touch = !matchMedia("(pointer: fine)").matches;
+      const at = n + 0.25;
+
+      // the first card peeks up from the bottom edge, so the heading screen shows there is more below
+      const stage = q("[data-stage]")[0] as HTMLElement;
+      const peek = () => ((innerHeight * 0.86 - (box.getBoundingClientRect().top - stage.getBoundingClientRect().top)) / box.offsetHeight) * 100;
+      gsap.set(cards.slice(1), { yPercent: 130 });
+      const tl = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: q("[data-stage]")[0],
+          start: "top top",
+          // about half a screen of scroll per step and no snapping: the page moves exactly as much as you scroll,
+          // never jumping on its own and never sitting still while you scroll
+          end: () => `+=${window.innerHeight * (touch ? 4 : 3)}`,
+          pin: true,
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+        },
+      });
+      tl.addLabel("s0", 0);
+      // the heading gives way to the first card
+      tl.to(q("[data-head]"), { scale: 0.86, opacity: 0, filter: "blur(10px)", duration: 1 }, 0);
+      cards.forEach((c, i) => {
+        tl.addLabel(`s${i + 1}`, i + 1);
+        tl.fromTo(c, { yPercent: i ? 130 : peek }, { yPercent: 0, ease: "power2.out", duration: 1, immediateRender: i === 0 }, i);
+        cards.slice(0, i).forEach((under, j) => {
+          tl.to(under, { scale: 1 - (i - j) * 0.04, y: -(i - j) * 14, duration: 1 }, i);
+          tl.to(dims[j], { opacity: Math.min(0.6, (i - j) * 0.25), duration: 1 }, i);
+        });
+      });
+      // then all four spread into the grid together (not on phones: a 2x2 of shrunken cards is unreadable there,
+      // so the stack simply ends on the last card)
+      if (innerWidth >= 768) cards.forEach((c, i) => {
+        tl.to(c, { x: () => dx(i), y: () => dy(i), scale: s, ease: "power3.inOut", duration: 1.3 }, at + i * 0.05);
+        tl.to(dims[i], { opacity: 0, duration: 0.8 }, at + 0.3);
+      });
+      tl.addLabel("grid", at + 1.45);
+      tl.to({}, { duration: 0.1 });
+    },
+    { scope: root },
+  );
+
   return (
-    <section id="services" className="section-y relative scroll-mt-16 bg-paper-2">
-      <div className="container-x">
-        <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-16">
+    <section ref={root} id="services" data-dark className="text-white">
+      <div data-stage className="relative isolate h-svh overflow-hidden max-md:h-auto motion-reduce:h-auto">
+
+        {/* the heading, centred, until the first card covers it */}
+        <div data-head className="pointer-events-none absolute inset-0 z-0 grid place-items-center px-6 text-center max-md:relative max-md:pb-14 max-md:pt-24 motion-reduce:relative motion-reduce:py-24">
           <div>
-            <p className="label">What we do · {PILLARS.length} services</p>
-            <h2 className="display mt-4 text-[clamp(2.4rem,min(5.2vw,9vh),5rem)]">
-              Everything your SME needs. <span className="text-muted">One team.</span>
+            <h2 className="text-[clamp(3rem,min(7.5vw,12vh),8rem)] font-medium leading-[0.95] tracking-[-0.065em]">
+              Four ways
+              <br />
+              <span className="text-white/40">we help.</span>
             </h2>
+            {/* the four services as a row: each tile here flies into its own card as you scroll on */}
+            <ul className="mx-auto mt-12 grid max-w-[880px] grid-cols-2 gap-x-6 gap-y-8 md:mt-16 md:grid-cols-4">
+              {PILLARS.map((p) => (
+                <li key={p.slug} className="flex flex-col items-center gap-4">
+                  <Dock slug={p.slug} className="w-16 md:w-20" />
+                  <span className="text-[15px] font-medium text-white/70 md:text-[16px]">{p.name}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <p className="hidden text-[17px] leading-relaxed text-ink-2 sm:block md:text-[19px] lg:pb-3">Marketing that brings in customers, help buying or selling, providers we suggest, ready-made services and training. Pick what you need today.</p>
         </div>
 
-        <Reveal className="mt-8 grid grid-cols-2 gap-2.5 sm:gap-3 md:mt-14 md:gap-4 lg:grid-cols-4" stagger={0.09}>
-          {/* Marketing & Growth: the big one */}
-          <div data-reveal className="col-span-2 lg:row-span-2">
-            <TiltLink href={main.href} tip={`Open ${main.name}`} className={`group relative flex h-full min-h-[300px] flex-col overflow-hidden rounded-[28px] p-5 sm:min-h-[380px] sm:rounded-[32px] sm:p-6 text-ink transition-[transform] duration-300 ease-out md:p-9 lg:min-h-[600px] ${main.tone}`}>
-              <span aria-hidden className="pointer-events-none absolute right-6 top-4 text-[clamp(4rem,8vw,7.5rem)] font-semibold leading-none tracking-tighter text-ink/10 md:right-9">
-                {main.num}
-              </span>
-              <p className="text-[15px] font-semibold text-ink/60">{main.job}</p>
-              <h3 className="mt-2 max-w-[20rem] text-[clamp(2.1rem,3.6vw,3.3rem)] font-semibold leading-[1.02] tracking-[-0.035em]">{main.name}</h3>
-              <p className="mt-4 hidden max-w-[26rem] text-[17px] leading-relaxed text-ink-2 sm:block md:text-[19px]">{main.line}</p>
-              {/* every marketing service, as chips that lift one after another on hover */}
-              <ul className="relative z-10 mt-5 flex max-w-[30rem] flex-wrap gap-1.5 sm:mt-6 sm:gap-2">
-                {MARKETING.map((m, i) => (
-                  <li
-                    key={m.slug}
-                    className="flex items-center gap-1.5 rounded-full bg-paper/80 px-3 py-1.5 text-[13px] font-semibold sm:px-3.5 sm:py-2 sm:text-[14px] ring-1 ring-ink/10 transition-transform duration-500 ease-out-expo group-hover:-translate-y-1"
-                    style={{ transitionDelay: `${i * 40}ms` }}
-                  >
-                    {m.name}
-                    {m.tag && <span className="rounded-full bg-ink px-1.5 py-px text-[10px] font-bold uppercase text-lime">{m.tag}</span>}
-                  </li>
-                ))}
-              </ul>
-              <span className="relative z-10 mt-6 inline-flex w-fit items-center gap-2 rounded-[12px] bg-ink px-5 py-3 sm:mt-8 sm:px-6 sm:py-3.5 text-[16px] font-semibold text-paper">
-                {main.cta} <ArrowUpRight className="size-4 text-lime transition-transform duration-300 group-hover:rotate-45" />
-              </span>
-              <div className="pointer-events-none absolute -bottom-12 -right-6 hidden transition-transform duration-500 ease-out-expo group-hover:-translate-y-3 sm:block">
-                <Character who={main.person.who} mood={main.person.mood} body={main.person.body} size={280} className="animate-idle" />
-              </div>
-            </TiltLink>
-          </div>
-
-          {rest.map((p, i) => (
-            <div key={p.slug} data-reveal className={i === rest.length - 1 ? "col-span-2" : undefined}>
-              <TiltLink href={p.href} tip={`Open ${p.name}`} className={`group relative flex h-full min-h-[190px] flex-col overflow-hidden rounded-[22px] p-4 text-ink sm:min-h-[230px] sm:rounded-[28px] sm:p-5 transition-[transform] duration-300 ease-out md:p-6 ${p.tone}`}>
-                <div className="flex items-center justify-between">
-                  <p className="hidden text-[13px] font-semibold text-ink/60 sm:block">{p.job}</p>
-                  <span className="text-[13px] font-semibold tabular-nums text-ink/35">{p.num}</span>
+        <div className="relative z-10 flex h-full items-center pt-[72px] pb-16 max-md:h-auto max-md:pt-0 max-md:pb-6 motion-reduce:h-auto">
+          <div className="container-x w-full">
+            <div data-box className="relative h-[min(70svh,680px)] max-md:h-auto max-md:space-y-4 motion-reduce:h-auto motion-reduce:space-y-6">
+              {PILLARS.map((p, i) => (
+                <div key={p.slug} data-card className="absolute inset-0 origin-center will-change-transform max-md:relative max-md:h-auto motion-reduce:relative motion-reduce:h-[70svh]" style={{ zIndex: i + 1 }}>
+                  <SmartLink href={p.href} className="grid h-full overflow-hidden rounded-[28px] bg-[#0d0d0d] text-white shadow-[0_40px_120px_-30px_rgba(0,0,0,.9)] ring-1 ring-white/12 md:grid-cols-2 md:rounded-[36px]">
+                    <div className="flex flex-col p-7 md:p-12">
+                      <div className="flex items-start justify-between">
+                        <span className="text-[15px] tabular-nums text-white/55">{p.num}</span>
+                        <Dock slug={p.slug} pri={2} className="w-16 md:w-24" />
+                      </div>
+                      <h3 className="mt-auto pt-6 text-[clamp(2.2rem,5vw,5rem)] font-medium leading-[0.98] tracking-[-0.055em]">{p.name}</h3>
+                      <p className="mt-4 text-[18px] text-white/60 md:text-[20px]">{p.job}.</p>
+                      <span className="mt-6 inline-flex w-fit items-center gap-2 rounded-full px-5 py-3 text-[15px] font-medium text-black md:mt-8" style={{ background: HUE[p.slug] }}>
+                        {p.cta} <ArrowRight className="size-4" />
+                      </span>
+                    </div>
+                    {/* phones: a taller photo, with the little UI tucked small into its corner so the photo still shows */}
+                    <div className="relative aspect-[4/3.6] overflow-hidden md:aspect-auto md:min-h-0">
+                      <Image src={`/images/${PHOTO[p.slug]}.jpg`} alt="" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover object-top grayscale" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+                      <div className="absolute inset-0 grid place-items-center p-6 max-md:place-items-end max-md:p-4">
+                        <div className="max-md:w-[125%] max-md:origin-bottom-right max-md:scale-[0.62]">
+                          <Visual slug={p.slug} />
+                        </div>
+                      </div>
+                    </div>
+                  </SmartLink>
+                  <div data-dim aria-hidden className="pointer-events-none absolute inset-0 rounded-[28px] bg-black opacity-0 md:rounded-[36px]" />
                 </div>
-                <h3 className="mt-1 text-[clamp(1.15rem,1.9vw,1.7rem)] sm:mt-2 font-semibold leading-[1.08] tracking-tight">{p.name}</h3>
-                {/* the line, and on hover what you get in its place */}
-                <div className="relative mt-2 hidden sm:block">
-                  <p className="text-[15px] leading-relaxed text-ink-2 transition duration-500 ease-out-expo [@media(hover:hover)]:group-hover:-translate-y-2 [@media(hover:hover)]:group-hover:opacity-0">{p.line}</p>
-                  <ul className="pointer-events-none absolute inset-x-0 top-0 hidden space-y-1.5 [@media(hover:hover)]:block">
-                    {p.bullets.map((b, j) => (
-                      <li
-                        key={b}
-                        className="flex translate-y-3 items-start gap-2 text-[14px] font-semibold leading-snug opacity-0 transition duration-500 ease-out-expo group-hover:translate-y-0 group-hover:opacity-100"
-                        style={{ transitionDelay: `${60 + j * 60}ms` }}
-                      >
-                        <Check className="mt-0.5 size-3.5 shrink-0" strokeWidth={3} /> {b}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                {/* button and person share the bottom row, so the person never covers the words */}
-                <div className="-mb-4 mt-auto flex items-end justify-between gap-2 pt-3 sm:-mb-5 md:-mb-6">
-                  <span className="relative z-10 mb-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-ink/10 p-2 text-[14px] font-semibold sm:mb-5 sm:px-3.5 sm:py-2 transition-colors duration-300 group-hover:bg-ink group-hover:text-paper md:mb-6">
-                    <span className="hidden sm:inline">{p.cta}</span> <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45 group-hover:text-lime" />
-                  </span>
-                  <div className="pointer-events-none -mr-2 shrink-0 transition-transform duration-500 ease-out-expo group-hover:-translate-y-2">
-                    <Character who={p.person.who} mood={p.person.mood} body={p.person.body} size={88} className="translate-y-[8%] animate-idle max-sm:!size-[72px]" style={{ animationDelay: `${i * -1.3}s` }} />
-                  </div>
-                </div>
-              </TiltLink>
+              ))}
             </div>
-          ))}
-        </Reveal>
+          </div>
+        </div>
+
       </div>
     </section>
   );

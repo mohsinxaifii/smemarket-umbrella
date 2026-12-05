@@ -127,7 +127,7 @@ export default function LeadForm({
   if (status === "done")
     return (
       <div className="flex animate-[pageIn_.6s_cubic-bezier(.16,1,.3,1)_both] flex-col items-start gap-5 py-4" role="status">
-        <span className="grid size-12 place-items-center rounded-full bg-lime text-ink">
+        <span className="grid size-12 place-items-center rounded-full bg-lime text-black">
           <Check className="size-6" strokeWidth={3} />
         </span>
         <div>
@@ -168,7 +168,7 @@ export default function LeadForm({
                   aria-checked={single ? on : undefined}
                   aria-pressed={single ? undefined : on}
                   aria-invalid={single && !!errors.topics}
-                  className={clsx("flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm transition", on ? "border-ink bg-ink text-paper" : "border-rule-strong hover:border-ink")}
+                  className={clsx("flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm transition", on ? "border-white bg-white text-black" : "border-rule-strong hover:border-ink")}
                 >
                   {on && <Check className="size-3.5" strokeWidth={3} />}
                   {t}
@@ -254,13 +254,13 @@ function Field({ label, optional, error, children }: { label: string; optional?:
 export function WhatsAppPending({ href, name }: { href: string; name?: string }) {
   return (
     <div className="flex animate-[pageIn_.6s_cubic-bezier(.16,1,.3,1)_both] flex-col items-start gap-5 py-4" role="status">
-      <span className="grid size-12 place-items-center rounded-full bg-lime text-ink">
+      <span className="grid size-12 place-items-center rounded-full bg-lime text-black">
         <WhatsAppIcon className="size-6" />
       </span>
       <div>
         <h3 className="display text-3xl">One last tap{name ? `, ${name}` : ""}.</h3>
         <p className="mt-2 max-w-md text-ink-2">
-          We&apos;ve opened WhatsApp with your details filled in. Press <span className="font-semibold text-ink">send</span> there and our team will reply within one business day.
+          We&apos;ve opened WhatsApp with your details filled in. Press <span className="font-medium text-ink">send</span> there and our team will reply within one business day.
         </p>
       </div>
       <div className="flex flex-wrap gap-3">
