@@ -136,6 +136,62 @@ export default function PaidAds({ o }: { o: Offer }) {
               <p className="mt-1 text-[11px] leading-snug text-black/60">Fresh manakish, eggs and coffee. Book a table in one tap.</p>
             </div>
           </div>
+          <div className="rounded-[24px] bg-card p-5 ring-1 ring-rule">
+            <p className="text-[15px] font-medium">LinkedIn</p>
+            <p className="mt-1 text-[14px] text-muted">For offices, teams and other businesses.</p>
+            <div className="mt-6 overflow-hidden rounded-[14px] bg-white text-black">
+              <div className="flex items-center gap-2 p-3 pb-2">
+                <span className="grid size-8 place-items-center rounded-[6px] bg-[#e0663a] text-[11px] font-bold text-white">BC</span>
+                <span className="leading-tight">
+                  <b className="block text-[12px]">Beirut Café</b>
+                  <span className="text-[10px] text-black/50">Promoted</span>
+                </span>
+              </div>
+              <p className="px-3 text-[12px] leading-snug">Team breakfast on Thursdays? We deliver manakish, eggs and coffee to offices in Al Barsha and Barsha Heights.</p>
+              <div className="mt-3 flex items-center justify-between border-t border-black/10 bg-[#f3f2ef] px-3 py-2.5">
+                <span className="text-[12px] font-semibold leading-tight">Office breakfast, from 10 people</span>
+                <span className="shrink-0 rounded-full border border-[#0a66c2] px-2.5 py-0.5 text-[11px] font-semibold text-[#0a66c2]">Get a quote</span>
+              </div>
+            </div>
+          </div>
+          <div className="rounded-[24px] bg-card p-5 ring-1 ring-rule">
+            <p className="text-[15px] font-medium">Reddit</p>
+            <p className="mt-1 text-[14px] text-muted">Promoted posts in local communities.</p>
+            <div className="mt-6 rounded-[14px] bg-white p-3 text-black">
+              <p className="flex items-center gap-1.5 text-[10px] text-black/55">
+                <span className="grid size-5 place-items-center rounded-full bg-[#ff4500] text-[9px] font-bold text-white">r/</span>
+                <b className="text-black">u/beirutcafe</b> · Promoted
+              </p>
+              <p className="mt-2 text-[14px] font-semibold leading-snug">New to Al Barsha? Breakfast for two is AED 49 on weekdays</p>
+              <p className="mt-1 text-[11px] leading-snug text-black/60">Manakish, foul, eggs and proper tea. Open from 7am.</p>
+              <div className="mt-3 flex items-center justify-between">
+                <span className="flex items-center gap-3 text-[11px] text-black/55">
+                  <span className="rounded-full bg-black/[.06] px-2 py-0.5">▲ 214 ▼</span>
+                  <span className="rounded-full bg-black/[.06] px-2 py-0.5">38 comments</span>
+                </span>
+                <span className="rounded-full bg-[#0045ac] px-2.5 py-0.5 text-[11px] font-semibold text-white">Learn more</span>
+              </div>
+            </div>
+          </div>
+          <div className="rounded-[24px] bg-card p-5 ring-1 ring-rule">
+            <p className="text-[15px] font-medium">X</p>
+            <p className="mt-1 text-[14px] text-muted">Promoted posts, timed to the moment.</p>
+            <div className="mt-6 rounded-[14px] bg-white p-3 text-black">
+              <div className="flex gap-2.5">
+                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#e0663a] text-[11px] font-bold text-white">BC</span>
+                <div className="min-w-0">
+                  <p className="text-[12px] leading-tight">
+                    <b>Beirut Café</b> <span className="text-black/50">@beirutcafe</span>
+                  </p>
+                  <p className="mt-1 text-[13px] leading-snug">Raining in Dubai? Hot foul and fresh manakish, delivered across Al Barsha in 30 minutes. ☔️</p>
+                  <p className="mt-2 flex items-center justify-between text-[11px] text-black/50">
+                    <span>💬 12 · ↻ 31 · ♡ 148</span>
+                    <span>Ad</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </Section>
 
@@ -182,7 +238,7 @@ export default function PaidAds({ o }: { o: Offer }) {
               </span>
             </div>
           </div>
-          <Head label="You stay in charge" note="The ads run from your own Meta, TikTok and Google accounts, and nothing goes live until you approve it. Pause or change the budget whenever you like.">
+          <Head label="You stay in charge" note="The ads run from your own ad accounts, and nothing goes live until you approve it. Pause or change the budget whenever you like.">
             Your accounts. Your say.
           </Head>
         </div>
