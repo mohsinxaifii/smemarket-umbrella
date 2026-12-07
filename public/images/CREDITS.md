@@ -72,4 +72,4 @@ Under the Pexels License (free for commercial use, no attribution required).
 ## AI-made example results (public/images/ai-*.jpg)
 
 Made on 2026-12-07 with Growth Studio's own image model, GPT Image 2.6 Sunburst on fal, to show what the service produces. They are not stock photos.
-The Attar House pieces (ai-attar-*.jpg) are edits of attar-bottle.jpg, so the product stays the owner's own. Used only on /marketing/paid-ads (ai-ad-*.jpg), /marketing/ai-content (ai-attar-*.jpg), /marketing/website-redesign (ai-web-*.jpg, full-page website designs) and /marketing/social-media-management (ai-social-*.jpg).
+The Attar House pieces (ai-attar-*.jpg) are edits of attar-bottle.jpg, so the product stays the owner's own. Used only on /marketing/paid-ads (ai-ad-*.jpg), /marketing/ai-content (ai-attar-*.jpg), /marketing/website-redesign (ai-web-*.jpg, full-page website designs) and /marketing/social-media-management (ai-social-*.jpg: posts, highlight covers and the Crumb logo).
