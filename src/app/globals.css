@@ -709,3 +709,12 @@ html[data-intro="play"] .intro .grain { animation: none; }
   from { opacity: 0; transform: translateY(70%); filter: blur(6px); }
   to { opacity: 1; transform: none; filter: none; }
 }
+
+/* a tall website screenshot gliding up and down inside its frame; --end is how far it travels */
+@keyframes siteScroll {
+  0%, 12% { transform: translateY(0); }
+  88%, 100% { transform: translateY(var(--end)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-scroll { animation: none !important; }
+}

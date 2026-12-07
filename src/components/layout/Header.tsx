@@ -12,13 +12,13 @@ import { MARKETING } from "@/lib/offers";
 import { getLenis } from "./SmoothScroll";
 
 /** About first, then the five services with Marketing & Growth leading, in the same order as everywhere else. */
-type Sub = { href: string; label: string; hint: string };
+type Sub = { href: string; label: string; hint: string; wrap?: [string, string] };
 const NAV: { href: string; label: string; menu?: { items: Sub[]; all: string; wide?: boolean } }[] = [
   { href: "/about", label: "About" },
   {
     href: "/marketing",
     label: "Marketing & Growth",
-    menu: { items: MARKETING.map((o) => ({ href: `/marketing/${o.slug}`, label: o.name, hint: o.plain })), all: "All marketing services", wide: true },
+    menu: { items: MARKETING.map((o) => ({ href: `/marketing/${o.slug}`, label: o.name, hint: o.plain, wrap: o.wrap })), all: "All marketing services", wide: true },
   },
   { href: "/advisory", label: "Advisory" },
   { href: "/marketplace", label: "Service Marketplace" },
@@ -96,8 +96,12 @@ export default function Header() {
                           <li key={m.href + m.label}>
                             <SmartLink href={m.href} className="group/i flex items-start justify-between gap-3 rounded-[14px] px-3.5 py-3 transition-colors hover:bg-white/[0.06]">
                               <span className="min-w-0">
-                                <span className="block text-[15px] font-medium text-ink transition-colors group-hover/i:text-lime">{m.label}</span>
-                                <span className="mt-0.5 block truncate text-[13px] text-muted">{m.hint}</span>
+                                <span className="block text-[15px] font-medium text-ink transition-colors group-hover/i:text-lime">
+                                  {m.wrap?.[0] && <span className="text-white/40 transition-colors group-hover/i:text-lime/70">{m.wrap[0]} </span>}
+                                  {m.label}
+                                  {m.wrap?.[1] && <span className="text-white/40 transition-colors group-hover/i:text-lime/70"> {m.wrap[1]}</span>}
+                                </span>
+                                <span className="mt-0.5 block text-[13px] leading-snug text-muted">{m.hint}</span>
                               </span>
                               <ArrowUpRight className="mt-0.5 size-4 shrink-0 text-white/25 transition group-hover/i:rotate-45 group-hover/i:text-lime" />
                             </SmartLink>
@@ -171,7 +175,7 @@ export default function Header() {
           <div className="mt-2 flex flex-wrap gap-2">
             {MARKETING.map((o) => (
               <SmartLink key={o.slug} href={`/marketing/${o.slug}`} onClick={() => setOpen(false)} className="rounded-full border border-white/12 px-3.5 py-2 text-[14px] font-medium">
-                {o.name}
+                {[o.wrap[0], o.name, o.wrap[1]].filter(Boolean).join(" ")}
               </SmartLink>
             ))}
           </div>

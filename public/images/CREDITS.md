@@ -28,7 +28,6 @@ Under the Pexels License (free for commercial use, no attribution required).
 | search-seo.jpg | https://www.pexels.com/photo/8217734/ |
 | outreach-team.jpg | https://www.pexels.com/photo/8154580/ |
 | social-ringlight.jpg | https://www.pexels.com/photo/8993743/ |
-| content-products.jpg | https://www.pexels.com/photo/9218550/ |
 | film-plating.jpg | https://www.pexels.com/photo/4669244/ |
 | web-build.jpg | https://www.pexels.com/photo/7984733/ |
 | about-marketing.jpg | https://www.pexels.com/photo/31786417/ |
@@ -73,4 +72,4 @@ Under the Pexels License (free for commercial use, no attribution required).
 ## AI-made example results (public/images/ai-*.jpg)
 
 Made on 2026-12-07 with Growth Studio's own image model, GPT Image 2.6 Sunburst on fal, to show what the service produces. They are not stock photos.
-The Attar House pieces (ai-attar-*.jpg) are edits of attar-bottle.jpg, so the product stays the owner's own. Used only on /marketing/paid-ads (ai-ad-*.jpg) and /marketing/ai-content (ai-attar-*.jpg).
+The Attar House pieces (ai-attar-*.jpg) are edits of attar-bottle.jpg, so the product stays the owner's own. Used only on /marketing/paid-ads (ai-ad-*.jpg), /marketing/ai-content (ai-attar-*.jpg), /marketing/website-redesign (ai-web-*.jpg, full-page website designs) and /marketing/social-media-management (ai-social-*.jpg).

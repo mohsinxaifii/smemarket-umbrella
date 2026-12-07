@@ -4,17 +4,14 @@ import KpiChart from "@/components/services/KpiChart";
 import { Hero, Head, Section, Included, Phone } from "@/components/services/kit";
 import type { Offer } from "@/lib/offers";
 
-// drawn post tiles for a small bakery: example content
+// the bakery's grid: posts made by Growth Studio's image model (GPT Image 2.6)
 const TILES = [
-  { bg: "bg-[#e9d8c4]", t: "Fresh out at 7am", dark: true },
-  { bg: "bg-[#3b2a20]", t: "", reel: true },
-  { bg: "bg-[#c66b3d]", t: "Eid boxes, order now" },
-  { bg: "bg-[#f4efe8]", t: "“Best croissant in JLT”", dark: true },
-  { bg: "bg-[#7a8b6f]", t: "", reel: true },
-  { bg: "bg-[#2a2a2a]", t: "Friday brunch, 9–1" },
-  { bg: "bg-[#d9a441]", t: "New: date & tahini" },
-  { bg: "bg-[#efe3d3]", t: "Meet the bakers", dark: true },
-  { bg: "bg-[#5a3e2b]", t: "", reel: true },
+  { n: 1, alt: "Post: Fresh out at 7am", reel: true },
+  { n: 2, alt: "Post: Eid boxes, order now" },
+  { n: 3, alt: "Post: Best croissant in JLT" },
+  { n: 4, alt: "Post: Friday brunch, 9 to 1" },
+  { n: 5, alt: "Post: New date and tahini cookies" },
+  { n: 6, alt: "Reel: Meet the bakers", reel: true },
 ];
 
 const TYPE: Record<string, string> = { Reel: "bg-lime text-black", Post: "bg-white text-black", Story: "bg-white/15 text-white", Offer: "bg-[#c66b3d] text-white" };
@@ -45,20 +42,20 @@ export default function SocialMedia({ o }: { o: Offer }) {
                 <p className="mt-2 text-[11px] font-semibold">Crumb Bakery · JLT</p>
                 <p className="text-[10.5px] leading-snug text-black/60">Baked fresh from 7am · Order on WhatsApp</p>
                 <div className="mt-3 grid grid-cols-3 gap-0.5">
-                  {TILES.map((t, i) => (
-                    <span key={i} className={`relative grid aspect-square place-items-center p-1.5 text-center text-[8.5px] font-semibold leading-tight ${t.bg} ${t.dark ? "text-black/80" : "text-white"}`}>
-                      {t.t}
-                      {t.reel && <Play className="size-4 fill-white/90 text-white/90" />}
+                  {TILES.map((t) => (
+                    <span key={t.n} className="relative aspect-square overflow-hidden bg-black/5">
+                      <Image src={`/images/ai-social-${t.n}.jpg`} alt={t.alt} fill quality={90} sizes="96px" className="object-cover" />
+                      {t.reel && <Play className="absolute right-1 top-1 size-3.5 fill-white text-white drop-shadow" />}
                     </span>
                   ))}
                 </div>
               </div>
             </Phone>
-            <div className="absolute -left-2 top-24 hidden w-[200px] rounded-[16px] bg-white p-3 text-black shadow-2xl sm:block">
+            <div className="absolute -left-4 bottom-10 z-10 hidden w-[200px] rounded-[16px] bg-white p-3 text-black shadow-2xl sm:block">
               <p className="text-[11px] text-black/50">Scheduled · Thu 8:00</p>
               <p className="mt-0.5 text-[13px] font-medium">Reel: &ldquo;Fresh out at 7am&rdquo;</p>
             </div>
-            <div className="absolute -right-2 bottom-20 hidden w-[200px] rounded-[16px] bg-lime p-3 text-black shadow-2xl sm:block">
+            <div className="absolute -right-4 top-16 z-10 hidden w-[200px] rounded-[16px] bg-lime p-3 text-black shadow-2xl sm:block">
               <p className="text-[11px] text-black/55">Replied in 2 min</p>
               <p className="mt-0.5 text-[13px] font-medium">&ldquo;Yes, we deliver to Marina!&rdquo;</p>
             </div>

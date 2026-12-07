@@ -68,7 +68,7 @@ export default function Footer() {
             {MARKETING.map((o) => (
               <li key={o.slug}>
                 <SmartLink href={`/marketing/${o.slug}`} className="text-[15px] text-white/70 transition-colors hover:text-white">
-                  {o.name}
+                  {[o.wrap[0], o.name, o.wrap[1]].filter(Boolean).join(" ")}
                 </SmartLink>
               </li>
             ))}

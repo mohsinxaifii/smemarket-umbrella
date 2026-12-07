@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Camera, Palette, Play, Type } from "lucide-react";
+import { AtSign, Camera, Check, Globe, Image as ImageIcon, Palette, Play, Type } from "lucide-react";
 import {
   Hero,
   Head,
@@ -29,12 +29,12 @@ export default function AiContent({ o }: { o: Offer }) {
         o={o}
         art={
           <div className="relative mx-auto aspect-[1/1.15] w-full max-w-[600px] sm:aspect-square">
-            {/* what the owner sends: a plain phone photo */}
+            {/* the owner's own product photo, as it is on their website */}
             <figure className="absolute left-0 top-[5%] z-20 w-[42%] -rotate-6 sm:top-[16%] sm:w-[30%]">
               <div className="overflow-hidden rounded-[14px] bg-white p-1.5 shadow-[0_30px_60px_-20px_rgba(0,0,0,.9)]">
                 <Image
                   src={SRC}
-                  alt="An owner's phone photo of an attar bottle"
+                  alt="The shop's own product photo of an attar bottle"
                   width={1400}
                   height={1827}
                   sizes="200px"
@@ -43,7 +43,7 @@ export default function AiContent({ o }: { o: Offer }) {
                 />
               </div>
               <figcaption className="mt-2 flex items-center gap-1.5 text-[11px] text-white/55 sm:text-[12px]">
-                <Camera className="size-3.5" /> Your phone photo
+                <Camera className="size-3.5" /> Your product photo
               </figcaption>
             </figure>
             {/* the AI at work */}
@@ -79,7 +79,7 @@ export default function AiContent({ o }: { o: Offer }) {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <Head
             label="What you get back"
-            note="From a few product photos, AI makes the sizes and versions each platform wants, in your colours. You choose what to use."
+            note="From the product photos already on your website and socials, AI makes the sizes and versions each platform wants, in your colours. You choose what to use."
           >
             One photo. Every format you need.
           </Head>
@@ -150,62 +150,78 @@ export default function AiContent({ o }: { o: Offer }) {
         </div>
       </Section>
 
-      {/* what you send */}
+      {/* nothing to send: AI reads the website and socials */}
       <Section alt>
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16">
           <div>
-            <Head label="What we need from you">
-              Three things, and you&rsquo;re done.
+            <Head label="Nothing to prepare" note="Give us your website and social accounts. AI reads everything it needs from them, so there's nothing to collect or send.">
+              Just your link. AI does the rest.
             </Head>
             <ul className="mt-10 space-y-6">
               {[
-                [
-                  Palette,
-                  "Your logo and colours",
-                  "So everything looks like you.",
-                ],
-                [
-                  Camera,
-                  "A few product photos",
-                  "Phone photos are fine. Five to ten is plenty.",
-                ],
-                [
-                  Type,
-                  "Some past posts",
-                  "If you have them, so the tone sounds like you.",
-                ],
+                [Palette, "Your logo and colours", "Taken from your website."],
+                [ImageIcon, "Your product photos", "Pulled from your website and Instagram."],
+                [Type, "Your tone of voice", "Learned from the posts you've already published."],
               ].map(([I, t, d]) => {
-                const Ic = I as typeof Camera;
+                const Ic = I as typeof Palette;
                 return (
                   <li key={t as string} className="flex gap-4">
                     <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-lime text-black">
                       <Ic className="size-5" />
                     </span>
                     <span>
-                      <span className="block text-[19px] font-medium tracking-tight">
-                        {t as string}
-                      </span>
-                      <span className="mt-1 block text-[15px] text-ink-2">
-                        {d as string}
-                      </span>
+                      <span className="block text-[19px] font-medium tracking-tight">{t as string}</span>
+                      <span className="mt-1 block text-[15px] text-ink-2">{d as string}</span>
                     </span>
                   </li>
                 );
               })}
             </ul>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[28px]">
-            <Image
-              src={o.img}
-              alt="An owner photographing her products at home"
-              fill
-              sizes="(min-width:1024px) 50vw, 100vw"
-              className="object-cover grayscale"
-              style={{ objectPosition: "25% 60%" }}
-            />
-            <span className="absolute bottom-4 left-4 rounded-full bg-black/60 px-3 py-1.5 text-[12px] font-medium text-white backdrop-blur">
-              A phone and good light is enough
-            </span>
+          {/* the AI reading the shop's site and Instagram */}
+          <div className="rounded-[28px] bg-card p-5 ring-1 ring-rule md:p-7">
+            <div className="flex flex-wrap gap-2">
+              {[
+                [Globe, "attarhouse.ae"],
+                [AtSign, "attarhouse.dxb"],
+              ].map(([I, t]) => {
+                const Ic = I as typeof Globe;
+                return (
+                  <span key={t as string} className="inline-flex items-center gap-2 rounded-full bg-white/[0.06] px-3.5 py-2 text-[14px]">
+                    <Ic className="size-4 text-white/50" /> {t as string}
+                  </span>
+                );
+              })}
+            </div>
+            <p className="mt-6 flex items-center gap-2 text-[13px] text-white/50">
+              <span className="size-1.5 animate-pulse rounded-full bg-lime" /> Growth Studio is reading your brand
+            </p>
+            <ul className="mt-3 divide-y divide-white/10">
+              <li className="flex items-center justify-between gap-4 py-4">
+                <span className="text-[15px]">Logo</span>
+                <span className="font-serif text-[17px] italic text-[#e9d7b5]">Attar House</span>
+              </li>
+              <li className="flex items-center justify-between gap-4 py-4">
+                <span className="text-[15px]">Colours</span>
+                <span className="flex gap-1.5">
+                  {["#3a2a1c", "#c9a45c", "#eadfce", "#d6c4e6", "#d5e2d9"].map((c) => (
+                    <span key={c} className="size-6 rounded-full ring-1 ring-white/15" style={{ background: c }} />
+                  ))}
+                </span>
+              </li>
+              <li className="flex items-center justify-between gap-4 py-4">
+                <span className="text-[15px]">Product photos</span>
+                <span className="text-[15px] text-white/60">24 found</span>
+              </li>
+              <li className="flex items-center justify-between gap-4 py-4">
+                <span className="text-[15px]">Tone of voice</span>
+                <span className="text-right text-[14px] text-white/60">Warm, simple, a little poetic</span>
+              </li>
+            </ul>
+            <div className="mt-5 flex items-center justify-between rounded-[16px] bg-lime/[0.08] px-4 py-3 ring-1 ring-lime/30">
+              <span className="text-[14px] font-medium">Ready to make your first posts</span>
+              <Check className="size-5 text-lime" strokeWidth={3} />
+            </div>
           </div>
         </div>
       </Section>
