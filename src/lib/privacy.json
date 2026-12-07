@@ -41,7 +41,7 @@
 ],
 [
 "li",
-"You don't need an account to use the Site. We only collect what you choose to send us: the details you put in a form, or a message on WhatsApp."
+"You don't need an account to use the Site. We collect what you put in a form (including an email address you type in, even before you send it), or a message on WhatsApp."
 ],
 [
 "li",
@@ -98,6 +98,14 @@
 [
 "p",
 "When you use any other form on the Site we collect what you enter: your name, phone or WhatsApp number, email address (optional), company name (optional), the topics you pick and your message, plus the page you sent it from."
+],
+[
+"h3",
+"Email addresses typed into a form"
+],
+[
+"p",
+"If you type your email address into any form on the Site or on growth.smemarket.ae, we save it, with any name, phone number or business name typed next to it, even if you don't send the form. We use it only to follow up about the service you were looking at, and you can ask us to delete it at any time by emailing admin@smemarket.ae."
 ],
 [
 "h3",

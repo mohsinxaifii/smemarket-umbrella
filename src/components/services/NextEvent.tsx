@@ -7,7 +7,7 @@ import { NEXT_EVENT as E } from "@/lib/offers";
 import { prefill } from "@/lib/prefill";
 
 /**
- * The next live session, in full: date, place, the two half-day sessions (pick one to see its agenda),
+ * The next live session, in full: date, place, the session (or a picker when there are several),
  * what you build and who teaches. Once the day has passed it turns into a "next date coming" note.
  */
 export default function NextEvent() {
@@ -20,9 +20,9 @@ export default function NextEvent() {
     return (
       <div className="rounded-[28px] bg-paper-2 p-6 text-ink md:p-10">
         <p className="text-[14px] font-medium text-lime">{E.name}</p>
-        <h3 className="display mt-2 text-[clamp(1.8rem,3vw,2.6rem)]">The next bootcamp date is coming soon.</h3>
+        <h3 className="display mt-2 text-[clamp(1.8rem,3vw,2.6rem)]">The next academy date is coming soon.</h3>
         <p className="mt-3 max-w-xl text-[17px] text-ink/70">Join the list below and you&apos;ll hear first.</p>
-        <button onClick={() => prefill("training", "Please let me know the next Operators Room date.")} className="mt-6 inline-flex h-12 items-center gap-2 rounded-[12px] bg-lime px-5 text-[15px] font-medium text-black">
+        <button onClick={() => prefill("training", "Please let me know the next Grok Bot Academy date.")} className="mt-6 inline-flex h-12 items-center gap-2 rounded-[12px] bg-lime px-5 text-[15px] font-medium text-black">
           Get the next date <ArrowUpRight className="size-4" />
         </button>
       </div>
@@ -60,7 +60,7 @@ export default function NextEvent() {
             <a href={E.url} target="_blank" rel="noopener" className="group inline-flex h-14 items-center justify-center gap-2 rounded-[12px] bg-lime px-6 text-[16px] font-medium text-black transition hover:brightness-95">
               Book your seat <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
             </a>
-            <button onClick={() => prefill("training", "I'd like to know more about the Operators Room bootcamp.")} className="inline-flex h-14 items-center justify-center rounded-[12px] border border-ink/25 px-6 text-[16px] font-medium transition hover:border-ink">
+            <button onClick={() => prefill("training", "I'd like to know more about Grok Bot Academy.")} className="inline-flex h-14 items-center justify-center rounded-[12px] border border-ink/25 px-6 text-[16px] font-medium transition hover:border-ink">
               Ask a question
             </button>
           </div>
@@ -89,6 +89,12 @@ export default function NextEvent() {
 
         {/* the two sessions: pick one */}
         <div className="rounded-[22px] bg-paper p-4 text-ink md:p-6">
+          {E.sessions.length === 1 ? (
+            <div className="flex items-baseline justify-between gap-3 rounded-2xl bg-paper-2 px-4 py-3">
+              <span className="text-[16px] font-medium">{ses.t}</span>
+              <span className="text-[14px] text-muted">{ses.time}</span>
+            </div>
+          ) : (
           <div role="tablist" className="relative grid grid-cols-2 rounded-full bg-paper-2 p-1">
             <span className={clsx("absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-white shadow-[0_0_24px_-6px_rgba(255,255,255,.5)] transition-transform duration-500 ease-out-expo", s === 1 && "translate-x-full")} />
             {E.sessions.map((x, i) => (
@@ -98,6 +104,7 @@ export default function NextEvent() {
               </button>
             ))}
           </div>
+          )}
 
           <div key={s} className="animate-[pageIn_.5s_cubic-bezier(.16,1,.3,1)_both]">
             <p className="mt-5 text-[14px] text-muted">Best if you&apos;re</p>
@@ -147,7 +154,7 @@ function useCountdown(startIso: string) {
   return left;
 }
 
-/** The top of the Training page: the next bootcamp, front and centre, with a live countdown. */
+/** The top of the Training page: the next Grok Bot Academy session, front and centre, with a live countdown. */
 export function EventHero() {
   const left = useCountdown(E.starts);
   const past = left !== null && Date.now() > new Date(E.ends).getTime();
@@ -168,10 +175,10 @@ export function EventHero() {
             Training & Upskilling <span className="text-ink/30">·</span> <span className="text-lime">{E.name}</span>
           </p>
           <h1 className="display mt-4 animate-[pageIn_.8s_cubic-bezier(.16,1,.3,1)_.1s_both] text-[clamp(2.6rem,min(5.8vw,10vh),5.4rem)]">
-            AI bootcamp for <span className="text-lime">operators.</span>
+            Grok Bot <span className="text-lime">Academy.</span>
           </h1>
           <p className="mt-4 max-w-xl animate-[pageIn_.8s_cubic-bezier(.16,1,.3,1)_.2s_both] text-[17px] leading-relaxed text-ink/75 md:text-[20px]">
-            {E.line} {E.who}
+            Learn how to improve your business with AI agents. {E.line} {E.who}
           </p>
 
           {!past && (
@@ -198,7 +205,7 @@ export function EventHero() {
 
           <div className="mt-8 flex animate-[pageIn_.8s_cubic-bezier(.16,1,.3,1)_.4s_both] flex-col gap-3 sm:flex-row">
             <a href={E.url} target="_blank" rel="noopener" className="group inline-flex h-14 items-center justify-center gap-2 rounded-full bg-lime px-7 text-[16px] font-medium text-black transition hover:brightness-95">
-              {past ? "See Operators Room" : "Book your seat"} <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
+              {past ? "See the academy" : "Book your seat"} <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
             </a>
             <a href="#next" className="inline-flex h-14 items-center justify-center rounded-full border border-ink/25 px-7 text-[16px] font-medium transition hover:border-ink">
               See the agenda
@@ -212,7 +219,7 @@ export function EventHero() {
             <span className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
           </div>
           {/* the two sessions, at a glance */}
-          <div className="absolute -bottom-6 left-3 right-3 grid grid-cols-2 gap-2 sm:left-6 sm:right-auto sm:w-[360px]">
+          <div className={`absolute -bottom-6 left-3 right-3 grid gap-2 sm:left-6 sm:right-auto ${E.sessions.length > 1 ? "grid-cols-2 sm:w-[360px]" : "sm:w-[220px]"}`}>
             {E.sessions.map((x) => (
               <span key={x.t} className="rounded-2xl bg-paper p-3 text-ink shadow-[0_20px_40px_-20px_rgba(0,0,0,.6)]">
                 <span className="block text-[14px] font-medium">{x.t}</span>

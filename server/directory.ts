@@ -38,6 +38,9 @@ export function pickArea(q: string, area: string) {
   return hit || "UAE";
 }
 
+/** how many results a search shows */
+export const TOP = 10;
+
 export async function searchDirectory(env: Env, rawQ: string, rawArea: string): Promise<SearchResult> {
   const q = rawQ.replace(/\s+/g, " ").trim().slice(0, 120);
   const area = pickArea(q, rawArea);
@@ -48,10 +51,14 @@ export async function searchDirectory(env: Env, rawQ: string, rawArea: string): 
   const cache = typeof caches !== "undefined" ? (caches as unknown as { default?: Cache }).default : undefined;
   try {
     const hit = await cache?.match(key);
-    if (hit) return (await hit.json()) as SearchResult;
+    if (hit) {
+      const r = (await hit.json()) as SearchResult;
+      return { ...r, places: r.places.slice(0, TOP) };
+    }
   } catch {}
 
-  const places = source === "google" ? await google(env.GOOGLE_PLACES_KEY!, q, area) : await osm(q, area);
+  // only the best ten: a short list is easier to act on than a long one
+  const places = (source === "google" ? await google(env.GOOGLE_PLACES_KEY!, q, area) : await osm(q, area)).slice(0, TOP);
   const out: SearchResult = { q, area, source, places };
   if (places.length) {
     try {
@@ -136,9 +143,14 @@ export function rankByReviews<T extends { rating: number | null; reviews: number
 type Rule = { test: RegExp; label: string; term: string; tags: string[]; names?: string };
 // plain-English words → the OpenStreetMap tags (and name patterns) businesses of that kind carry
 const RULES: Rule[] = [
+  { test: /\bbank|loan|trade finance|\bpos\b|payment/i, label: "Banking & finance", term: "bank", tags: ['"amenity"="bank"', '"office"="financial"', '"office"="financial_advisor"'], names: "bank|finance|capital|payment" },
+  { test: /maintenance|\bac\b|hvac|plumb|electric/i, label: "Maintenance", term: "maintenance", tags: ['"craft"="hvac"', '"craft"="electrician"', '"craft"="plumber"', '"office"="construction_company"'], names: "maintenance|technical services|air condition|electromechanical" },
+  { test: /video|photograph|production/i, label: "Photo & video", term: "production", tags: ['"craft"="photographer"', '"shop"="photo"', '"office"="advertising_agency"'], names: "production|studio|films|media|photograph" },
+  { test: /\bevent/i, label: "Events", term: "events", tags: ['"office"="event_management"'], names: "event" },
+  { test: /training|course|institute/i, label: "Training", term: "training", tags: ['"amenity"="training"', '"office"="educational_institution"'], names: "training|institute|academy" },
   { test: /account|bookkeep|\bvat\b|audit|\btax|financ/i, label: "Accounting", term: "accounting", tags: ['"office"="accountant"', '"office"="tax_advisor"', '"office"="financial"'], names: "account|audit|bookkeep|chartered|tax" },
   { test: /\blaw|legal|lawyer|advocate|contract|notary|lease/i, label: "Legal", term: "lawyer", tags: ['"office"="lawyer"', '"office"="notary"'], names: "advocate|legal|law firm|lawyers" },
-  { test: /\bpro\b|visa|typing|emirates id|licen[cs]e|immigration|amer|tasheel|government/i, label: "PRO & typing", term: "typing", tags: ['"office"="government"'], names: "typing|pro services|amer|tasheel|tadbeer|document clearing|visa" },
+  { test: /\bpro\b|visa|typing|attest|emirates id|licen[cs]e|immigration|amer|tasheel|government/i, label: "PRO & typing", term: "typing", tags: ['"office"="government"'], names: "typing|pro services|amer|tasheel|tadbeer|document clearing|visa|attest" },
   { test: /business setup|company setup|formation|incorporat|free ?zone|setup/i, label: "Business setup", term: "business setup", tags: ['"office"="consulting"'], names: "business setup|company formation|corporate services|business services" },
   { test: /market|advert|brand|social|seo|digital|agency|design/i, label: "Marketing", term: "marketing", tags: ['"office"="advertising_agency"', '"office"="marketing"', '"craft"="signmaker"'], names: "marketing|advertis|digital|media|branding" },
   { test: /fit.?out|interior|renovat|carpent|contract(or|ing)|joinery|shop ?fit/i, label: "Fit-out", term: "interior", tags: ['"shop"="interior_decoration"', '"craft"="carpenter"', '"office"="architect"', '"office"="construction_company"'], names: "fit.?out|interior|decor|joinery|contracting" },

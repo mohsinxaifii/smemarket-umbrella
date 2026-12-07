@@ -245,7 +245,7 @@ export default function Sell() {
                   </Link>
                 </div>
               </div>
-              <div className="relative hidden h-[340px] overflow-hidden rounded-[32px] bg-[#ff6a3d]/10 md:block">
+              <div className="relative hidden h-[340px] overflow-hidden rounded-[32px] bg-[#8cf26e]/10 md:block">
                 <Character who="rashid" mood="excited" body="PointingUp" size={300} className="absolute inset-0 m-auto" />
               </div>
             </div>

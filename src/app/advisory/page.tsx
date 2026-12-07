@@ -1,7 +1,7 @@
 import Floaters from "@/components/home/Floaters";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowUpRight, Compass, Map, Route, Scale } from "lucide-react";
+import { ArrowUpRight, Building2, Compass, Handshake, Landmark, Route, Users } from "lucide-react";
 import Swipe from "@/components/ui/Swipe";
 import PhotoBand from "@/components/ui/PhotoBand";
 import PageHero from "@/components/ui/PageHero";
@@ -17,8 +17,8 @@ import OtherServices from "@/components/services/OtherServices";
 import { APP, FAQ, getPillar } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Advisory: buy or sell a UAE business",
-  description: "Buy or sell a UAE business with SMEmarket. Curated listings reviewed by our team, quiet selling with a 5% fee only on success, plus valuation and advice on the big decisions.",
+  title: "Business Advisory for UAE SMEs",
+  description: "Business advice from people who have run SMEs: strategy, finance and cash flow, setup and structure, expansion, operations, and buying or selling a business in the UAE.",
   alternates: { canonical: "/advisory" },
 };
 
@@ -35,12 +35,24 @@ const SELL = [
   { t: "Sell, then pay", d: "Listing is free. 5% of the final price, only when the SPA is signed." },
 ];
 
-/** Advice around the deal, and beyond it. */
+/**
+ * What we advise on. Placeholder copy written by us (Dec 2026) until Ahmed sends the final advisory content;
+ * the layout is final, so swapping the words here is all that's needed.
+ */
 const AREAS = [
-  { icon: Scale, img: "accounts", t: "Valuation", d: "What the business is really worth, from its numbers, its lease and its market." },
-  { icon: Compass, img: "whiteboard", t: "A second opinion", d: "Is the price fair, what to check, and what to ask the other side before you sign." },
-  { icon: Map, img: "sticky-notes", t: "Getting ready to sell", d: "What to fix in the next year so buyers pay more and the deal moves faster." },
-  { icon: Route, img: "team-meeting", t: "Strategy", d: "The next stage after you buy: positioning, planning and a clear next step." },
+  { icon: Compass, img: "whiteboard", t: "Strategy & growth", d: "Where to focus next year, what to stop, and a plan with numbers you can track." },
+  { icon: Landmark, img: "accounts", t: "Finance & cash flow", d: "Pricing, margins, cash flow and funding: know what the business really makes." },
+  { icon: Building2, img: "signing", t: "Setup & structure", d: "Licences, free zone or mainland, partners and shareholdings, set up right." },
+  { icon: Route, img: "dubai-towers", t: "Expansion", d: "A second branch, a new emirate or the wider GCC: when, where and how much." },
+  { icon: Users, img: "team-meeting", t: "Operations & people", d: "Hiring, roles, processes and where AI can take work off your team." },
+  { icon: Handshake, img: "handshake", t: "Buying or selling", d: "Valuation, finding the right business or buyer, and the deal through to the SPA." },
+];
+
+const HOW = [
+  { t: "Tell us the decision", d: "A few lines on what you're weighing up. Everything stays confidential." },
+  { t: "A first call, free", d: "An advisor who has run a business listens and asks the hard questions." },
+  { t: "A clear plan", d: "Options, numbers and a recommendation, in plain words." },
+  { t: "We stay with you", d: "One-off advice or a regular check-in, whatever the decision needs." },
 ];
 
 export default function AdvisoryPage() {
@@ -49,31 +61,83 @@ export default function AdvisoryPage() {
     <>
       <Floaters only="advisory" />
       <PageHero
-        eyebrow="Advisory · by SMEmarket"
-        title="Buy or sell a UAE business."
-        intro="Curated businesses for sale, checked before they go up. One team that handles every enquiry and advises you from first question to signed SPA."
-        image="/images/keys.jpg"
-        alt="A new shop owner holding up the keys"
+        eyebrow="Business Advisory · by SMEmarket"
+        title="Advice for the big decisions."
+        intro="Strategy, finance, structure, expansion, and buying or selling a business. Practical advice for UAE SMEs from people who have run one."
+        image="/images/advice-cafe.jpg"
+        alt="An owner talking through plans over coffee"
         person={p.person}
         tone={p.tone}
         actions={
           <>
-            <Button href={APP.listings} size="lg" arrow className="!rounded-full">
-              Browse businesses
+            <Button href="#ask" size="lg" arrow className="!rounded-full">
+              Talk to an advisor
             </Button>
-            <Button href={APP.sell} size="lg" variant="outline" className="!rounded-full">
-              Sell your business
+            <Button href="#deals" size="lg" variant="outline" className="!rounded-full">
+              Buy or sell a business
             </Button>
           </>
         }
       />
 
-      <PhotoBand title="The kinds of businesses that change hands here." tone="bg-paper" />
-
-      {/* how it works, both sides */}
+      {/* what we advise on: the whole business, not only deals */}
       <section className="section-y bg-paper-2">
         <div className="container-x">
-          <p className="label">How it works</p>
+          <SectionHead eyebrow="What we advise on" title="The decisions that are hard to make alone." intro="From our in-house team: people who have run, grown, bought and sold businesses." />
+          <Reveal className="mt-7 grid gap-2 md:mt-12 md:grid-cols-2 md:gap-4 lg:grid-cols-3" stagger={0.07}>
+            {AREAS.map((a) => (
+              <div key={a.t} data-reveal className="group flex gap-4 overflow-hidden rounded-[20px] bg-card p-3 ring-1 ring-rule transition hover:ring-lime/50 md:flex-col md:gap-0 md:rounded-[28px]">
+                <span className="relative size-[64px] shrink-0 overflow-hidden rounded-[14px] sm:size-[92px] md:aspect-[16/9] md:size-auto md:w-full md:rounded-[20px]">
+                  <Image src={`/images/${a.img}.jpg`} alt="" fill sizes="(min-width:1024px) 30vw, (min-width:768px) 45vw, 92px" className="object-cover grayscale transition-transform duration-700 ease-out-expo group-hover:scale-[1.06]" />
+                  <span className="absolute left-3 top-3 hidden size-10 place-items-center rounded-xl bg-black/60 text-lime backdrop-blur md:grid">
+                    <a.icon className="size-5" strokeWidth={1.75} />
+                  </span>
+                </span>
+                <span className="self-center md:self-auto md:px-3 md:pb-3 md:pt-5">
+                  <span className="block text-[18px] font-medium tracking-tight md:text-[21px]">{a.t}</span>
+                  <span className="mt-1 hidden text-[15px] leading-relaxed text-ink-2 sm:block">{a.d}</span>
+                </span>
+              </div>
+            ))}
+          </Reveal>
+        </div>
+      </section>
+
+      {/* how advisory works */}
+      <section className="section-y bg-paper">
+        <div className="container-x">
+          <SectionHead eyebrow="How it works" title="From a question to a clear next step." />
+          <Reveal className="mt-8 grid gap-3 md:mt-12 md:grid-cols-2 md:gap-4 lg:grid-cols-4" stagger={0.1}>
+            {HOW.map((h, i) => (
+              <div key={h.t} data-reveal className="flex items-center gap-4 rounded-[20px] bg-paper-2 p-4 sm:block sm:rounded-[24px] sm:p-6">
+                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-lime/10 text-[15px] font-medium text-lime ring-1 ring-lime/25">{i + 1}</span>
+                <h3 className="text-[18px] font-medium tracking-tight sm:mt-8 sm:text-[21px]">{h.t}</h3>
+                <p className="mt-2 hidden text-[15px] leading-relaxed text-ink-2 sm:block">{h.d}</p>
+              </div>
+            ))}
+          </Reveal>
+          <div className="mt-10 md:mt-14">
+            <p className="mb-4 text-[16px] font-medium">Owners ask us most. Tap one to send it:</p>
+            <AskBoard
+              form="advisory"
+              items={[
+                { q: "Should I open a second branch or wait?", topic: "Expansion" },
+                { q: "Why are sales up but there's no cash in the bank?", topic: "Finance & cash flow" },
+                { q: "Free zone or mainland for my next company?", topic: "Setup & structure" },
+                { q: "What is my business actually worth?", topic: "Buying or selling" },
+                { q: "Where can AI save my team time?", topic: "Operations & people" },
+              ]}
+            />
+          </div>
+        </div>
+      </section>
+
+      <PhotoBand title="The kinds of businesses that change hands here." tone="bg-paper-2" />
+
+      {/* buying or selling: one part of advisory, with its own steps */}
+      <section id="deals" className="section-y scroll-mt-16 bg-paper-2">
+        <div className="container-x">
+          <p className="label">Buying or selling a business</p>
           <h2 className="display mt-4 max-w-3xl text-section">Four steps, whichever side of the table you&apos;re on.</h2>
           <div className="mt-8 md:mt-14">
           <Swipe bp="lg" desktop="lg:grid lg:grid-cols-2 lg:gap-4" itemWidth="88%">
@@ -111,62 +175,36 @@ export default function AdvisoryPage() {
 
       <Marketplace head={false} cards={false} />
 
-      <section className="section-y bg-paper">
-        <div className="container-x">
-          <SectionHead eyebrow="Advice around the deal" title="The decisions that are hard to make alone." intro="From our in-house team: people who have run, bought and sold businesses." />
-          <Reveal className="mt-7 grid gap-2 md:mt-12 md:grid-cols-2 md:gap-4 lg:grid-cols-4" stagger={0.08}>
-            {AREAS.map((a) => (
-              <div key={a.t} data-reveal className="group flex gap-4 overflow-hidden rounded-[20px] bg-card p-3 ring-1 ring-rule transition hover:ring-ink md:flex-col md:gap-0 md:rounded-[28px]">
-                <span className="relative size-[64px] shrink-0 sm:size-[92px] overflow-hidden rounded-[14px] md:aspect-[16/10] md:size-auto md:w-full md:rounded-[20px]">
-                  <Image src={`/images/${a.img}.jpg`} alt="" fill sizes="(min-width:1024px) 22vw, (min-width:768px) 45vw, 92px" className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.06]" />
-                  <span className={`absolute left-3 top-3 hidden size-10 place-items-center rounded-xl md:grid ${p.tone}`}>
-                    <a.icon className="size-5" strokeWidth={1.75} />
-                  </span>
-                </span>
-                <span className="self-center md:self-auto md:px-3 md:pb-3 md:pt-5">
-                  <span className="block text-[18px] font-medium tracking-tight md:text-[21px]">{a.t}</span>
-                  <span className="mt-1 hidden text-[15px] leading-relaxed text-ink-2 sm:block">{a.d}</span>
-                </span>
-              </div>
-            ))}
-          </Reveal>
-          <div className="mt-10 md:mt-14">
-            <p className="mb-4 text-[16px] font-medium">Owners ask us most. Tap one to send it:</p>
-            <AskBoard
-              form="advisory"
-              items={[
-                { q: "What is my business actually worth?", topic: "Valuation" },
-                { q: "Is this business I'm looking at priced fairly?", topic: "Buy a business" },
-                { q: "How do I sell without my staff finding out?", topic: "Sell a business" },
-                { q: "How do I get ready to sell in a year?", topic: "Sell a business" },
-                { q: "Should I open a second branch or wait?", topic: "Strategy advice" },
-              ]}
-            />
-          </div>
-        </div>
-      </section>
-
       <FormBlock
         id="ask"
         eyebrow="Talk to an advisor"
         title="What are you working on?"
-        intro="Buying, selling, a valuation or a big decision. Tell us a little and a person replies within one business day. Everything stays confidential."
+        intro="A big decision, a plan, the numbers, or a deal. Tell us a little and an advisor replies within one business day. Everything stays confidential."
         person={p.person}
         tone={p.tone}
-        wa="Hi SMEmarket, I'd like to talk about buying or selling a business."
+        wa="Hi SMEmarket, I'd like to talk to an advisor about my business."
       >
         <LeadForm
           type="advisory"
-          topics={["Buy a business", "Sell a business", "Valuation", "Strategy advice"]}
+          topics={AREAS.map((a) => a.t)}
           topicLabel="I want help with"
           messageLabel="Your message"
-          messagePlaceholder="Industry, area, budget or asking price, timeline… whatever you know so far."
+          messagePlaceholder="Your business, the decision you're weighing up, and your timeline."
           messageRequired
           meta={{ source: "advisory" }}
         />
       </FormBlock>
 
-      <Faq items={FAQ.slice(1, 5)} title="Buying and selling, answered." tone="bg-paper-2" />
+      <Faq
+        items={[
+          { q: "What kind of advice do you give?", a: "Practical business advice for SMEs: strategy and growth, finance and cash flow, setup and structure, expansion, operations and people, and buying or selling a business." },
+          { q: "Who are the advisors?", a: "Our in-house team: people who have run, grown, bought and sold businesses in the UAE." },
+          { q: "Is the first conversation free?", a: "Yes. Tell us what you're weighing up and an advisor will call you. We agree any paid work with you up front." },
+          ...FAQ.slice(2, 5),
+        ]}
+        title="Advisory, answered."
+        tone="bg-paper-2"
+      />
 
       <OtherServices current="advisory" />
     </>

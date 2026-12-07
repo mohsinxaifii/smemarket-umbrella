@@ -1,6 +1,5 @@
 import Floaters from "@/components/home/Floaters";
 import type { Metadata } from "next";
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import Button from "@/components/ui/Button";
@@ -10,21 +9,21 @@ import AskBoard from "@/components/forms/AskBoard";
 import SectionHead from "@/components/ui/SectionHead";
 import { Reveal } from "@/components/ui/Reveal";
 import Faq from "@/components/home/Faq";
-import ServiceExplorer from "@/components/services/ServiceExplorer";
+import ServiceList from "@/components/services/ServiceList";
 import OtherServices from "@/components/services/OtherServices";
-import { MARKETING } from "@/lib/offers";
-import { GROWTH, getPillar } from "@/lib/site";
+import { MARKETING, studioSignup } from "@/lib/offers";
+import { getPillar } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Marketing & Growth for UAE SMEs",
-  description: "Videography, AI video and content, websites, paid ads, SEO and social media for UAE SMEs. One team, one clear price per service.",
+  description: "AI Ad Engine, AI Search & SEO, Sales Outreach Automation, Autopilot Social, AI Content Studio, Brand Film Studio and Conversion Websites for UAE SMEs, run from the Growth Studio dashboard.",
   alternates: { canonical: "/marketing" },
 };
 
 const HOW = [
   { t: "Tell us your goal", d: "More enquiries, more footfall, a new launch. A few lines is enough." },
-  { t: "We pick the mix", d: "The few services that will move that number, with a clear price for each." },
-  { t: "We make it and run it", d: "Our team and AI tools do the work. Nothing goes out without a person approving it." },
+  { t: "Pick your services", d: "Sign up on Growth Studio and tick the services that will move that number." },
+  { t: "AI agents do the work", d: "Our agents research, draft and run it. Nothing goes out without a person approving it." },
   { t: "You watch one number", d: "Each service has one number that shows whether it's working." },
 ];
 
@@ -35,8 +34,8 @@ export default function MarketingPage() {
       <Floaters only="marketing" />
       <PageHero
         eyebrow="Marketing & Growth · by SMEmarket"
-        title="More customers, from one team."
-        intro="Videos, websites, ads, SEO and social media for UAE SMEs. Pick one service or the whole set, each with a clear price."
+        title="More customers, on autopilot."
+        intro="AI-powered ads, search, social, content and sales outreach automation for UAE SMEs. Our AI agents do the work, our team signs it off, and you watch it live on one dashboard."
         image="/images/cafe-owners.jpg"
         alt="Two café owners behind their counter"
         person={p.person}
@@ -46,21 +45,29 @@ export default function MarketingPage() {
             <Button href="#services" size="lg" arrow className="!rounded-full">
               See the services
             </Button>
-            <Button href="#ask" size="lg" variant="outline" className="!rounded-full">
-              Get a quote
+            <Button href={studioSignup()} size="lg" variant="outline" className="!rounded-full">
+              Start on Growth Studio
             </Button>
           </>
         }
         note={<>{MARKETING.length} services · month to month, no long contract</>}
       />
 
-      {/* straight after the hero: the way into Growth Studio, where owners see plans and run their marketing online */}
+      {/* second on the page: every service as one list, each with its own page here */}
+      <section id="services" className="scroll-mt-16 bg-paper pb-14 pt-6 md:pb-24 md:pt-10">
+        <div className="container-x">
+          <SectionHead eyebrow="The services" title="Seven ways to bring customers in." intro="Open any service to see what you get, how the AI and our team split the work, and what you watch on your dashboard." />
+          <div className="mt-8 md:mt-14">
+            <ServiceList items={MARKETING} />
+          </div>
+        </div>
+      </section>
+
+      {/* after the services: the way into Growth Studio, where owners sign up and run their marketing online */}
       <section className="bg-paper pb-10 md:pb-14">
         <div className="container-x">
           <a
-            href={GROWTH.url}
-            target="_blank"
-            rel="noopener"
+            href={studioSignup()}
             className="group relative flex flex-col gap-5 overflow-hidden rounded-[28px] border border-[#d4ff3f]/30 bg-[#d4ff3f]/[0.06] p-6 transition duration-500 hover:border-[#d4ff3f]/60 hover:bg-[#d4ff3f]/[0.1] md:flex-row md:items-center md:justify-between md:p-8"
           >
             <span aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-[#d4ff3f]/20 blur-3xl" />
@@ -76,18 +83,9 @@ export default function MarketingPage() {
               <span className="mt-2 block text-[15px] text-white/60 md:text-[16px]">See every plan, start in minutes, and watch your results as they come in.</span>
             </span>
             <span className="relative inline-flex h-12 shrink-0 items-center justify-center gap-2 self-start rounded-full bg-lime px-6 text-[15px] font-medium text-black shadow-[0_0_40px_-8px_rgba(212,255,63,.6)] md:self-auto">
-              Open Growth Studio <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
+              Sign up free <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
             </span>
           </a>
-        </div>
-      </section>
-
-      <section id="services" className="section-y bg-paper-2">
-        <div className="container-x">
-          <SectionHead eyebrow="The services" title="Everything that brings customers in." intro="Hover or tap a service to see what you get, then ask us for a quote." />
-          <div className="mt-8 md:mt-12">
-            <ServiceExplorer items={MARKETING} form="marketing" />
-          </div>
         </div>
       </section>
 
@@ -106,35 +104,18 @@ export default function MarketingPage() {
         </div>
       </section>
 
-      {/* the Growth Studio: where the monthly services live in full */}
-      <section className="bg-paper pb-14 md:pb-24">
-        <div className="container-x">
-          <a href={GROWTH.url} target="_blank" rel="noopener" className="group relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-[32px] bg-paper-2 p-6 text-ink md:min-h-[380px] md:p-12">
-            <Image src="/images/marina-dusk.jpg" alt="" fill sizes="100vw" className="object-cover opacity-60 transition-transform duration-1000 ease-out-expo group-hover:scale-[1.04]" />
-            <span className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
-            <span className="relative">
-              <span className="text-[14px] font-medium uppercase tracking-wide text-lime">SME Growth Studio</span>
-              <span className="display mt-3 block max-w-2xl text-[clamp(2rem,4vw,3.4rem)]">Dashboards and the full detail for every monthly service.</span>
-              <span className="mt-6 inline-flex h-12 items-center gap-2 rounded-[12px] bg-lime px-5 text-[15px] font-medium text-black">
-                Visit Growth Studio <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
-              </span>
-            </span>
-          </a>
-        </div>
-      </section>
-
       <section className="section-y bg-paper-2">
         <div className="container-x grid items-center gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           <SectionHead eyebrow="Not sure where to start?" title="Tap what sounds like you." intro="It goes straight into the form below, ready to send." />
           <AskBoard
             form="marketing"
             items={[
-              { q: "I need more enquiries every month.", topic: "Paid ads" },
-              { q: "Nobody finds us on Google.", topic: "SEO" },
-              { q: "Our Instagram looks dead.", topic: "Social media management" },
-              { q: "We need a proper video of the business.", topic: "Videography" },
-              { q: "Our website is old and slow.", topic: "Website" },
-              { q: "We miss WhatsApp messages.", topic: "Enquiry desk" },
+              { q: "I need more enquiries every month.", topic: "AI Ad Engine" },
+              { q: "Nobody finds us on Google.", topic: "AI Search & SEO" },
+              { q: "Our Instagram looks dead.", topic: "Autopilot Social" },
+              { q: "We need a proper video of the business.", topic: "Brand Film Studio" },
+              { q: "Our website is old and slow.", topic: "Conversion Websites" },
+              { q: "I need more meetings with companies.", topic: "Sales Outreach Automation" },
             ]}
           />
         </div>
@@ -166,10 +147,10 @@ export default function MarketingPage() {
         tone="bg-paper"
         title="Marketing, answered."
         items={[
-          { q: "Do I have to take every service?", a: "No. Pick one, a few or all of them. Each has its own clear price." },
+          { q: "Do I have to take every service?", a: "No. Pick one, a few or all of them on the Growth Studio dashboard." },
           { q: "Is there a long contract?", a: "No. Monthly services run month to month. Websites and video shoots are a one-time price." },
           { q: "You use AI. Will it look like AI?", a: "No. AI helps us work faster; a person on our team checks and approves everything before it goes out, in your tone." },
-          { q: "What's the difference with Growth Studio?", a: "Growth Studio is our marketing team. Its site has the full detail and prices for the monthly services. Videography and AI content are newer, so ask us here." },
+          { q: "What is Growth Studio?", a: "The dashboard where you sign up, pick services and watch your results live. Brand Film Studio and AI Content Studio are made to order, so ask us for those here." },
         ]}
       />
 

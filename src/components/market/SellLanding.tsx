@@ -106,7 +106,7 @@ function Hero({ onStart, resume }: { onStart: () => void; resume: boolean }) {
             <Image src="/images/tailor-owner.jpg" alt="A business owner at work in her studio" fill priority sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
           </div>
-          <div className="absolute -bottom-6 -left-3 overflow-hidden rounded-[24px] bg-[#c9a6ff]/10 ring-4 ring-paper md:-left-6">
+          <div className="absolute -bottom-6 -left-3 overflow-hidden rounded-[24px] bg-[#b9f2c9]/10 ring-4 ring-paper md:-left-6">
             <Character who="rashid" mood="happy" body="Coffee" size={150} />
           </div>
           <div className="absolute right-4 top-4 w-[min(300px,72%)] rounded-[20px] bg-paper/95 p-4 shadow-[0_24px_50px_-24px_rgba(21,19,15,.6)] backdrop-blur md:right-6 md:top-6">

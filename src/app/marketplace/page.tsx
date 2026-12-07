@@ -12,8 +12,8 @@ import OtherServices from "@/components/services/OtherServices";
 import { DIRECTORY_CATEGORIES, EMIRATES, getPillar } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Service Marketplace: providers we suggest",
-  description: "Find PRO, accounting, legal, fit-out and IT providers anywhere in the UAE. Businesses we suggest come first, with phone, website and map.",
+  title: "Service Marketplace: trusted providers by category",
+  description: "Find PRO, accounting, legal, fit-out, financing and IT providers anywhere in the UAE, by category. The top 10 for each search, best first, with phone, website and map.",
   alternates: { canonical: "/marketplace" },
 };
 
@@ -30,7 +30,7 @@ export default function MarketplacePage() {
               What do you need help with?
             </SplitHeading>
             <p className="mt-5 max-w-xl animate-[pageIn_.8s_cubic-bezier(.16,1,.3,1)_.3s_both] text-[18px] leading-relaxed text-ink-2 md:text-[20px]">
-              Type a service and an area in the UAE. We suggest businesses we know first, then more from public listings, with how to reach them.
+              Pick a category or type what you need. You get the top 10 providers in your area, best first, with how to reach them.
             </p>
             <div className="mt-8 animate-[pageIn_.8s_cubic-bezier(.16,1,.3,1)_.45s_both]">
               <DirectorySearch />
@@ -51,8 +51,8 @@ export default function MarketplacePage() {
         <div className="container-x">
           <p className="label">Categories</p>
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <h2 className="display mt-4 max-w-2xl text-section">The help every SME needs, sooner or later.</h2>
-            <p className="text-[16px] text-muted">Tap a category to search it.</p>
+            <h2 className="display mt-4 max-w-2xl text-section">Every kind of help, sorted.</h2>
+            <p className="text-[16px] text-muted">Nine areas, each split into the exact job. Tap one to search it.</p>
           </div>
           <CategoryGrid />
           <p className="mt-8 text-[16px] text-ink-2">
@@ -81,7 +81,7 @@ export default function MarketplacePage() {
             <Reveal as="ol" className="mt-8 space-y-3" stagger={0.1}>
               {[
                 ["Say what you need and where", "“Accountant for VAT registration in Dubai” works. So does “fit-out in Business Bay”."],
-                ["See who we suggest, right away", "Businesses we know come first, then more from public listings: phone, website, email or map."],
+                ["See the top 10, right away", "Businesses we know come first, then the best-rated public listings: phone, website, email or map."],
                 ["Contact them directly", "No middleman, no fee to you. If nobody fits, tell us and we'll find someone."],
               ].map(([t, d], i) => (
                 <li key={t} data-reveal className="flex gap-4 rounded-[22px] bg-paper-2 p-5">

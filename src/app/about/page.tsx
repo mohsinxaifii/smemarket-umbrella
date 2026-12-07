@@ -3,122 +3,74 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { SplitHeading } from "@/components/ui/Reveal";
 import SmartLink from "@/components/ui/SmartLink";
-import Button from "@/components/ui/Button";
 import Floaters, { Cluster, Dock } from "@/components/home/Floaters";
-import WhoWeHelp from "@/components/home/WhoWeHelp";
 import Closing from "@/components/home/Closing";
-import Statement from "@/components/about/Statement";
-import { HUE } from "@/lib/hues";
-import { APP, PILLARS, SITE } from "@/lib/site";
+import Team from "@/components/about/Team";
+import { PILLARS, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "SMEmarket is the UAE's marketplace for buying, selling and growing small businesses. One trusted place to do the deal.",
+  description: "SMEmarket is the one stop for UAE businesses: AI-powered marketing, business advisory, a marketplace of trusted providers and Grok Bot Academy. Meet the team.",
   alternates: { canonical: "/about" },
 };
 
-/** About, in the home page's language: few words, the four service tiles travelling down through every section. */
+/** About, kept short: who we are, what we do, and the team behind it. */
 export default function AboutPage() {
   return (
     <div className="relative isolate bg-black text-white">
       <div aria-hidden className="page-grain" />
       <Floaters />
 
-      {/* hero: one line, old Dubai fading in behind, the four services floating round it */}
-      <section data-dark className="relative flex min-h-svh items-center overflow-hidden">
+      {/* who we are */}
+      <section data-dark className="relative flex min-h-[86svh] items-center overflow-hidden">
         <Image quality={90} src="/images/al-seef.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[50%_40%] opacity-30 grayscale" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black" />
         <Cluster layout="hero" />
         <div className="container-x relative py-32 text-center">
-          <p className="label">About SMEmarket</p>
-          <SplitHeading as="h1" immediate className="mx-auto mt-6 max-w-[14ch] text-[clamp(3rem,min(7.4vw,12vh),7.4rem)] font-medium leading-[0.98] tracking-[-0.06em]">
-            Small businesses deserve a proper market.
+          <p className="label">Who we are</p>
+          <SplitHeading as="h1" immediate className="mx-auto mt-6 max-w-[15ch] text-[clamp(3rem,min(7vw,12vh),7rem)] font-medium leading-[0.98] tracking-[-0.06em]">
+            The one stop for UAE businesses.
           </SplitHeading>
           <p className="mx-auto mt-8 max-w-xl animate-[pageIn_.8s_cubic-bezier(.16,1,.3,1)_.4s_both] text-[18px] leading-relaxed text-white/60 md:text-[20px]">
-            One trusted place in the UAE to buy, sell and grow a small business.
+            Marketers, advisors and AI engineers in Dubai, helping SMEs grow, decide and work smarter with AI.
+          </p>
+          <p className="mt-6 animate-[pageIn_.8s_cubic-bezier(.16,1,.3,1)_.55s_both] text-[14px] text-white/40">
+            {SITE.legal} · Meydan Free Zone, Dubai · Licence {SITE.licence}
           </p>
         </div>
       </section>
 
-      {/* why we exist: one statement, read as you scroll */}
-      <section data-dark className="py-28 md:py-44">
+      {/* what we do: the four services, one line each */}
+      <section data-dark className="py-20 md:py-32">
         <div className="container-x">
-          <p className="label">Why we exist</p>
-          <div className="mt-8 max-w-5xl">
-            <Statement
-              lead="Buying or selling a small business in the UAE is harder than it should be."
-              rest="We check every listing, handle every enquiry, and stay with you until the deal is signed. Then we help you grow."
-            />
-          </div>
-        </div>
-      </section>
-
-      <WhoWeHelp />
-
-      {/* one team: each service's tile flies into its card */}
-      <section data-dark className="py-28 md:py-40">
-        <div className="container-x">
-          <p className="label">One team</p>
-          <h2 className="mt-4 max-w-[16ch] text-[clamp(2.6rem,min(6vw,10vh),5.8rem)] font-medium leading-[0.98] tracking-[-0.055em]">Buy. Sell. Grow. Same people throughout.</h2>
-          <div className="mt-12 grid gap-3 sm:grid-cols-2 md:mt-20 lg:grid-cols-4 lg:gap-4">
+          <p className="label">What we do</p>
+          <h2 className="mt-4 max-w-[18ch] text-[clamp(2.4rem,min(5.4vw,9vh),5rem)] font-medium leading-[0.98] tracking-[-0.055em]">Four things every SME needs.</h2>
+          <ul className="mt-10 border-t border-white/10 md:mt-14">
             {PILLARS.map((p) => (
-              <SmartLink
-                key={p.slug}
-                href={p.href}
-                className="group relative flex min-h-[300px] flex-col overflow-hidden rounded-[28px] border border-white/10 bg-[#0d0d0d] p-6 transition duration-500 hover:-translate-y-1 hover:border-white/25 md:min-h-[360px] md:p-7"
-              >
-                <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 opacity-60" style={{ background: `radial-gradient(90% 70% at 50% 120%, ${HUE[p.slug]}30, transparent 70%)` }} />
-                <span className="relative flex items-start justify-between">
-                  <span className="text-[14px] tabular-nums text-white/55">{p.num}</span>
-                  <Dock slug={p.slug} pri={2} className="w-16 md:w-[72px]" />
-                </span>
-                <span className="relative mt-auto">
-                  <span className="block text-[14px]" style={{ color: HUE[p.slug] }}>
-                    {p.person.role}
-                  </span>
-                  <span className="mt-2 block text-[clamp(1.6rem,2.2vw,2rem)] font-medium leading-[1.05] tracking-[-0.04em]">{p.name}</span>
-                  <span className="mt-3 flex items-center justify-between gap-3 text-[15px] text-white/55">
-                    {p.job}.
-                    <ArrowUpRight className="size-4 shrink-0 text-white/40 transition-transform group-hover:rotate-45 group-hover:text-white" />
-                  </span>
-                </span>
-              </SmartLink>
+              <li key={p.slug} className="border-b border-white/10">
+                <SmartLink href={p.href} className="group grid grid-cols-[56px_1fr_auto] items-center gap-4 py-6 md:grid-cols-[88px_minmax(0,0.9fr)_minmax(0,1.1fr)_auto] md:gap-8 md:py-8">
+                  <Dock slug={p.slug} pri={2} className="w-12 md:w-16" />
+                  <span className="text-[clamp(1.5rem,2.6vw,2.4rem)] font-medium leading-[1.05] tracking-[-0.04em] transition-colors group-hover:text-lime">{p.name}</span>
+                  <span className="col-span-2 col-start-2 row-start-2 text-[15px] leading-relaxed text-white/60 md:col-span-1 md:col-start-3 md:row-start-1 md:text-[16px]">{p.line}</span>
+                  <ArrowUpRight className="col-start-3 row-start-1 size-5 text-white/35 transition group-hover:rotate-45 group-hover:text-lime md:col-start-4" />
+                </SmartLink>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      {/* where we are */}
-      <section data-dark className="pb-28 md:pb-40">
-        <div className="container-x grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[32px]">
-            <Image quality={90} src="/images/creek-abra.jpg" alt="Dubai Creek seen from the bow of a traditional abra" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover grayscale" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-          </div>
-          <div>
-            <p className="label">Where we are</p>
-            <h2 className="mt-4 text-[clamp(2.4rem,min(5vw,9vh),4.6rem)] font-medium leading-[0.98] tracking-[-0.055em]">Licensed in Dubai. Working across the UAE.</h2>
-            <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-white/10 pt-6">
-              {[
-                ["Free zone", "Meydan, Dubai"],
-                ["Licence", SITE.licence],
-                ["Emirates", "All seven"],
-              ].map(([k, v]) => (
-                <div key={k}>
-                  <dt className="text-[13px] text-white/45">{k}</dt>
-                  <dd className="mt-1 text-[16px] font-medium md:text-[18px]">{v}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <Button href={APP.listings} size="lg" arrow>
-                Browse businesses
-              </Button>
-              <Button href={APP.sell} size="lg" variant="outline">
-                Sell your business
-              </Button>
+      {/* the team, as roles and skills */}
+      <section data-dark className="pb-24 md:pb-36">
+        <div className="container-x">
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="label">The team</p>
+              <h2 className="mt-4 max-w-[14ch] text-[clamp(2.4rem,min(5.4vw,9vh),5rem)] font-medium leading-[0.98] tracking-[-0.055em]">People who&apos;ve done it, and the AI behind them.</h2>
             </div>
+            <p className="max-w-sm text-[16px] leading-relaxed text-white/55">One team across every service, so the person who grows your business also knows its numbers.</p>
           </div>
+          <Team />
         </div>
       </section>
 

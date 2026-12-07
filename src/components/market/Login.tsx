@@ -49,10 +49,10 @@ export default function Login() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent" />
             </div>
             <div className="absolute -bottom-8 -right-4 flex items-end">
-              <span className="overflow-hidden rounded-full bg-[#ff6a3d]/10 ring-4 ring-paper">
+              <span className="overflow-hidden rounded-full bg-[#8cf26e]/10 ring-4 ring-paper">
                 <Character who="zara" mood="excited" body="Paper" size={96} />
               </span>
-              <span className="-ml-4 overflow-hidden rounded-full bg-[#c9a6ff]/10 ring-4 ring-paper">
+              <span className="-ml-4 overflow-hidden rounded-full bg-[#b9f2c9]/10 ring-4 ring-paper">
                 <Character who="rashid" mood="happy" body="Device" size={112} />
               </span>
             </div>

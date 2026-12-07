@@ -2,14 +2,14 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import clsx from "clsx";
-import { Check, ExternalLink, Loader2, X } from "lucide-react";
+import { Check, Download, ExternalLink, Loader2, X } from "lucide-react";
 import { api, aed, ago, useMe } from "@/lib/api";
 import { APP } from "@/lib/site";
 import AppPage, { Empty, Notice } from "./AppPage";
 
 type Row = Record<string, string | number | null>;
-type Data = { listings: Row[]; ndas: Row[]; providers: Row[]; leads: Row[]; users: number };
-type Tab = "listings" | "providers" | "leads";
+type Data = { listings: Row[]; ndas: Row[]; providers: Row[]; leads: Row[]; users: number; emails: Row[] };
+type Tab = "listings" | "providers" | "leads" | "emails";
 
 /** The team's desk: review listings, check IDs, approve directory providers, see every lead. */
 export default function Admin() {
@@ -53,6 +53,7 @@ export default function Admin() {
     { k: "listings", l: "Listings", n: count(d?.listings, "status", "pending") },
     { k: "providers", l: "Marketplace", n: count(d?.providers, "status", "pending") },
     { k: "leads", l: "Leads", n: count(d?.leads, "status", "new") },
+    { k: "emails", l: "Email bank", n: 0 },
   ];
   const btn = "inline-flex h-9 items-center gap-1.5 rounded-[8px] px-3 text-[14px] font-medium";
 
@@ -89,7 +90,7 @@ export default function Admin() {
                       </p>
                       {l.summary && <p className="mt-2 max-w-3xl text-[15px] text-ink-2">{l.summary}</p>}
                     </div>
-                    <span className={clsx("rounded-full px-3 py-1 text-[13px] font-medium", l.status === "live" ? "bg-lime" : l.status === "pending" ? "bg-[#ff6a3d]/10" : "bg-paper-2")}>{l.status}</span>
+                    <span className={clsx("rounded-full px-3 py-1 text-[13px] font-medium", l.status === "live" ? "bg-lime" : l.status === "pending" ? "bg-[#8cf26e]/10" : "bg-paper-2")}>{l.status}</span>
                   </div>
                   <div className="mt-4 flex flex-wrap items-center gap-2">
                     <input value={note[String(l.id)] ?? String(l.review_note ?? "")} onChange={(e) => setNote((n) => ({ ...n, [String(l.id)]: e.target.value }))} placeholder="Team note (optional)" className="field h-9 max-w-sm py-1 text-[14px]" />
@@ -186,6 +187,47 @@ export default function Admin() {
             ) : (
               <Empty title="No leads yet." />
             ))}
+
+          {tab === "emails" && (
+            <div className="grid gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="text-[15px] text-muted">
+                  Every email typed on smemarket.ae and growth.smemarket.ae, sent or not. Latest {d.emails.length} shown.
+                </p>
+                <a href="/api/admin/emails.csv" className={`${btn} bg-lime text-black`}>
+                  <Download className="size-4" /> Download all (CSV)
+                </a>
+              </div>
+              {d.emails.length ? (
+                <div className="overflow-x-auto rounded-[20px] ring-1 ring-rule">
+                  <table className="w-full min-w-[760px] text-left text-[14px]">
+                    <thead className="bg-card text-muted">
+                      <tr>
+                        {["Email", "Name", "Phone", "Business", "Where", "Sent a form", "Last seen"].map((h) => (
+                          <th key={h} className="px-4 py-3 font-medium">{h}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {d.emails.map((e) => (
+                        <tr key={String(e.email)} className="border-t border-rule">
+                          <td className="px-4 py-3 font-medium">{e.email}</td>
+                          <td className="px-4 py-3">{e.name || "–"}</td>
+                          <td className="px-4 py-3">{e.phone || "–"}</td>
+                          <td className="px-4 py-3">{e.business || "–"}</td>
+                          <td className="px-4 py-3 text-muted">{[e.site, e.last_page].filter(Boolean).join(" ")}</td>
+                          <td className="px-4 py-3">{e.submitted ? <span className="text-lime">Yes</span> : <span className="text-muted">Not yet</span>}</td>
+                          <td className="px-4 py-3 text-muted">{ago(Number(e.last_seen))}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <Empty title="No emails yet." />
+              )}
+            </div>
+          )}
         </div>
       )}
     </AppPage>

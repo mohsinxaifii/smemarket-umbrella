@@ -500,7 +500,43 @@ route("POST", "leads", async ({ req, env }) => {
   await env.DB.prepare("INSERT INTO leads (id, type, name, email, phone, payload, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)")
     .bind(id(), type, str(b.name, 120) || null, str(b.email, 200) || null, str(b.phone, 40) || null, JSON.stringify(b).slice(0, 8000), now())
     .run();
+  if (str(b.email, 200)) await saveEmail(env, { ...b, site: new URL(req.url).hostname, form: `${type} form`, submitted: true }).catch(() => {});
   return json({ ok: true });
+});
+
+/* ───────────── email bank (every email typed on our sites, sent or not) ───────────── */
+
+/** The sites allowed to add to the bank: this one and Growth Studio's. */
+const BANK_SITES = /^(?:[a-z0-9-]+\.)?smemarket\.ae$|^localhost$|^127\.0\.0\.1$|\.pages\.dev$/;
+
+/** Saves one address (sent by navigator.sendBeacon as text, so it works from growth.smemarket.ae without CORS). */
+export async function saveEmail(env: Env, b: Record<string, unknown>) {
+  const email = str(b.email, 200).toLowerCase();
+  if (!isEmail(email)) return false;
+  const site = str(b.site, 80).toLowerCase().replace(/:\d+$/, "");
+  if (!BANK_SITES.test(site)) return false;
+  const page = str(b.page, 300) || null;
+  const t = now();
+  await env.DB.prepare(
+    `INSERT INTO email_bank (email, name, phone, business, site, first_page, last_page, forms, submitted, hits, first_seen, last_seen)
+     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?6, ?7, ?8, 1, ?9, ?9)
+     ON CONFLICT(email) DO UPDATE SET
+       name = COALESCE(excluded.name, name), phone = COALESCE(excluded.phone, phone), business = COALESCE(excluded.business, business),
+       site = CASE WHEN instr(site, excluded.site) > 0 THEN site ELSE substr(site || ', ' || excluded.site, 1, 200) END,
+       last_page = excluded.last_page,
+       forms = CASE WHEN excluded.forms IS NULL OR instr(COALESCE(forms, ''), excluded.forms) > 0 THEN forms ELSE substr(COALESCE(forms || ', ', '') || excluded.forms, 1, 500) END,
+       submitted = MAX(submitted, excluded.submitted), hits = hits + 1, last_seen = excluded.last_seen`,
+  )
+    .bind(email, str(b.name, 120) || null, str(b.phone, 40) || null, str(b.business, 160) || null, site, page, str(b.form, 80) || null, b.submitted ? 1 : 0, t)
+    .run();
+  return true;
+}
+
+route("POST", "emails", async ({ req, env }) => {
+  const b = await body(req);
+  await saveEmail(env, b);
+  // always the same answer, so the endpoint can't be used to test which addresses we hold
+  return new Response(null, { status: 204, headers: { "access-control-allow-origin": "*" } });
 });
 
 /* ───────────── admin ───────────── */
@@ -508,14 +544,15 @@ route("POST", "leads", async ({ req, env }) => {
 route("GET", "admin/overview", async ({ req, env }) => {
   await requireAdmin(env, req);
   const q = (sql: string) => env.DB.prepare(sql).all().then((r) => r.results);
-  const [listings, ndas, providers, leads, users] = await Promise.all([
+  const [listings, ndas, providers, leads, users, emails] = await Promise.all([
     q("SELECT l.*, u.name AS seller_name, u.email AS seller_email, u.phone AS seller_phone FROM listings l JOIN users u ON u.id = l.seller_id ORDER BY CASE l.status WHEN 'pending' THEN 0 ELSE 1 END, l.created_at DESC LIMIT 200"),
     q("SELECT n.user_id, n.full_name, n.company, n.budget, n.funding, n.timeline, n.id_status, n.signed_at, n.id_doc_key IS NOT NULL AS has_id, u.email, u.phone FROM ndas n JOIN users u ON u.id = n.user_id ORDER BY CASE n.id_status WHEN 'pending' THEN 0 ELSE 1 END, n.signed_at DESC LIMIT 200"),
     q("SELECT * FROM providers ORDER BY CASE status WHEN 'pending' THEN 0 ELSE 1 END, created_at DESC LIMIT 200"),
     q("SELECT * FROM leads ORDER BY created_at DESC LIMIT 200"),
     q("SELECT COUNT(*) AS n FROM users"),
+    q("SELECT * FROM email_bank ORDER BY last_seen DESC LIMIT 500"),
   ]);
-  return json({ listings, ndas, providers, leads, users: (users[0] as { n: number }).n });
+  return json({ listings, ndas, providers, leads, users: (users[0] as { n: number }).n, emails });
 });
 
 route("POST", "admin/listings/:id", async ({ req, env, params }) => {
@@ -556,6 +593,20 @@ route("POST", "admin/providers/:id", async ({ req, env, params }) => {
   return json({ ok: true });
 });
 
+/** The whole email bank as a spreadsheet. */
+route("GET", "admin/emails.csv", async ({ req, env }) => {
+  await requireAdmin(env, req);
+  const { results } = await env.DB.prepare("SELECT * FROM email_bank ORDER BY last_seen DESC").all<Record<string, unknown>>();
+  const cols = ["email", "name", "phone", "business", "site", "forms", "submitted", "hits", "first_page", "last_page", "first_seen", "last_seen"];
+  const cell = (v: unknown, k: string) => {
+    const s = v == null ? "" : k.endsWith("_seen") ? new Date(Number(v)).toISOString() : String(v);
+    // quote every cell, and stop spreadsheet apps reading a value as a formula
+    return `"${(/^[=+\-@]/.test(s) ? `'${s}` : s).replace(/"/g, '""')}"`;
+  };
+  const csv = [cols.join(","), ...results.map((r) => cols.map((k) => cell(r[k], k)).join(","))].join("\r\n");
+  return new Response(csv, { headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": `attachment; filename="smemarket-emails.csv"`, "cache-control": "no-store" } });
+});
+
 route("POST", "admin/leads/:id", async ({ req, env, params }) => {
   await requireAdmin(env, req);
   const b = await body(req);
@@ -568,7 +619,8 @@ route("POST", "admin/leads/:id", async ({ req, env, params }) => {
 export async function handle(req: Request, env: Env, path: string[]) {
   const url = new URL(req.url);
   try {
-    if (req.method !== "GET" && req.headers.get("x-sm") !== "1") fail(403, "Blocked.");
+    // writes need our own header (a simple CSRF guard), except the email bank, which other smemarket sites send to by beacon
+    if (req.method !== "GET" && req.headers.get("x-sm") !== "1" && !(req.method === "POST" && path.join("/") === "emails")) fail(403, "Blocked.");
     for (const r of routes) {
       if (r.method !== req.method || r.parts.length !== path.length) continue;
       const params: string[] = [];

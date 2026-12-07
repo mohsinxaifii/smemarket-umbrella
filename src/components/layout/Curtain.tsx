@@ -19,11 +19,11 @@ import { Avatar, type Body, type Cast, type Mood } from "@/components/ui/Charact
 
 type P = { who: Cast; mood: Mood; body: Body; tone: string; does: string };
 const PEOPLE: P[] = [
-  { who: "lina", mood: "excited", body: "Paper", tone: "bg-[#ff6a3d]/10", does: "Buy" },
-  { who: "rashid", mood: "happy", body: "Coffee", tone: "bg-[#c9a6ff]/10", does: "Sell" },
+  { who: "lina", mood: "excited", body: "Paper", tone: "bg-[#8cf26e]/10", does: "Buy" },
+  { who: "rashid", mood: "happy", body: "Coffee", tone: "bg-[#b9f2c9]/10", does: "Sell" },
   { who: "zara", mood: "excited", body: "PointingUp", tone: "bg-[#d4ff3f]/10", does: "Grow" },
-  { who: "priya", mood: "calm", body: "Explaining", tone: "bg-[#5b7cff]/10", does: "Advice" },
-  { who: "james", mood: "happy", body: "Device", tone: "bg-[#5b7cff]/10", does: "Providers" },
+  { who: "priya", mood: "calm", body: "Explaining", tone: "bg-[#3fe0a5]/10", does: "Advice" },
+  { who: "james", mood: "happy", body: "Device", tone: "bg-[#3fe0a5]/10", does: "Providers" },
 ];
 /** The intro loader is switched off for now; set to true to bring it back. */
 const SHOW_INTRO = false;

@@ -114,8 +114,8 @@ export default function Services() {
                         <span className="text-[15px] tabular-nums text-white/55">{p.num}</span>
                         <Dock slug={p.slug} pri={2} className="w-16 md:w-24" />
                       </div>
-                      <h3 className="mt-auto pt-6 text-[clamp(2.2rem,5vw,5rem)] font-medium leading-[0.98] tracking-[-0.055em]">{p.name}</h3>
-                      <p className="mt-4 text-[18px] text-white/60 md:text-[20px]">{p.job}.</p>
+                      <h3 className="mt-auto pt-6 text-[clamp(2.2rem,4.6vw,4.6rem)] font-medium leading-[0.98] tracking-[-0.055em]">{p.name}</h3>
+                      <p className="mt-4 max-w-[34ch] text-[16px] leading-relaxed text-white/60 md:text-[18px]">{p.line}</p>
                       <span className="mt-6 inline-flex w-fit items-center gap-2 rounded-full px-5 py-3 text-[15px] font-medium text-black md:mt-8" style={{ background: HUE[p.slug] }}>
                         {p.cta} <ArrowRight className="size-4" />
                       </span>

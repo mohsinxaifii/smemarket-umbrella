@@ -573,7 +573,7 @@ html[data-intro="play"] .intro .grain { animation: none; }
   pointer-events: none;
   opacity: 0;
   mix-blend-mode: screen;
-  background: radial-gradient(closest-side, #fff 0 10%, rgba(255, 255, 255, 0.55) 22%, rgba(220, 225, 255, 0.12) 55%, transparent);
+  background: radial-gradient(closest-side, #fff 0 10%, rgba(255, 255, 255, 0.55) 22%, rgba(255, 255, 255, 0.12) 55%, transparent);
 }
 .intro-spark::before,
 .intro-spark::after {
@@ -666,12 +666,12 @@ html[data-intro="play"] .intro .grain { animation: none; }
 .fade-bottom .atmos-glow, .spot::before { mask-image: linear-gradient(to bottom, #000 40%, transparent 100%); }
 .fade-top .atmos-glow { mask-image: linear-gradient(to bottom, transparent 0%, #000 60%); }
 
-/* hero: a cursor light (tinted with the four service colours) and the grain lit up beneath it */
+/* hero: a cursor light (a faint brand-green tint) and the grain lit up beneath it */
 .hero-glow {
   opacity: var(--ma, 0);
   background:
     radial-gradient(260px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.16), transparent 70%),
-    radial-gradient(620px circle at var(--mx) var(--my), rgba(201, 166, 255, 0.10), rgba(91, 124, 255, 0.06) 45%, transparent 75%);
+    radial-gradient(620px circle at var(--mx) var(--my), rgba(212, 255, 63, 0.07), rgba(212, 255, 63, 0.03) 45%, transparent 75%);
 }
 .hero-grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -682,7 +682,7 @@ html[data-intro="play"] .intro .grain { animation: none; }
   mask-image: radial-gradient(380px circle at var(--mx) var(--my), #000, transparent 75%);
 }
 .hero-word-c {
-  background: linear-gradient(100deg, #fff 0%, #d4ff3f 22%, #fff 40%, #c9a6ff 62%, #5b7cff 80%, #fff 100%);
+  background: linear-gradient(100deg, #fff 0%, #fff 30%, #d4ff3f 50%, #fff 70%, #fff 100%);
   background-size: 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -698,7 +698,7 @@ html[data-intro="play"] .intro .grain { animation: none; }
 }
 
 .footer-name {
-  background: linear-gradient(100deg, rgba(255,255,255,.07) 0%, rgba(212,255,63,.16) 25%, rgba(255,106,61,.14) 45%, rgba(91,124,255,.16) 65%, rgba(201,166,255,.16) 85%, rgba(255,255,255,.07) 100%);
+  background: linear-gradient(100deg, rgba(255,255,255,.07) 0%, rgba(212,255,63,.16) 50%, rgba(255,255,255,.07) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

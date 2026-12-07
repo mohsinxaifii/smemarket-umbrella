@@ -4,9 +4,11 @@ import clsx from "clsx";
 import { ArrowUpRight, Clock, ExternalLink, Loader2, Mail, MapPin, Phone, Search, Star } from "lucide-react";
 import { api } from "@/lib/api";
 import Dropdown from "@/components/ui/Dropdown";
-import { EMIRATES, waLink } from "@/lib/site";
+import { DIRECTORY_GROUPS, EMIRATES, waLink } from "@/lib/site";
+import { GROUP_ICON } from "./CategoryGrid";
 
-const EXAMPLES = ["Accountant for VAT registration", "PRO services for visa renewal", "Office fit-out", "Trademark lawyer"];
+/** how many results we show: suggested providers first, then the best public listings */
+const TOP = 10;
 
 type Place = {
   id: string;
@@ -38,8 +40,6 @@ const asPlace = (p: Provider): Place => ({
   maps: `https://www.google.com/maps/search/${encodeURIComponent(`${p.company} ${p.area ?? "UAE"}`)}`,
 });
 
-const TONES = ["#d5ece4", "#f6e3b5", "#e3dcf2", "#f4d6cc", "#dbe7f5", "#e8f0c9"];
-const tone = (s: string) => TONES[[...s].reduce((a, c) => a + c.charCodeAt(0), 0) % TONES.length];
 const host = (u: string) => {
   try {
     return new URL(/^https?:\/\//.test(u) ? u : `https://${u}`).hostname.replace(/^www\./, "");
@@ -57,6 +57,7 @@ export default function DirectorySearch() {
   const [res, setRes] = useState<Result | null>(null);
   const [ours, setOurs] = useState<Place[]>([]);
   const [err, setErr] = useState("");
+  const [group, setGroup] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const areaRef = useRef(area);
   areaRef.current = area;
@@ -81,9 +82,9 @@ export default function DirectorySearch() {
   // a category tile elsewhere on the page can start a search
   useEffect(() => {
     const on = (e: Event) => {
-      const term = (e as CustomEvent<string>).detail;
-      setQ(term);
-      search(term);
+      const d = (e as CustomEvent<{ label: string; q: string }>).detail;
+      setQ(d.label);
+      search(d.q);
     };
     window.addEventListener("smem:dir-search", on);
     return () => window.removeEventListener("smem:dir-search", on);
@@ -136,24 +137,49 @@ export default function DirectorySearch() {
       </form>
 
       {!res && !busy && (
-        <>
-          <p className="mt-5 text-[14px] font-medium text-muted">Try</p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {EXAMPLES.map((e) => (
-              <button
-                key={e}
-                type="button"
-                onClick={() => {
-                  setQ(e);
-                  search(e);
-                }}
-                className="rounded-full border border-rule-strong px-3.5 py-2 text-[14px] transition hover:border-ink hover:bg-ink hover:text-black"
-              >
-                {e}
-              </button>
-            ))}
+        <div className="mt-6">
+          <p className="text-[14px] font-medium text-muted">Or browse by category</p>
+          {/* horizontals: tap one to open its verticals underneath */}
+          <div className="mt-3 flex flex-wrap gap-2">
+            {DIRECTORY_GROUPS.map((g) => {
+              const Icon = GROUP_ICON[g.slug];
+              const on = group === g.slug;
+              return (
+                <button
+                  key={g.slug}
+                  type="button"
+                  aria-expanded={on}
+                  onClick={() => setGroup(on ? null : g.slug)}
+                  className={clsx(
+                    "flex items-center gap-2 rounded-full border px-3.5 py-2 text-[14px] font-medium transition",
+                    on ? "border-lime bg-lime text-black" : "border-rule-strong hover:border-lime/60 hover:text-lime",
+                  )}
+                >
+                  <Icon className="size-4" strokeWidth={1.75} /> {g.name}
+                </button>
+              );
+            })}
           </div>
-        </>
+          {group && (
+            <div key={group} className="mt-3 animate-[pageIn_.45s_cubic-bezier(.16,1,.3,1)_both] rounded-[18px] border border-lime/20 bg-lime/[0.04] p-3">
+              <div className="flex flex-wrap gap-2">
+                {DIRECTORY_GROUPS.find((g) => g.slug === group)!.items.map((v) => (
+                  <button
+                    key={v.label}
+                    type="button"
+                    onClick={() => {
+                      setQ(v.label);
+                      search(v.q);
+                    }}
+                    className="group flex items-center gap-1.5 rounded-full bg-card px-3.5 py-2 text-[14px] ring-1 ring-rule transition hover:ring-lime"
+                  >
+                    {v.label} <ArrowUpRight className="size-3.5 text-lime transition-transform group-hover:rotate-45" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
       )}
 
       {err && (
@@ -168,13 +194,16 @@ export default function DirectorySearch() {
         </div>
       )}
 
-      {res && (
+      {res && (() => {
+        const pub = res.places.slice(0, Math.max(0, TOP - ours.length));
+        const shown = Math.min(TOP, ours.length + pub.length);
+        return (
         <div data-dir-results className={clsx("mt-6 transition-opacity", busy && "opacity-50")} aria-live="polite">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <p className="text-[15px] text-muted">
-              {res.places.length ? (
+              {shown ? (
                 <>
-                  <span className="font-medium text-ink">{res.places.length}</span> {res.places.length === 1 ? "business" : "businesses"} for “{res.q}” in {res.area === "UAE" ? "the UAE" : res.area}
+                  Top <span className="font-medium text-ink">{shown}</span> for “{q || res.q}” in {res.area === "UAE" ? "the UAE" : res.area}, best first
                 </>
               ) : (
                 <>Nothing in public listings for “{res.q}” in {res.area === "UAE" ? "the UAE" : res.area} yet.</>
@@ -192,23 +221,23 @@ export default function DirectorySearch() {
                 Businesses we know and recommend
               </p>
               <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-                {ours.map((p, i) => (
+                {ours.slice(0, TOP).map((p, i) => (
                   <PlaceCard key={p.id} p={p} i={i} />
                 ))}
               </ul>
             </div>
           )}
 
-          {res.places.length > 0 && (
+          {pub.length > 0 && (
             <ul className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-              {res.places.map((p, i) => (
-                <PlaceCard key={p.id} p={p} i={i} />
+              {pub.map((p, i) => (
+                <PlaceCard key={p.id} p={p} i={ours.length + i} />
               ))}
             </ul>
           )}
 
           <div className="mt-5 flex flex-col gap-3 rounded-2xl bg-paper-2 p-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-[15px] text-ink-2">{res.places.length ? "Want more options?" : "Try fewer words or another area, or look wider:"}</p>
+            <p className="text-[15px] text-ink-2">{shown ? "Want more options?" : "Try fewer words or another area, or look wider:"}</p>
             <div className="flex flex-wrap gap-2 text-[14px] font-medium">
               <a href={mapsSearch(res.q, res.area)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 rounded-full bg-card px-3.5 py-2 ring-1 ring-rule-strong transition hover:ring-ink">
                 <MapPin className="size-3.5" /> Search Google Maps
@@ -222,7 +251,8 @@ export default function DirectorySearch() {
             Public business data {res.source === "google" ? "from Google" : "© OpenStreetMap contributors"}. Not a recommendation: check a provider yourself before you hire them.
           </p>
         </div>
-      )}
+        );
+      })()}
     </div>
   );
 }
@@ -231,8 +261,8 @@ function PlaceCard({ p, i }: { p: Place; i: number }) {
   const btn = "flex items-center gap-1.5 rounded-full border border-rule-strong px-3 py-1.5 transition hover:border-ink hover:bg-ink hover:text-paper";
   return (
     <li style={{ animation: `pageIn .55s cubic-bezier(.16,1,.3,1) ${Math.min(i, 10) * 45}ms both` }} className="group flex gap-4 rounded-[20px] bg-card p-4 ring-1 ring-rule transition hover:shadow-[0_20px_40px_-30px_rgba(21,19,15,.5)] hover:ring-ink/25 md:p-5">
-      <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-2xl text-[18px] font-medium transition-transform duration-300 group-hover:-rotate-6" style={{ background: tone(p.name) }}>
-        {p.name.replace(/[^A-Za-z0-9]/g, "").charAt(0).toUpperCase() || "•"}
+      <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-2xl bg-lime/10 text-[17px] font-medium tabular-nums text-lime ring-1 ring-lime/25 transition-transform duration-300 group-hover:-rotate-6">
+        {i + 1}
       </span>
       <div className="min-w-0 flex-1">
         <p className="text-[17px] font-medium leading-snug">{p.name}</p>
@@ -240,7 +270,7 @@ function PlaceCard({ p, i }: { p: Place; i: number }) {
           <span className="rounded-full bg-paper-2 px-2 py-0.5 font-medium text-ink-2">{p.category}</span>
           {p.rating != null && (
             <span className="flex items-center gap-1">
-              <Star className="size-3.5 fill-[#f2b705] text-[#f2b705]" /> {p.rating.toFixed(1)}
+              <Star className="size-3.5 fill-lime text-lime" /> {p.rating.toFixed(1)}
               {p.reviews != null && <span>({p.reviews.toLocaleString()})</span>}
             </span>
           )}

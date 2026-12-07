@@ -92,7 +92,7 @@ export default function ListingView() {
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-full bg-paper-2 px-3 py-1 text-[14px] font-medium">{l.industry}</span>
-              {l.status !== "live" && <span className="rounded-full bg-[#ff6a3d]/10 px-3 py-1 text-[14px] font-medium">Not live yet</span>}
+              {l.status !== "live" && <span className="rounded-full bg-[#8cf26e]/10 px-3 py-1 text-[14px] font-medium">Not live yet</span>}
             </div>
             <h1 className="display mt-4 text-[clamp(2.2rem,min(4.4vw,8vh),3.8rem)]">{l.title}</h1>
             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -168,7 +168,7 @@ export default function ListingView() {
                   meta={{ Listing: l.title, "Listing ID": l.id, Price: aed(l.asking_price), Location: place }}
                 />
               </div>
-              <div className="relative flex items-end gap-3 bg-[#ff6a3d]/10 px-6 pt-4">
+              <div className="relative flex items-end gap-3 bg-[#8cf26e]/10 px-6 pt-4">
                 <p className="pb-5 text-[14px] leading-snug text-ink-2">
                   Prefer to talk? Call us on{" "}
                   <a href={SITE.phoneHref} className="font-medium underline">

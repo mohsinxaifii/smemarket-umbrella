@@ -6,7 +6,7 @@ export const SITE = {
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.smemarket.ae").replace(/\/$/, ""),
   tagline: "Everything your SME needs, in one place.",
   description:
-    "Buy or sell a UAE business, get practical advice, find trusted providers, grow with AI-powered marketing and train your team. One place for the work of running an SME.",
+    "The one stop for UAE businesses: AI-powered marketing, business advisory, a marketplace of trusted providers and Grok Bot Academy. One place for the work of running an SME.",
   phone: "+971 52 452 9187",
   phoneHref: "tel:+971524529187",
   whatsapp: "971524529187",
@@ -31,6 +31,7 @@ export const GROWTH = {
   assessment: "https://growth.smemarket.ae/assessment",
   pricing: "https://growth.smemarket.ae/pricing",
 };
+/** Grok Bot Academy bookings (still on the original booking site). */
 export const TRAINING_URL = "https://operatorsroom.ai";
 
 /** 1200×630 share card (public/og.png). */
@@ -56,6 +57,9 @@ export const STATS = {
     { value: "85%+", label: "of private-sector jobs" },
   ],
 };
+
+/** kept here (not imported from offers.ts) so the two files don't import each other */
+const MARKETING_SLUGS = ["paid-ads", "seo-optimisation", "sdr-outreach", "social-media-management", "ai-content", "videography", "website-redesign"];
 
 export type PillarIcon = "handshake" | "compass" | "search" | "trending" | "graduation" | "store";
 
@@ -85,8 +89,8 @@ export const PILLARS: Pillar[] = [
     name: "Marketing & Growth",
     short: "Marketing",
     job: "Bring in more customers",
-    line: "Videos, websites, ads, SEO and social media that bring in customers. One team and one clear price per service.",
-    bullets: ["Videography and AI-made video and content", "Websites, SEO, paid ads and social media", "One clear price and one number to watch per service"],
+    line: "AI-powered ads, search, social, content and sales outreach automation that bring in customers, run from one dashboard.",
+    bullets: ["AI Ad Engine, AI Search & SEO and Autopilot Social", "AI Content Studio, Brand Film Studio and Conversion Websites", "Sales Outreach Automation that books meetings"],
     href: "/marketing",
     cta: "Grow my business",
     icon: "trending",
@@ -97,14 +101,14 @@ export const PILLARS: Pillar[] = [
     slug: "advisory",
     num: "02",
     name: "Advisory",
-    short: "Buy & sell",
-    job: "Buy or sell a business",
-    line: "Buy or sell a UAE business with a team that checks every listing and every buyer, and advises you on the big decisions.",
-    bullets: ["Curated businesses for sale, reviewed by us", "Sell quietly: free to list, 5% only when it sells", "Valuation and a second opinion before you sign"],
+    short: "Advisory",
+    job: "Make the big decisions with experts",
+    line: "Business advice from people who have run SMEs: strategy, finance, growth, structure, and buying or selling a business.",
+    bullets: ["Strategy, finance and growth plans", "Setup, structure and compliance guidance", "Buy or sell a business, with every listing checked"],
     href: "/advisory",
-    cta: "Buy or sell",
+    cta: "Talk to an advisor",
     icon: "handshake",
-    tone: "bg-[#ff6a3d]/10",
+    tone: "bg-[#8cf26e]/10",
     person: { who: "karim", mood: "explaining", body: "Paper", role: "Your advisor" },
   },
   {
@@ -113,12 +117,12 @@ export const PILLARS: Pillar[] = [
     name: "Service Marketplace",
     short: "Marketplace",
     job: "Find a trusted provider",
-    line: "Businesses we suggest for PRO, accounting, legal, fit-out, IT and more, anywhere in the UAE.",
-    bullets: ["Type what you need and where", "A short list of businesses we suggest", "Contact them directly, free"],
+    line: "Find trusted providers by category: PRO, accounting, legal, fit-out, finance, IT and more, anywhere in the UAE.",
+    bullets: ["Browse categories or type what you need", "The top 10 providers, best first", "Contact them directly, free"],
     href: "/marketplace",
     cta: "Find a provider",
     icon: "search",
-    tone: "bg-[#5b7cff]/10",
+    tone: "bg-[#3fe0a5]/10",
     person: { who: "james", mood: "happy", body: "Device", role: "Your finder" },
   },
   {
@@ -126,13 +130,13 @@ export const PILLARS: Pillar[] = [
     num: "04",
     name: "Training & Upskilling",
     short: "Training",
-    job: "Put AI to work in your business",
-    line: "Operators Room: half-day AI bootcamps in Dubai where owners set up AI agents on their own work. No tech skills needed.",
+    job: "Learn to run your business with AI agents",
+    line: "Grok Bot Academy: hands-on sessions in Dubai where owners learn to improve their business with AI agents. No tech skills needed.",
     bullets: ["Half-day, in-person sessions in Dubai", "Build AI agents on your own inbox, diary and pipeline", "For owners of 5 to 100-person firms"],
     href: "/training",
     cta: "See the next session",
     icon: "graduation",
-    tone: "bg-[#c9a6ff]/10",
+    tone: "bg-[#b9f2c9]/10",
     person: { who: "faisal", mood: "excited", body: "Explaining", role: "Your host" },
   },
 ];
@@ -155,16 +159,130 @@ export const FEES = [
 
 export const INDUSTRIES = ["Food & beverage", "Retail", "Beauty & grooming", "Health & fitness", "Education", "Services", "E-commerce", "Manufacturing", "Logistics", "Technology", "Hospitality", "Other"];
 
-export const DIRECTORY_CATEGORIES = ["PRO services", "Accounting & bookkeeping", "Marketing", "Fit-out", "Legal", "IT & software"];
+/**
+ * The Service Marketplace, as horizontals (the kind of help) and their verticals (the exact job).
+ * `q` is what a vertical searches for; it reads as plain English so both Google and OpenStreetMap match it.
+ */
+export type DirectoryGroup = { slug: string; name: string; hint: string; items: { label: string; q: string }[] };
+export const DIRECTORY_GROUPS: DirectoryGroup[] = [
+  {
+    slug: "pro",
+    name: "PRO & government",
+    hint: "Visas, licences, Emirates ID",
+    items: [
+      { label: "Visa processing", q: "PRO services visa processing" },
+      { label: "Company setup", q: "business setup consultants" },
+      { label: "Licence renewal", q: "PRO services trade licence renewal" },
+      { label: "Document attestation", q: "document attestation services" },
+      { label: "Golden visa", q: "golden visa services" },
+    ],
+  },
+  {
+    slug: "accounting",
+    name: "Accounting & tax",
+    hint: "Books, VAT, corporate tax",
+    items: [
+      { label: "Bookkeeping", q: "bookkeeping services" },
+      { label: "VAT registration & filing", q: "accountant VAT registration" },
+      { label: "Corporate tax", q: "corporate tax consultants" },
+      { label: "Audit", q: "audit firm" },
+      { label: "Payroll", q: "payroll services" },
+    ],
+  },
+  {
+    slug: "marketing",
+    name: "Marketing & creative",
+    hint: "Branding, design, print",
+    items: [
+      { label: "Branding & design", q: "branding agency" },
+      { label: "Photography & video", q: "video production company" },
+      { label: "Printing & signage", q: "printing and signage" },
+      { label: "Web design", q: "web design company" },
+      { label: "Events", q: "event management company" },
+    ],
+  },
+  {
+    slug: "legal",
+    name: "Legal",
+    hint: "Contracts, disputes, trademarks",
+    items: [
+      { label: "Business lawyer", q: "corporate lawyer" },
+      { label: "Contracts", q: "contract lawyer" },
+      { label: "Trademarks", q: "trademark registration lawyer" },
+      { label: "Employment law", q: "labour law lawyer" },
+      { label: "Debt recovery", q: "debt collection agency" },
+    ],
+  },
+  {
+    slug: "fitout",
+    name: "Fit-out & maintenance",
+    hint: "Offices, shops, AC, repairs",
+    items: [
+      { label: "Office fit-out", q: "office fit out company" },
+      { label: "Shop & restaurant fit-out", q: "restaurant fit out company" },
+      { label: "AC maintenance", q: "AC maintenance company" },
+      { label: "Cleaning", q: "commercial cleaning company" },
+      { label: "Electrical & plumbing", q: "building maintenance company" },
+    ],
+  },
+  {
+    slug: "finance",
+    name: "Financing & banking",
+    hint: "Loans, accounts, insurance",
+    items: [
+      { label: "SME loans", q: "SME business loan" },
+      { label: "Business bank account", q: "business bank account" },
+      { label: "Trade finance", q: "trade finance" },
+      { label: "Business insurance", q: "business insurance broker" },
+      { label: "POS & payments", q: "POS system provider" },
+    ],
+  },
+  {
+    slug: "it",
+    name: "IT & software",
+    hint: "Support, networks, security",
+    items: [
+      { label: "IT support", q: "IT support company" },
+      { label: "CCTV & networks", q: "CCTV installation company" },
+      { label: "Cybersecurity", q: "cybersecurity company" },
+      { label: "Software & apps", q: "software development company" },
+      { label: "ERP & accounting software", q: "ERP software provider" },
+    ],
+  },
+  {
+    slug: "people",
+    name: "HR & staffing",
+    hint: "Hiring, staff, training",
+    items: [
+      { label: "Recruitment", q: "recruitment agency" },
+      { label: "Manpower supply", q: "manpower supply company" },
+      { label: "HR consulting", q: "HR consultancy" },
+      { label: "Staff training", q: "corporate training company" },
+    ],
+  },
+  {
+    slug: "logistics",
+    name: "Logistics",
+    hint: "Shipping, couriers, storage",
+    items: [
+      { label: "Freight forwarding", q: "freight forwarding company" },
+      { label: "Couriers", q: "courier company" },
+      { label: "Warehousing", q: "warehouse storage" },
+      { label: "Customs clearance", q: "customs clearance agent" },
+    ],
+  },
+];
+/** for the provider sign-up form */
+export const DIRECTORY_CATEGORIES = DIRECTORY_GROUPS.map((g) => g.name);
 export const EMIRATES = ["Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Ras Al Khaimah", "Fujairah", "Umm Al Quwain"];
 
 export const FAQ = [
-  { q: "What is SMEmarket?", a: "One team for running an SME in the UAE: marketing that brings in customers, help buying or selling a business, a marketplace of service providers we suggest, and training with people who've done it." },
+  { q: "What is SMEmarket?", a: "A one-stop shop for running an SME in the UAE: AI-powered marketing that brings in customers, business advisory, a marketplace of trusted service providers, and Grok Bot Academy for learning to work with AI agents." },
   { q: "Do I need an account?", a: "No. Browse every listing freely, ask us about any of them, and list your own business with a short form." },
   { q: "How much does it cost to list my business?", a: "Listing is free. We charge a 5% success fee on the final sale price, payable only when the Sale & Purchase Agreement is signed. If it doesn't sell, you pay nothing." },
   { q: "Who can see my listing's details?", a: "Everyone sees the industry, area and figures. Your business name and anything else you share stay with our team until we've spoken to a serious buyer." },
   { q: "Are the figures on listings checked?", a: "We review every listing before it goes up. Price, sales and profit stay claims until a bank statement, VAT return or the books back them up." },
-  { q: "How are marketing services priced?", a: "Each monthly service has its own clear price and one number we report on; websites and video shoots are a one-time price. Full prices are on the Growth Studio site, or ask us for a quote." },
+  { q: "How do I start a marketing service?", a: "Open any service on our Marketing page and sign up on the Growth Studio dashboard. You pick services there and watch results live." },
   { q: "Is the Service Marketplace a recommendation?", a: "Results marked Suggested by SMEmarket are businesses we know. The rest come from public listings: a starting point, so always check a provider yourself." },
 ];
 
@@ -174,4 +292,4 @@ export const linkProps = (href: string) =>
   href.startsWith("http") && !isOwnSite(href) ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
 /** Pages this site renders. Any other path on the same domain belongs to the app, so it gets a normal page load. */
-export const SITE_ROUTES = ["/", "/marketing", "/advisory", "/marketplace", "/training", "/about", "/contact", "/privacy", "/listings", "/listing", "/sell", "/login", "/admin"];
+export const SITE_ROUTES = ["/", "/marketing", ...MARKETING_SLUGS.map((s) => `/marketing/${s}`), "/advisory", "/marketplace", "/training", "/about", "/contact", "/privacy", "/listings", "/listing", "/sell", "/login", "/admin"];

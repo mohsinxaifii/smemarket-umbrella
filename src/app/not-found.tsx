@@ -37,7 +37,7 @@ export default function NotFound() {
           </div>
         </div>
 
-        <div className="relative h-[min(520px,60vh)] min-h-[360px] animate-[pageIn_1s_cubic-bezier(.16,1,.3,1)_.15s_both] overflow-hidden rounded-[32px] bg-[#ff6a3d]/10 text-ink">
+        <div className="relative h-[min(520px,60vh)] min-h-[360px] animate-[pageIn_1s_cubic-bezier(.16,1,.3,1)_.15s_both] overflow-hidden rounded-[32px] bg-[#8cf26e]/10 text-ink">
           <span className="absolute left-6 top-4 select-none text-[clamp(6rem,14vw,11rem)] font-medium leading-none tracking-tighter text-ink/10">404</span>
           <div className="absolute -bottom-4 left-1/2 -translate-x-1/2">
             <Character who="hana" mood="thinking" body="Paper" size={340} className="h-[300px] w-[300px] sm:h-[340px] sm:w-[340px]" />

@@ -11,6 +11,7 @@ import Intro from "@/components/home/Intro";
 import { INTRO_GATE } from "@/lib/intro";
 import CursorTip from "@/components/ui/CursorTip";
 import Toaster from "@/components/ui/Toast";
+import EmailCapture from "@/components/layout/EmailCapture";
 
 const sans = Geist({ subsets: ["latin"], variable: "--ff-sans", display: "swap" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--ff-mono", display: "swap" });
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f2eee6",
+  themeColor: "#050505",
   width: "device-width",
   initialScale: 1,
 };
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Curtain />
         <Intro />
         <CursorTip />
+        <EmailCapture />
       </body>
     </html>
   );

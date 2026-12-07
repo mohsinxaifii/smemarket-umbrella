@@ -132,7 +132,7 @@ export default function Hero() {
 
       <div className="container-x relative flex flex-1 flex-col items-center justify-center pb-24 pt-32 text-center">
         <h1 className="max-w-[13ch] text-[clamp(3rem,min(7.6vw,12.5vh),7.6rem)] font-medium leading-[0.98] tracking-[-0.06em]">
-          {"One team for your whole business.".split(" ").map((w, i) => (
+          {"The one stop for every business.".split(" ").map((w, i) => (
             <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
               <span data-word className={`inline-block ${i >= 4 ? "hero-word-c" : "hero-word"}`}>
                 {w}&nbsp;

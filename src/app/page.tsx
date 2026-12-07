@@ -1,6 +1,5 @@
 import Hero from "@/components/home/Hero";
 import Services from "@/components/home/Services";
-import Verbs from "@/components/home/Verbs";
 import WhoWeHelp from "@/components/home/WhoWeHelp";
 import Quotes from "@/components/home/Quotes";
 import Closing from "@/components/home/Closing";
@@ -15,7 +14,6 @@ export default function Home() {
       <div className="relative z-[1]">
         <Hero />
         <Services />
-        <Verbs />
         <WhoWeHelp />
         <Quotes />
         <Closing />
