@@ -215,7 +215,7 @@ export function EventHero() {
 
         <div className="relative animate-[pageIn_1s_cubic-bezier(.16,1,.3,1)_.2s_both]">
           <div className="relative aspect-[16/11] overflow-hidden rounded-[24px] sm:aspect-[4/3.4] sm:rounded-[32px]">
-            <Image src="/images/team-meeting.jpg" alt="Business owners working on laptops in a workshop" fill priority quality={90} sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
+            <Image src="/images/event-room.jpg" alt="Business owners at their screens in a Dubai training room" fill priority quality={90} sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
             <span className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
           </div>
           {/* the two sessions, at a glance */}

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import clsx from "clsx";
-import { Check, Download, ExternalLink, Loader2, X } from "lucide-react";
+import { Check, Download, Loader2, X } from "lucide-react";
 import { api, aed, ago, useMe } from "@/lib/api";
 import { APP } from "@/lib/site";
 import AppPage, { Empty, Notice } from "./AppPage";
@@ -90,7 +90,7 @@ export default function Admin() {
                       </p>
                       {l.summary && <p className="mt-2 max-w-3xl text-[15px] text-ink-2">{l.summary}</p>}
                     </div>
-                    <span className={clsx("rounded-full px-3 py-1 text-[13px] font-medium", l.status === "live" ? "bg-lime" : l.status === "pending" ? "bg-[#8cf26e]/10" : "bg-paper-2")}>{l.status}</span>
+                    <span className={clsx("rounded-full px-3 py-1 text-[13px] font-medium", l.status === "live" ? "bg-lime" : l.status === "pending" ? "bg-[#d4ff3f]/10" : "bg-paper-2")}>{l.status}</span>
                   </div>
                   <div className="mt-4 flex flex-wrap items-center gap-2">
                     <input value={note[String(l.id)] ?? String(l.review_note ?? "")} onChange={(e) => setNote((n) => ({ ...n, [String(l.id)]: e.target.value }))} placeholder="Team note (optional)" className="field h-9 max-w-sm py-1 text-[14px]" />
@@ -114,9 +114,6 @@ export default function Admin() {
                         </button>
                       </>
                     )}
-                    <Link href={APP.listing(String(l.id))} className={`${btn} text-ink-2 hover:text-ink`}>
-                      <ExternalLink className="size-4" /> Open
-                    </Link>
                   </div>
                 </div>
               ))

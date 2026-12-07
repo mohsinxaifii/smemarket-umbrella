@@ -4,3 +4,9 @@
 /directory/ /marketplace/ 301
 /directory /marketplace 301
 /directory/ /marketplace/ 301
+/listings /advisory#deals 301
+/listings/ /advisory/#deals 301
+/listing /advisory#deals 301
+/listing/ /advisory/#deals 301
+/sell /advisory#deals 301
+/sell/ /advisory/#deals 301

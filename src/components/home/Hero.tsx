@@ -1,10 +1,22 @@
 "use client";
-import { useEffect, useRef } from "react";
-import { ArrowDown } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Cluster } from "./Floaters";
 import { HUE } from "@/lib/hues";
 
 const ell = (rx: number, ry: number) => `M ${rx} 0 A ${rx} ${ry} 0 1 1 ${-rx} 0 A ${rx} ${ry} 0 1 1 ${rx} 0`;
+/**
+ * One line under the heading that says what each tile does (not its name, which the menu already shows).
+ * It changes every few seconds, in the tiles' order, and the tile it describes lights up.
+ */
+const WORDS = [
+  { slug: "marketing", lead: "AI marketing", rest: "that brings you more customers.", href: "/marketing" },
+  { slug: "advisory", lead: "Business advice", rest: "from people who have run SMEs.", href: "/advisory" },
+  { slug: "directory", lead: "Trusted providers", rest: "for PRO, legal, accounting and more.", href: "/marketplace" },
+  { slug: "training", lead: "AI training", rest: "to run your business with agents.", href: "/training" },
+];
+
 const ORBIT_DOTS = [
   { c: HUE.marketing, path: ell(92, 44), t: 38, delay: 0 },
   { c: HUE.advisory, path: ell(66, 31), t: 28, delay: -9 },
@@ -22,6 +34,37 @@ import { onReveal } from "@/lib/reveal";
  */
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
+  // which service the word row points at: it steps through them on its own; hovering a word holds it
+  const [act, setAct] = useState(-1);
+  const hold = useRef(false);
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    let i = -1;
+    const step = () => {
+      if (hold.current) return;
+      i = (i + 1) % WORDS.length;
+      setAct(i);
+    };
+    const start = setTimeout(step, 1800); // after the heading has risen
+    const t = setInterval(step, 2600);
+    return () => {
+      clearTimeout(start);
+      clearInterval(t);
+    };
+  }, []);
+  // light the matching floating tile, only while the hero is still in view (the tiles leave it as you scroll)
+  useEffect(() => {
+    const light = () => {
+      const inHero = scrollY < innerHeight * 0.2;
+      document.querySelectorAll<HTMLElement>("[data-tile]").forEach((t) => t.toggleAttribute("data-on", inHero && act >= 0 && t.dataset.tile === WORDS[act].slug));
+    };
+    light();
+    addEventListener("scroll", light, { passive: true });
+    return () => {
+      removeEventListener("scroll", light);
+      document.querySelectorAll("[data-tile]").forEach((t) => t.removeAttribute("data-on"));
+    };
+  }, [act]);
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
@@ -124,7 +167,7 @@ export default function Hero() {
         <ellipse rx="92" ry="44" fill="none" stroke="rgba(255,255,255,.09)" strokeWidth=".15" />
         <ellipse rx="66" ry="31" fill="none" stroke="rgba(255,255,255,.06)" strokeWidth=".15" strokeDasharray=".6 1.2" className="orbit-spin" />
         {ORBIT_DOTS.map((d) => (
-          <circle key={d.c} r=".55" fill={d.c} style={{ offsetPath: `path("${d.path}")`, animation: `orbit ${d.t}s linear infinite`, animationDelay: `${d.delay}s`, filter: `drop-shadow(0 0 1.2px ${d.c})` }} />
+          <circle key={d.delay} r=".55" fill={d.c} style={{ offsetPath: `path("${d.path}")`, animation: `orbit ${d.t}s linear infinite`, animationDelay: `${d.delay}s`, filter: `drop-shadow(0 0 1.2px ${d.c})` }} />
         ))}
       </svg>
 
@@ -132,7 +175,7 @@ export default function Hero() {
 
       <div className="container-x relative flex flex-1 flex-col items-center justify-center pb-24 pt-32 text-center">
         <h1 className="max-w-[13ch] text-[clamp(3rem,min(7.6vw,12.5vh),7.6rem)] font-medium leading-[0.98] tracking-[-0.06em]">
-          {"The one stop for every business.".split(" ").map((w, i) => (
+          {"The one stop for every SME.".split(" ").map((w, i) => (
             <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
               <span data-word className={`inline-block ${i >= 4 ? "hero-word-c" : "hero-word"}`}>
                 {w}&nbsp;
@@ -140,7 +183,20 @@ export default function Hero() {
             </span>
           ))}
         </h1>
-        <div data-in className="mt-10 md:mt-12">
+        {/* what the lit tile does; hovering holds it */}
+        <p data-in className="mt-7 h-[1.7em] overflow-hidden text-[17px] md:mt-9 md:text-[21px]" onMouseEnter={() => (hold.current = true)} onMouseLeave={() => (hold.current = false)}>
+          {(() => {
+            const w = WORDS[Math.max(act, 0)];
+            return (
+              <Link key={w.slug} href={w.href} className="group inline-flex animate-[lineUp_.8s_cubic-bezier(.16,1,.3,1)_both] items-center gap-[0.28em] tracking-[-0.015em]">
+                <span style={{ color: HUE[w.slug] }}>{w.lead}</span>
+                <span className="text-white/55 transition-colors group-hover:text-white/80">{w.rest}</span>
+                <ArrowUpRight className="ml-1 size-4 text-white/35 transition group-hover:rotate-45 group-hover:text-white" />
+              </Link>
+            );
+          })()}
+        </p>
+        <div data-in className="mt-9 md:mt-11">
           <a
             href="#services"
             onClick={(e) => {

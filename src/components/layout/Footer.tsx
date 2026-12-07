@@ -4,7 +4,8 @@ import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import Logo from "./Logo";
 import { ServiceTile, type ORDER } from "@/components/home/Floaters";
 import SmartLink from "@/components/ui/SmartLink";
-import { APP, PILLARS, SITE, waLink, mailLink } from "@/lib/site";
+import { PILLARS, SITE, waLink, mailLink } from "@/lib/site";
+import { MARKETING } from "@/lib/offers";
 
 const COMPANY = [
   ["/about", "About"],
@@ -53,7 +54,7 @@ export default function Footer() {
         </div>
 
         {/* links */}
-        <nav aria-label="Footer" className="mt-16 grid grid-cols-2 gap-8 border-t border-white/10 pt-10 sm:grid-cols-4">
+        <nav aria-label="Footer" className="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/10 pt-10 lg:grid-cols-4">
           <Col title="What we do">
             {PILLARS.map((p) => (
               <li key={p.slug}>
@@ -63,15 +64,12 @@ export default function Footer() {
               </li>
             ))}
           </Col>
-          <Col title="Buy & sell">
-            {[
-              [APP.listings, "Businesses for sale"],
-              [APP.sell, "Sell your business"],
-            ].map(([h, l]) => (
-              <li key={l}>
-                <a href={h} className="text-[15px] text-white/70 transition-colors hover:text-white">
-                  {l}
-                </a>
+          <Col title="Marketing services">
+            {MARKETING.map((o) => (
+              <li key={o.slug}>
+                <SmartLink href={`/marketing/${o.slug}`} className="text-[15px] text-white/70 transition-colors hover:text-white">
+                  {o.name}
+                </SmartLink>
               </li>
             ))}
           </Col>

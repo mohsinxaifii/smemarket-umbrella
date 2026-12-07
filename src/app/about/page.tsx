@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
 import { SplitHeading } from "@/components/ui/Reveal";
-import SmartLink from "@/components/ui/SmartLink";
-import Floaters, { Cluster, Dock } from "@/components/home/Floaters";
+import Floaters, { Cluster } from "@/components/home/Floaters";
 import Closing from "@/components/home/Closing";
 import Team from "@/components/about/Team";
-import { PILLARS, SITE } from "@/lib/site";
+import ServiceRows from "@/components/about/ServiceRows";
+import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
@@ -41,40 +40,23 @@ export default function AboutPage() {
       </section>
 
       {/* what we do: the four services, one line each */}
-      <section data-dark className="py-20 md:py-32">
+      <section data-dark className="py-20 md:py-28">
         <div className="container-x">
           <p className="label">What we do</p>
           <h2 className="mt-4 max-w-[18ch] text-[clamp(2.4rem,min(5.4vw,9vh),5rem)] font-medium leading-[0.98] tracking-[-0.055em]">Four things every SME needs.</h2>
-          <ul className="mt-10 border-t border-white/10 md:mt-14">
-            {PILLARS.map((p) => (
-              <li key={p.slug} className="border-b border-white/10">
-                <SmartLink href={p.href} className="group grid grid-cols-[56px_1fr_auto] items-center gap-4 py-6 md:grid-cols-[88px_minmax(0,0.9fr)_minmax(0,1.1fr)_auto] md:gap-8 md:py-8">
-                  <Dock slug={p.slug} pri={2} className="w-12 md:w-16" />
-                  <span className="text-[clamp(1.5rem,2.6vw,2.4rem)] font-medium leading-[1.05] tracking-[-0.04em] transition-colors group-hover:text-lime">{p.name}</span>
-                  <span className="col-span-2 col-start-2 row-start-2 text-[15px] leading-relaxed text-white/60 md:col-span-1 md:col-start-3 md:row-start-1 md:text-[16px]">{p.line}</span>
-                  <ArrowUpRight className="col-start-3 row-start-1 size-5 text-white/35 transition group-hover:rotate-45 group-hover:text-lime md:col-start-4" />
-                </SmartLink>
-              </li>
-            ))}
-          </ul>
+          <ServiceRows />
         </div>
       </section>
 
-      {/* the team, as roles and skills */}
-      <section data-dark className="pb-24 md:pb-36">
+      {/* the team, in one paragraph */}
+      <section data-dark className="pb-8 pt-8 md:pb-12 md:pt-16">
         <div className="container-x">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="label">The team</p>
-              <h2 className="mt-4 max-w-[14ch] text-[clamp(2.4rem,min(5.4vw,9vh),5rem)] font-medium leading-[0.98] tracking-[-0.055em]">People who&apos;ve done it, and the AI behind them.</h2>
-            </div>
-            <p className="max-w-sm text-[16px] leading-relaxed text-white/55">One team across every service, so the person who grows your business also knows its numbers.</p>
-          </div>
+          <p className="label">The team</p>
           <Team />
         </div>
       </section>
 
-      <Closing />
+      <Closing compact />
     </div>
   );
 }

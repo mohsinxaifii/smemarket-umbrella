@@ -1,9 +1,8 @@
 import Floaters from "@/components/home/Floaters";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowUpRight, Building2, Compass, Handshake, Landmark, Route, Users } from "lucide-react";
+import { Building2, Compass, Handshake, Landmark, Route, Users } from "lucide-react";
 import Swipe from "@/components/ui/Swipe";
-import PhotoBand from "@/components/ui/PhotoBand";
 import PageHero from "@/components/ui/PageHero";
 import Button from "@/components/ui/Button";
 import FormBlock from "@/components/ui/FormBlock";
@@ -11,10 +10,9 @@ import LeadForm from "@/components/forms/LeadForm";
 import AskBoard from "@/components/forms/AskBoard";
 import SectionHead from "@/components/ui/SectionHead";
 import { Reveal } from "@/components/ui/Reveal";
-import Marketplace from "@/components/home/Marketplace";
 import Faq from "@/components/home/Faq";
 import OtherServices from "@/components/services/OtherServices";
-import { APP, FAQ, getPillar } from "@/lib/site";
+import { getPillar } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Business Advisory for UAE SMEs",
@@ -23,16 +21,16 @@ export const metadata: Metadata = {
 };
 
 const BUY = [
-  { t: "Browse curated listings", d: "Every business is reviewed before it goes up. Filter by city, industry and price." },
-  { t: "Ask us about it", d: "Send a message or WhatsApp us about any listing. A person replies within one business day." },
+  { t: "Tell us what you're after", d: "Industry, emirate, budget, and how hands-on you want to be. Everything stays confidential." },
+  { t: "We look for the right fit", d: "We look for businesses that match and talk you through the ones worth a closer look." },
   { t: "Get the full picture", d: "We share the name, the books and the lease, and arrange a visit with the owner." },
   { t: "Check, agree, sign", d: "We help you check the figures and agree terms, all the way to the SPA." },
 ];
 const SELL = [
-  { t: "Answer 7 quick questions", d: "About two minutes, no account needed. Nothing is published when you send it." },
-  { t: "We review and prepare it", d: "We check your business and write the listing with you. Your business name stays private." },
+  { t: "Tell us about your business", d: "A few lines in the form below. Nothing is published, and your business name stays private." },
+  { t: "We value it with you", d: "We go through the numbers together and agree a fair asking price." },
   { t: "We handle the buyers", d: "Every enquiry comes to us first. We qualify buyers and only bring you the serious ones." },
-  { t: "Sell, then pay", d: "Listing is free. 5% of the final price, only when the SPA is signed." },
+  { t: "Sell, then pay", d: "No upfront fee. 5% of the final price, only when the SPA is signed." },
 ];
 
 /**
@@ -42,9 +40,9 @@ const SELL = [
 const AREAS = [
   { icon: Compass, img: "whiteboard", t: "Strategy & growth", d: "Where to focus next year, what to stop, and a plan with numbers you can track." },
   { icon: Landmark, img: "accounts", t: "Finance & cash flow", d: "Pricing, margins, cash flow and funding: know what the business really makes." },
-  { icon: Building2, img: "signing", t: "Setup & structure", d: "Licences, free zone or mainland, partners and shareholdings, set up right." },
+  { icon: Building2, img: "setup-licence", t: "Setup & structure", d: "Licences, free zone or mainland, partners and shareholdings, set up right." },
   { icon: Route, img: "dubai-towers", t: "Expansion", d: "A second branch, a new emirate or the wider GCC: when, where and how much." },
-  { icon: Users, img: "team-meeting", t: "Operations & people", d: "Hiring, roles, processes and where AI can take work off your team." },
+  { icon: Users, img: "advisory-people", t: "Operations & people", d: "Hiring, roles, processes and where AI can take work off your team." },
   { icon: Handshake, img: "handshake", t: "Buying or selling", d: "Valuation, finding the right business or buyer, and the deal through to the SPA." },
 ];
 
@@ -64,8 +62,8 @@ export default function AdvisoryPage() {
         eyebrow="Business Advisory · by SMEmarket"
         title="Advice for the big decisions."
         intro="Strategy, finance, structure, expansion, and buying or selling a business. Practical advice for UAE SMEs from people who have run one."
-        image="/images/advice-cafe.jpg"
-        alt="An owner talking through plans over coffee"
+        image="/images/advisory-hero.jpg"
+        alt="An advisor going through the numbers with a business owner"
         person={p.person}
         tone={p.tone}
         actions={
@@ -132,7 +130,6 @@ export default function AdvisoryPage() {
         </div>
       </section>
 
-      <PhotoBand title="The kinds of businesses that change hands here." tone="bg-paper-2" />
 
       {/* buying or selling: one part of advisory, with its own steps */}
       <section id="deals" className="section-y scroll-mt-16 bg-paper-2">
@@ -142,8 +139,8 @@ export default function AdvisoryPage() {
           <div className="mt-8 md:mt-14">
           <Swipe bp="lg" desktop="lg:grid lg:grid-cols-2 lg:gap-4" itemWidth="88%">
             {[
-              { side: "Buying", steps: BUY, href: APP.listings, cta: "Browse businesses", dark: false, img: "/images/cafe-counter.jpg", alt: "A café counter, the kind of business you could own" },
-              { side: "Selling", steps: SELL, href: APP.sell, cta: "Start your listing", dark: true, img: "/images/handshake.jpg", alt: "Two business owners shaking hands on a deal" },
+              { side: "Buying", steps: BUY, q: "I'd like to buy a business. Here's what I'm looking for: ", cta: "Tell us what you want to buy", dark: false, img: "/images/cafe-counter.jpg", alt: "An Arabic coffee shop, the kind of business you could own" },
+              { side: "Selling", steps: SELL, q: "I'm thinking of selling my business. A little about it: ", cta: "Tell us about your business", dark: true, img: "/images/sell-owner.jpg", alt: "An owner outside the shop he built" },
             ].map((c) => (
               <div key={c.side} className={`group flex h-full flex-col overflow-hidden rounded-[24px] md:rounded-[28px] ${c.dark ? "bg-paper-2 text-ink" : "bg-card ring-1 ring-rule"}`}>
                 <div className="relative aspect-[16/7] overflow-hidden">
@@ -162,9 +159,9 @@ export default function AdvisoryPage() {
                     </li>
                   ))}
                 </Reveal>
-                <a href={c.href} className={`group mt-6 inline-flex h-12 w-fit items-center gap-2 rounded-full px-5 text-[15px] font-medium ${c.dark ? "bg-lime text-black" : "bg-paper-2 text-ink"}`}>
-                  {c.cta} <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
-                </a>
+                <div className="mt-6">
+                  <AskBoard form="advisory" items={[{ q: c.q, topic: "Buying or selling", label: c.cta }]} />
+                </div>
                 </div>
               </div>
             ))}
@@ -172,8 +169,6 @@ export default function AdvisoryPage() {
           </div>
         </div>
       </section>
-
-      <Marketplace head={false} cards={false} />
 
       <FormBlock
         id="ask"
@@ -197,10 +192,10 @@ export default function AdvisoryPage() {
 
       <Faq
         items={[
-          { q: "What kind of advice do you give?", a: "Practical business advice for SMEs: strategy and growth, finance and cash flow, setup and structure, expansion, operations and people, and buying or selling a business." },
-          { q: "Who are the advisors?", a: "Our in-house team: people who have run, grown, bought and sold businesses in the UAE." },
-          { q: "Is the first conversation free?", a: "Yes. Tell us what you're weighing up and an advisor will call you. We agree any paid work with you up front." },
-          ...FAQ.slice(2, 5),
+          { q: "What can I actually ask you about?", a: "Anything big you're weighing up: growing or opening a second branch, cash flow and pricing, setting up or restructuring, hiring, bringing AI into the team, or buying or selling a business." },
+          { q: "Who will I be talking to?", a: "Someone from our team who has run, grown, bought or sold a business in the UAE. Not a junior reading from a script." },
+          { q: "Is the first call really free?", a: "Yes. Tell us what's on your mind and an advisor calls you. If you want more help after that, we agree the scope and the price with you up front." },
+          { q: "My question feels small. Is it still worth a call?", a: "Yes. A lot of good decisions start as a small question. If it's quicker to answer on WhatsApp, we'll just do that." },
         ]}
         title="Advisory, answered."
         tone="bg-paper-2"

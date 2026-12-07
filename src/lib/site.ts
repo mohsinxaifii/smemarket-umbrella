@@ -18,9 +18,6 @@ export const SITE = {
 
 /** Marketplace pages on this site (the API behind them lives in functions/ and server/). */
 export const APP = {
-  listings: "/listings",
-  listing: (id: string) => `/listing?id=${encodeURIComponent(id)}`,
-  sell: "/sell",
   /** team only: not linked anywhere on the public site */
   login: "/login",
   admin: "/admin",
@@ -70,6 +67,8 @@ export type Pillar = {
   short: string;
   /** what the owner is trying to do, in their words */
   job: string;
+  /** the outcome, in a few strong words: leads the service cards */
+  promise: string;
   line: string;
   bullets: string[];
   href: string;
@@ -89,8 +88,9 @@ export const PILLARS: Pillar[] = [
     name: "Marketing & Growth",
     short: "Marketing",
     job: "Bring in more customers",
-    line: "AI-powered ads, search, social, content and sales outreach automation that bring in customers, run from one dashboard.",
-    bullets: ["AI Ad Engine, AI Search & SEO and Autopilot Social", "AI Content Studio, Brand Film Studio and Conversion Websites", "Sales Outreach Automation that books meetings"],
+    promise: "Automate your marketing with AI.",
+    line: "Growth Studio is your own AI marketing platform: ads, Google search, sales outreach, social media and your website, run by AI agents from one dashboard. You approve what goes live.",
+    bullets: ["Paid Ads, Search & SEO and Social Media", "AI Content, Video Production and Websites", "Sales Outreach to win B2B clients"],
     href: "/marketing",
     cta: "Grow my business",
     icon: "trending",
@@ -103,12 +103,13 @@ export const PILLARS: Pillar[] = [
     name: "Advisory",
     short: "Advisory",
     job: "Make the big decisions with experts",
-    line: "Business advice from people who have run SMEs: strategy, finance, growth, structure, and buying or selling a business.",
-    bullets: ["Strategy, finance and growth plans", "Setup, structure and compliance guidance", "Buy or sell a business, with every listing checked"],
+    promise: "Advice from people who have run SMEs.",
+    line: "Strategy, cash flow, setup, expansion, and buying or selling a business. Tell us the decision you're facing; the first call is free.",
+    bullets: ["Strategy, finance and growth plans", "Setup, structure and compliance guidance", "Buying or selling a business, through to the deal"],
     href: "/advisory",
     cta: "Talk to an advisor",
     icon: "handshake",
-    tone: "bg-[#8cf26e]/10",
+    tone: "bg-[#d4ff3f]/10",
     person: { who: "karim", mood: "explaining", body: "Paper", role: "Your advisor" },
   },
   {
@@ -117,12 +118,13 @@ export const PILLARS: Pillar[] = [
     name: "Service Marketplace",
     short: "Marketplace",
     job: "Find a trusted provider",
-    line: "Find trusted providers by category: PRO, accounting, legal, fit-out, finance, IT and more, anywhere in the UAE.",
+    promise: "Find a trusted provider, fast.",
+    line: "PRO, accounting, legal, fit-out, finance, IT and more. Pick a category, see the top 10 across the UAE, best rated first, and contact them directly for free.",
     bullets: ["Browse categories or type what you need", "The top 10 providers, best first", "Contact them directly, free"],
     href: "/marketplace",
     cta: "Find a provider",
     icon: "search",
-    tone: "bg-[#3fe0a5]/10",
+    tone: "bg-[#d4ff3f]/10",
     person: { who: "james", mood: "happy", body: "Device", role: "Your finder" },
   },
   {
@@ -131,33 +133,19 @@ export const PILLARS: Pillar[] = [
     name: "Training & Upskilling",
     short: "Training",
     job: "Learn to run your business with AI agents",
-    line: "Grok Bot Academy: hands-on sessions in Dubai where owners learn to improve their business with AI agents. No tech skills needed.",
+    promise: "Integrate Grok into your business.",
+    line: "Grok Bot Academy: hands-on sessions in Dubai on automating your business and generating more leads with AI agents, led by top industry experts. No tech skills needed.",
     bullets: ["Half-day, in-person sessions in Dubai", "Build AI agents on your own inbox, diary and pipeline", "For owners of 5 to 100-person firms"],
     href: "/training",
     cta: "See the next session",
     icon: "graduation",
-    tone: "bg-[#b9f2c9]/10",
+    tone: "bg-[#d4ff3f]/10",
     person: { who: "faisal", mood: "excited", body: "Explaining", role: "Your host" },
   },
 ];
 
 export const getPillar = (slug: string) => PILLARS.find((p) => p.slug === slug)!;
 
-/** How a deal stays safe (from the current site, word for word in substance). */
-export const TRUST = [
-  { t: "Every listing is reviewed by us", d: "A listing is checked before it goes up. Sending us a form does not publish one." },
-  { t: "Ask us about any listing", d: "No account and no paperwork to browse. Message us about a business and a person replies within one business day." },
-  { t: "One team handles every enquiry", d: "Buyers ask us, not the seller. We answer their questions and only bring serious buyers forward." },
-  { t: "Your business name kept private", d: "Listings show the industry, area and figures. We share the name only with buyers we have spoken to." },
-];
-
-export const FEES = [
-  { k: "Listing", v: "Free", d: "Listing is free. If it doesn't sell, you don't pay anything." },
-  { k: "Success fee", v: "5%", d: "5% of the final sale price, only when your business sells." },
-  { k: "When", v: "At the SPA", d: "Payable on signing the Sale & Purchase Agreement. Once the SPA is signed, our work is done." },
-];
-
-export const INDUSTRIES = ["Food & beverage", "Retail", "Beauty & grooming", "Health & fitness", "Education", "Services", "E-commerce", "Manufacturing", "Logistics", "Technology", "Hospitality", "Other"];
 
 /**
  * The Service Marketplace, as horizontals (the kind of help) and their verticals (the exact job).
@@ -276,20 +264,10 @@ export const DIRECTORY_GROUPS: DirectoryGroup[] = [
 export const DIRECTORY_CATEGORIES = DIRECTORY_GROUPS.map((g) => g.name);
 export const EMIRATES = ["Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Ras Al Khaimah", "Fujairah", "Umm Al Quwain"];
 
-export const FAQ = [
-  { q: "What is SMEmarket?", a: "A one-stop shop for running an SME in the UAE: AI-powered marketing that brings in customers, business advisory, a marketplace of trusted service providers, and Grok Bot Academy for learning to work with AI agents." },
-  { q: "Do I need an account?", a: "No. Browse every listing freely, ask us about any of them, and list your own business with a short form." },
-  { q: "How much does it cost to list my business?", a: "Listing is free. We charge a 5% success fee on the final sale price, payable only when the Sale & Purchase Agreement is signed. If it doesn't sell, you pay nothing." },
-  { q: "Who can see my listing's details?", a: "Everyone sees the industry, area and figures. Your business name and anything else you share stay with our team until we've spoken to a serious buyer." },
-  { q: "Are the figures on listings checked?", a: "We review every listing before it goes up. Price, sales and profit stay claims until a bank statement, VAT return or the books back them up." },
-  { q: "How do I start a marketing service?", a: "Open any service on our Marketing page and sign up on the Growth Studio dashboard. You pick services there and watch results live." },
-  { q: "Is the Service Marketplace a recommendation?", a: "Results marked Suggested by SMEmarket are businesses we know. The rest come from public listings: a starting point, so always check a provider yourself." },
-];
-
 /** Our own sites (this one, the app, Growth Studio) open in the same tab; anything else opens a new one. */
 export const isOwnSite = (href: string) => /^https:\/\/([a-z0-9-]+\.)?smemarket\.ae(\/|$)/.test(href);
 export const linkProps = (href: string) =>
   href.startsWith("http") && !isOwnSite(href) ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
 /** Pages this site renders. Any other path on the same domain belongs to the app, so it gets a normal page load. */
-export const SITE_ROUTES = ["/", "/marketing", ...MARKETING_SLUGS.map((s) => `/marketing/${s}`), "/advisory", "/marketplace", "/training", "/about", "/contact", "/privacy", "/listings", "/listing", "/sell", "/login", "/admin"];
+export const SITE_ROUTES = ["/", "/marketing", ...MARKETING_SLUGS.map((s) => `/marketing/${s}`), "/advisory", "/marketplace", "/training", "/about", "/contact", "/privacy", "/login", "/admin"];

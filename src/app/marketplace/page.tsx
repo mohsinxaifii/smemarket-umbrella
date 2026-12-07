@@ -38,7 +38,7 @@ export default function MarketplacePage() {
           </div>
           <div className="relative hidden animate-[pageIn_1s_cubic-bezier(.16,1,.3,1)_.2s_both] lg:block">
             <div className="relative aspect-[4/4.4] overflow-hidden rounded-[32px]">
-              <Image quality={90} src="/images/desk-docs.jpg" alt="A business owner going through paperwork at her desk" fill priority sizes="40vw" className="object-cover object-[40%_center]" />
+              <Image quality={90} src="/images/desk-docs.jpg" alt="A business owner with her paperwork in the office" fill priority sizes="40vw" className="object-cover object-[40%_center]" />
             </div>
             <div className="absolute bottom-6 left-6">
               <span className="relative block size-[84px]"><Dock slug="page" pri={2} className="absolute inset-0 !aspect-auto" /></span>
@@ -66,7 +66,7 @@ export default function MarketplacePage() {
         <div className="container-x grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div className="relative">
             <div className="relative aspect-[16/10] overflow-hidden rounded-[24px] md:aspect-[4/3.4] md:rounded-[32px]">
-              <Image src="/images/dubai-shop-owner.jpg" alt="A shop owner in Dubai" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
+              <Image src="/images/market-spice.jpg" alt="A trader at his spice and herb shop" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
             </div>
             <p className="absolute -bottom-5 right-5 flex max-w-[280px] items-center gap-2.5 rounded-2xl bg-ink px-4 py-3 text-[15px] font-medium leading-snug text-black shadow-xl">
               <span className="grid size-8 shrink-0 place-items-center rounded-full bg-lime text-black">
@@ -127,10 +127,10 @@ export default function MarketplacePage() {
         tone="bg-paper-2"
         title="The Service Marketplace, answered."
         items={[
-          { q: "Is it free to use?", a: "Yes. Searching and contacting providers is free. You deal with them directly." },
-          { q: "Where do the results come from?", a: "Results marked Suggested by SMEmarket are businesses on our own list. The rest come from public business listings and maps: a starting point, not a recommendation. Always check a provider yourself before you hire them." },
-          { q: "I can't find what I need.", a: "Try fewer words, or a different area. Still nothing? Message us on WhatsApp with what you need and where, and we'll find someone." },
-          { q: "How do I list my company?", a: "Use the form above. We're building our own list of partners and will contact you when it opens." },
+          { q: "Do I pay anything to use it?", a: "No. Searching is free and so is contacting a provider. You speak to them directly and agree the work between you." },
+          { q: "Are these providers vetted?", a: "The ones marked Suggested by SMEmarket are businesses we know. The rest come from public listings and maps, ranked by rating and number of reviews. Treat those as a shortlist and check them yourself before you hire." },
+          { q: "I searched and found nothing useful. Now what?", a: "Try fewer words or a nearby area. Still stuck? Send us a WhatsApp with what you need and where, and we'll find someone for you." },
+          { q: "I'm a provider. How do I get listed?", a: "Fill in the form above. We're building our own partner list and will get in touch when it opens." },
         ]}
       />
 

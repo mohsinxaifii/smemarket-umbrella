@@ -206,10 +206,11 @@ export default function Floaters({ only }: { only?: Slug } = {}) {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-40 overflow-hidden">
       {list.map((slug, i) => (
-        <div key={slug} ref={(el) => void (refs.current[i] = el)} className="absolute left-0 top-0" style={{ width: BASE, height: BASE, opacity: 0 }}>
-          <span className="absolute inset-[-30%] rounded-full opacity-20" style={{ background: `radial-gradient(closest-side, ${HUE[slug]}, transparent)` }} />
+        <div key={slug} ref={(el) => void (refs.current[i] = el)} data-tile={slug} className="group/tile absolute left-0 top-0" style={{ width: BASE, height: BASE, opacity: 0 }}>
+          {/* the halo brightens and the tile lifts when the hero's word row points at this service (data-on) */}
+          <span className="absolute inset-[-30%] rounded-full opacity-20 transition-opacity duration-700 group-data-[on]/tile:opacity-60" style={{ background: `radial-gradient(closest-side, ${HUE[slug]}, transparent)` }} />
           {/* dark backing travels with the tile, so it reads over bright photos */}
-          <div className="relative h-full w-full rounded-[30%] bg-black/70">
+          <div className="relative h-full w-full rounded-[30%] bg-black/70 transition-transform duration-700 ease-out-expo group-data-[on]/tile:scale-110">
             {/* no backdrop blur on the moving tiles: re-blurring what's behind them every frame is the costliest
                 thing on a phone, and their dark backing already does the job */}
             <ServiceTile slug={slug} glass={false} />
@@ -249,6 +250,7 @@ const LAYOUTS: Record<string, [string, string][]> = {
     ["right-[10%] bottom-[7%] md:right-[18%] md:bottom-[22%]", "w-12 md:w-28"],
   ],
 };
+/** Loose group of four spots (one per service). */
 export function Cluster({ layout }: { layout: keyof typeof LAYOUTS }) {
   return (
     <div aria-hidden data-cluster className="pointer-events-none absolute inset-0">

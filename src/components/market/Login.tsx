@@ -42,17 +42,17 @@ export default function Login() {
       <div className="container-x grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
         <div className="hidden lg:block">
           <h1 className="display text-[clamp(2.6rem,min(5vw,9vh),4.6rem)]">The team desk.</h1>
-          <p className="mt-4 max-w-md text-[19px] text-ink-2">For the SMEmarket team: review new listings, publish them, and answer every enquiry.</p>
+          <p className="mt-4 max-w-md text-[19px] text-ink-2">For the SMEmarket team: answer every enquiry and manage providers.</p>
           <div className="relative mt-10 max-w-[520px]">
             <div className="relative aspect-[16/10] overflow-hidden rounded-[28px]">
-              <Image src="/images/cafe-counter.jpg" alt="A busy café counter" fill sizes="520px" className="object-cover" />
+              <Image src="/images/login-cafe.jpg" alt="A café owner behind his counter" fill sizes="520px" className="object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent" />
             </div>
             <div className="absolute -bottom-8 -right-4 flex items-end">
-              <span className="overflow-hidden rounded-full bg-[#8cf26e]/10 ring-4 ring-paper">
+              <span className="overflow-hidden rounded-full bg-[#d4ff3f]/10 ring-4 ring-paper">
                 <Character who="zara" mood="excited" body="Paper" size={96} />
               </span>
-              <span className="-ml-4 overflow-hidden rounded-full bg-[#b9f2c9]/10 ring-4 ring-paper">
+              <span className="-ml-4 overflow-hidden rounded-full bg-[#d4ff3f]/10 ring-4 ring-paper">
                 <Character who="rashid" mood="happy" body="Device" size={112} />
               </span>
             </div>

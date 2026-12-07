@@ -9,11 +9,13 @@ import { Dock } from "./Floaters";
 import { HUE } from "@/lib/hues";
 import Visual from "./Visual";
 
-const PHOTO: Record<string, string> = {
-  marketing: "cafe-owners",
-  advisory: "handshake",
-  directory: "desk-docs",
-  training: "team-meeting",
+// each photo shows the service's own customer, framed so faces sit in the top part of the pane;
+// the little UI is pinned to the bottom edge, so it never covers them
+const PHOTO: Record<string, { img: string; pos: string }> = {
+  marketing: { img: "owner-dashboard", pos: "55% 40%" },
+  advisory: { img: "advisor-review", pos: "52% 25%" },
+  directory: { img: "accountant", pos: "50% 20%" },
+  training: { img: "training-session", pos: "32% 40%" },
 };
 
 /**
@@ -115,17 +117,18 @@ export default function Services() {
                         <Dock slug={p.slug} pri={2} className="w-16 md:w-24" />
                       </div>
                       <h3 className="mt-auto pt-6 text-[clamp(2.2rem,4.6vw,4.6rem)] font-medium leading-[0.98] tracking-[-0.055em]">{p.name}</h3>
-                      <p className="mt-4 max-w-[34ch] text-[16px] leading-relaxed text-white/60 md:text-[18px]">{p.line}</p>
+                      <p className="mt-5 max-w-[24ch] text-[clamp(1.15rem,1.6vw,1.5rem)] font-medium leading-snug tracking-[-0.02em]" style={{ color: HUE[p.slug] }}>{p.promise}</p>
+                      <p className="mt-3 max-w-[40ch] text-[15px] leading-relaxed text-white/60 md:text-[16px]">{p.line}</p>
                       <span className="mt-6 inline-flex w-fit items-center gap-2 rounded-full px-5 py-3 text-[15px] font-medium text-black md:mt-8" style={{ background: HUE[p.slug] }}>
                         {p.cta} <ArrowRight className="size-4" />
                       </span>
                     </div>
                     {/* phones: a taller photo, with the little UI tucked small into its corner so the photo still shows */}
                     <div className="relative aspect-[4/3.6] overflow-hidden md:aspect-auto md:min-h-0">
-                      <Image src={`/images/${PHOTO[p.slug]}.jpg`} alt="" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover object-top grayscale" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
-                      <div className="absolute inset-0 grid place-items-center p-6 max-md:place-items-end max-md:p-4">
-                        <div className="max-md:w-[125%] max-md:origin-bottom-right max-md:scale-[0.62]">
+                      <Image src={`/images/${PHOTO[p.slug].img}.jpg`} alt="" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover grayscale" style={{ objectPosition: PHOTO[p.slug].pos }} />
+                      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
+                      <div className="absolute inset-x-0 bottom-0 flex justify-start p-6 md:p-8 max-md:justify-end max-md:p-4">
+                        <div className="max-md:origin-bottom-right max-md:scale-[0.72]">
                           <Visual slug={p.slug} />
                         </div>
                       </div>

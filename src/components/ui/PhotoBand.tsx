@@ -1,14 +1,14 @@
 import Image from "next/image";
 
 const ITEMS: [string, string][] = [
-  ["cafe-owners", "Cafés"],
-  ["barber-cut", "Barbershops"],
-  ["shop-counter", "Shops"],
-  ["salon", "Salons"],
-  ["gym", "Gyms"],
-  ["restaurant-plate", "Restaurants"],
-  ["tailoring-studio", "Studios"],
-  ["warehouse", "Trading & logistics"],
+  ["band-barista", "Cafés"],
+  ["band-barber", "Barbershops"],
+  ["band-shop", "Shops"],
+  ["band-salon", "Salons"],
+  ["band-gym", "Gyms"],
+  ["band-food", "Restaurants"],
+  ["band-tailor", "Tailors"],
+  ["band-trading", "Trading & logistics"],
 ];
 
 /** A slow, endless row of the kinds of businesses that change hands here. Pauses under the pointer. */

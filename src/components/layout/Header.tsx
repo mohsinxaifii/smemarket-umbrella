@@ -2,20 +2,26 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import clsx from "clsx";
-import { ArrowUpRight, Phone, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Phone, X } from "lucide-react";
 import Logo from "./Logo";
 import SmartLink from "@/components/ui/SmartLink";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { Avatar } from "@/components/ui/Character";
-import { APP, PILLARS, SITE, waLink } from "@/lib/site";
+import { PILLARS, SITE, waLink } from "@/lib/site";
+import { MARKETING } from "@/lib/offers";
 import { getLenis } from "./SmoothScroll";
 
 /** About first, then the five services with Marketing & Growth leading, in the same order as everywhere else. */
-const NAV = [
+type Sub = { href: string; label: string; hint: string };
+const NAV: { href: string; label: string; menu?: { items: Sub[]; all: string; wide?: boolean } }[] = [
   { href: "/about", label: "About" },
-  { href: "/marketing", label: "Marketing & Growth" },
+  {
+    href: "/marketing",
+    label: "Marketing & Growth",
+    menu: { items: MARKETING.map((o) => ({ href: `/marketing/${o.slug}`, label: o.name, hint: o.plain })), all: "All marketing services", wide: true },
+  },
   { href: "/advisory", label: "Advisory" },
-  { href: "/marketplace", label: "Marketplace" },
+  { href: "/marketplace", label: "Service Marketplace" },
   { href: "/training", label: "Training" },
 ];
 
@@ -67,18 +73,44 @@ export default function Header() {
 
           <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
             {NAV.map((n) => (
-              <SmartLink
-                key={n.label}
-                href={n.href}
-                className={clsx(
-                  "group relative whitespace-nowrap px-3 py-2 text-[15px] font-medium transition-colors xl:px-3.5",
-                  light ? "text-ink/85 hover:text-ink" : here(n.href) ? "text-ink" : "text-ink-2 hover:text-ink",
+              <div key={n.label} className="group/dd relative">
+                <SmartLink
+                  href={n.href}
+                  aria-haspopup={n.menu ? "true" : undefined}
+                  className={clsx(
+                    "group relative flex items-center gap-1 whitespace-nowrap px-3 py-2 text-[15px] font-medium transition-colors xl:px-3.5",
+                    light ? "text-ink/85 hover:text-ink" : here(n.href) || (n.menu && pathname.startsWith(n.href)) ? "text-ink" : "text-ink-2 hover:text-ink",
+                  )}
+                >
+                  {n.label}
+                  {n.menu && <ChevronDown className="size-3.5 opacity-50 transition-transform duration-300 group-hover/dd:rotate-180 group-focus-within/dd:rotate-180" />}
+                  {/* underline grows from the left */}
+                  <span className={clsx("absolute inset-x-3 bottom-1 xl:inset-x-3.5 h-[2px] origin-left rounded-full transition-transform duration-500 ease-out-expo", "bg-ink", here(n.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100")} />
+                </SmartLink>
+                {n.menu && (
+                  /* opens on hover or keyboard focus; the padding bridges the gap so it doesn't close on the way down */
+                  <div className="invisible absolute left-1/2 top-full -translate-x-1/2 pt-3 opacity-0 transition-[opacity,visibility,translate] duration-300 ease-out-expo group-focus-within/dd:visible group-focus-within/dd:opacity-100 group-hover/dd:visible group-hover/dd:opacity-100">
+                    <div className={clsx("rounded-[22px] border border-white/10 bg-[#0c0c0c]/95 p-2 shadow-[0_30px_80px_-20px_rgba(0,0,0,.9)] backdrop-blur-xl", n.menu.wide ? "w-[680px]" : "w-[340px]")}>
+                      <ul className={clsx("grid gap-0.5", n.menu.wide && "grid-cols-2")}>
+                        {n.menu.items.map((m) => (
+                          <li key={m.href + m.label}>
+                            <SmartLink href={m.href} className="group/i flex items-start justify-between gap-3 rounded-[14px] px-3.5 py-3 transition-colors hover:bg-white/[0.06]">
+                              <span className="min-w-0">
+                                <span className="block text-[15px] font-medium text-ink transition-colors group-hover/i:text-lime">{m.label}</span>
+                                <span className="mt-0.5 block truncate text-[13px] text-muted">{m.hint}</span>
+                              </span>
+                              <ArrowUpRight className="mt-0.5 size-4 shrink-0 text-white/25 transition group-hover/i:rotate-45 group-hover/i:text-lime" />
+                            </SmartLink>
+                          </li>
+                        ))}
+                      </ul>
+                      <SmartLink href={n.href} className="mt-1 flex items-center justify-between rounded-[14px] border-t border-white/10 px-3.5 pb-2 pt-3 text-[14px] font-medium text-ink-2 transition-colors hover:text-lime">
+                        {n.menu.all} <ArrowUpRight className="size-4" />
+                      </SmartLink>
+                    </div>
+                  </div>
                 )}
-              >
-                {n.label}
-                {/* underline grows from the left */}
-                <span className={clsx("absolute inset-x-3 bottom-1 xl:inset-x-3.5 h-[2px] origin-left rounded-full transition-transform duration-500 ease-out-expo", "bg-ink", here(n.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100")} />
-              </SmartLink>
+              </div>
             ))}
           </nav>
 
@@ -135,10 +167,16 @@ export default function Header() {
               </SmartLink>
             ))}
           </div>
+          <p className="label mt-6">Marketing services</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {MARKETING.map((o) => (
+              <SmartLink key={o.slug} href={`/marketing/${o.slug}`} onClick={() => setOpen(false)} className="rounded-full border border-white/12 px-3.5 py-2 text-[14px] font-medium">
+                {o.name}
+              </SmartLink>
+            ))}
+          </div>
           <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-1">
             {[
-              { href: APP.listings, label: "Businesses for sale" },
-              { href: APP.sell, label: "Sell your business" },
               { href: "/about", label: "About" },
               { href: "/contact", label: "Contact" },
             ].map((n) => (

@@ -57,11 +57,11 @@ export default function TrainingPage() {
         tone="bg-paper-2"
         title="Grok Bot Academy, answered."
         items={[
-          { q: "Do I need tech skills?", a: "No. It's built for owners, not engineers, and you work on your own inbox, diary and pipeline with an instructor." },
-          { q: "What will I learn?", a: "How to use AI agents to improve your business: you set up Grok Bot on your own inbox, diary and pipeline, so it keeps working after the day." },
+          { q: "I'm not technical at all. Will I keep up?", a: "Yes. It's built for owners, not engineers. You work on your own laptop with an instructor next to you, one step at a time." },
+          { q: "What will I walk out with?", a: "Grok set up on your own business: helping with your inbox, your diary and finding leads, plus the know-how to keep adding to it after the day." },
           { q: "What should I bring?", a: `${E.sessions[0].bring}.` },
-          { q: "Can I bring my ops manager?", a: "Yes. Each person needs their own seat." },
-          { q: "Can you train my team privately?", a: "Yes. Pick Training for my team in the form above and we'll plan it with you." },
+          { q: "Can I bring someone from my team?", a: "Yes, and it helps. Each person needs their own seat." },
+          { q: "Can you train my whole team privately?", a: "Yes. Pick Training for my team in the form above and we'll plan it around your business." },
         ]}
       />
 

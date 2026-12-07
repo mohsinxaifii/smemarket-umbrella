@@ -14,16 +14,16 @@ import { Avatar, type Body, type Cast, type Mood } from "@/components/ui/Charact
  *    SMEmarket pop up in a row beneath it, then the sheet lifts off the page, its bottom edge bowing
  *    into a soft curve as it goes. About 2.4s.
  *  - Any other page on a fresh visit: the sheet simply lifts.
- *  - Between pages: no sheet. The page fades up and out, a lime progress bar runs along the top, the next page settles in.
+ *  - Between pages: no sheet and no loading bar. The page fades up and out, the next page settles in.
  */
 
 type P = { who: Cast; mood: Mood; body: Body; tone: string; does: string };
 const PEOPLE: P[] = [
-  { who: "lina", mood: "excited", body: "Paper", tone: "bg-[#8cf26e]/10", does: "Buy" },
-  { who: "rashid", mood: "happy", body: "Coffee", tone: "bg-[#b9f2c9]/10", does: "Sell" },
+  { who: "lina", mood: "excited", body: "Paper", tone: "bg-[#d4ff3f]/10", does: "Buy" },
+  { who: "rashid", mood: "happy", body: "Coffee", tone: "bg-[#d4ff3f]/10", does: "Sell" },
   { who: "zara", mood: "excited", body: "PointingUp", tone: "bg-[#d4ff3f]/10", does: "Grow" },
-  { who: "priya", mood: "calm", body: "Explaining", tone: "bg-[#3fe0a5]/10", does: "Advice" },
-  { who: "james", mood: "happy", body: "Device", tone: "bg-[#3fe0a5]/10", does: "Providers" },
+  { who: "priya", mood: "calm", body: "Explaining", tone: "bg-[#d4ff3f]/10", does: "Advice" },
+  { who: "james", mood: "happy", body: "Device", tone: "bg-[#d4ff3f]/10", does: "Providers" },
 ];
 /** The intro loader is switched off for now; set to true to bring it back. */
 const SHOW_INTRO = false;
@@ -57,7 +57,6 @@ export default function Curtain() {
     arrived.current = null;
     requestAnimationFrame(() => requestAnimationFrame(done));
   }, [pathname]);
-  const progress = useRef<{ start: () => void; done: () => void } | null>(null);
 
   /* first load */
   useLayoutEffect(() => {
@@ -107,7 +106,7 @@ export default function Curtain() {
     };
   }, []);
 
-  /* page changes: the page fades up and out, a thin progress bar runs while the next one loads, the new page settles in */
+  /* page changes: the page fades up and out, the new page settles in (no loading bar: it looked like a template) */
   useEffect(() => {
     const html = document.documentElement;
     let fallback = 0;
@@ -117,13 +116,11 @@ export default function Curtain() {
       window.dispatchEvent(new Event("smem:navigate"));
       const path = stripBase(url.pathname);
       router.prefetch(path);
-      progress.current?.start();
       const reduced = prefersReducedMotion();
       if (!reduced) html.dataset.nav = "leaving";
       arrived.current = () => {
         arrived.current = null;
         delete html.dataset.nav;
-        progress.current?.done();
         glide(url.hash.slice(1), true);
         busy.current = false;
         clearTimeout(fallback);
@@ -166,7 +163,6 @@ export default function Curtain() {
 
   return (
     <>
-    <NavProgress api={progress} />
     {SHOW_INTRO && <div ref={root} aria-hidden className="intro-failsafe pointer-events-none fixed inset-0 z-[90] overflow-hidden">
       <div data-sheet className="absolute inset-0 bg-paper-2 text-ink">
         {/* home welcome */}
@@ -206,28 +202,4 @@ export default function Curtain() {
     </div>}
     </>
   );
-}
-
-/** A thin lime bar along the top while the next page loads. */
-function NavProgress({ api }: { api: React.MutableRefObject<{ start: () => void; done: () => void } | null> }) {
-  const bar = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    let tw: gsap.core.Tween | null = null;
-    api.current = {
-      start() {
-        tw?.kill();
-        gsap.set(bar.current, { scaleX: 0, opacity: 1 });
-        tw = gsap.to(bar.current, { scaleX: 0.85, duration: 4, ease: "power3.out" });
-      },
-      done() {
-        tw?.kill();
-        tw = gsap.to(bar.current, { scaleX: 1, duration: 0.25, ease: "power2.out", onComplete: () => void gsap.to(bar.current, { opacity: 0, duration: 0.3 }) });
-      },
-    };
-    return () => {
-      tw?.kill();
-      api.current = null;
-    };
-  }, [api]);
-  return <div ref={bar} aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-[95] h-[3px] origin-left bg-lime opacity-0" style={{ transform: "scaleX(0)" }} />;
 }

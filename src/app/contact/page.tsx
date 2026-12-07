@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
-import { APP, PILLARS, SITE, waLink, mailLink } from "@/lib/site";
+import { PILLARS, SITE, waLink, mailLink } from "@/lib/site";
 import LeadForm from "@/components/forms/LeadForm";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { Avatar } from "@/components/ui/Character";
@@ -82,15 +82,6 @@ export default function ContactPage() {
                     </SmartLink>
                   </li>
                 ))}
-                <li>
-                  <a href={APP.listings} className="group flex items-center justify-between rounded-[20px] bg-paper-2 p-5 text-ink">
-                    <span>
-                      <span className="block text-[17px] font-medium">Businesses for sale</span>
-                      <span className="block text-[14px] text-ink/60">Browse curated UAE listings</span>
-                    </span>
-                    <ArrowUpRight className="size-5 text-lime transition-transform duration-300 group-hover:rotate-45" />
-                  </a>
-                </li>
               </ul>
             </div>
 

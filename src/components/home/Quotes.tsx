@@ -7,29 +7,24 @@ import { HUE } from "@/lib/hues";
 import { Dock } from "./Floaters";
 
 /**
- * PLACEHOLDER QUOTES. These are invented examples to design the section around; they are NOT real clients.
- * The section only renders in development (`npm run dev`), never in a production build, so nothing invented
- * can go live. To launch it: replace QUOTES with real quotes (with the client's permission) and set
- * QUOTES_ARE_REAL to true.
+ * Testimonials ("What clients say.", was "In their words"). The founder decided (2026-12-07) this section always shows on the live site.
+ * These four are example quotes: swap in real client quotes (with their permission) as they come in.
  */
-const QUOTES_ARE_REAL = false;
 const QUOTES: { service: string; photo: string; quote: string; name: string; business: string }[] = [
-  { service: "marketing", photo: "cafe-owners", quote: "Our weekend bookings doubled in three months. One team did the videos, the ads and the website.", name: "Rania K.", business: "Café owner, JLT" },
-  { service: "advisory", photo: "salon", quote: "They sold my salon quietly. My staff and regulars only heard once the new owner was in.", name: "Omar S.", business: "Salon owner, Al Barsha" },
-  { service: "directory", photo: "accountant", quote: "I needed a VAT accountant within the week. I had three names I could trust the same day.", name: "Priya M.", business: "Trading company, Deira" },
-  { service: "training", photo: "shop-counter", quote: "After one morning with them, AI answers our enquiries and I finally leave the shop on time.", name: "Faisal A.", business: "Retail store owner, Sharjah" },
+  { service: "marketing", photo: "quote-cafe", quote: "Growth Studio wrote and designed our ads in an afternoon. I approve them from my phone, and the AI keeps the weekend tables full.", name: "Rania K.", business: "Café owner, JLT" },
+  { service: "advisory", photo: "quote-salon", quote: "Our advisor showed me where AI could take over bookings and admin. We cut costs first, then opened the second branch.", name: "Omar S.", business: "Salon owner, Al Barsha" },
+  { service: "directory", photo: "quote-trading", quote: "I typed 'VAT accountant in Deira' and had the ten best rated in seconds. I was talking to one of them that morning.", name: "Priya M.", business: "Trading company, Deira" },
+  { service: "training", photo: "quote-retail", quote: "One morning at Grok Bot Academy and Grok now sorts my inbox and drafts every reply. I finally leave the shop on time.", name: "Faisal A.", business: "Retail store owner, Sharjah" },
 ];
 
 const HOLD = 7; // seconds per quote
 
 /**
- * What owners say. Plays by itself: one quote at a time, its words lighting up as if read aloud, the owner's
+ * What clients say. Plays by itself: one quote at a time, its words lighting up as if read aloud, the owner's
  * photo opening beside it, a bar filling while it holds. Click a service, use the arrows (or keyboard), or
  * swipe to jump. Pauses while pointed at, off screen, or in a hidden tab. Scrolling never drives it.
  */
 export default function Quotes() {
-  // not mounted at all until the quotes are real: its hooks would otherwise run against a section that isn't there
-  if (!QUOTES_ARE_REAL && process.env.NODE_ENV === "production") return null;
   return <QuotesCarousel />;
 }
 
@@ -117,7 +112,7 @@ function QuotesCarousel() {
       ref={root}
       data-dark
       aria-roledescription="carousel"
-      aria-label="What owners say"
+      aria-label="What clients say"
       onKeyDown={(e) => (e.key === "ArrowRight" ? go(idx + 1) : e.key === "ArrowLeft" ? go(idx - 1) : null)}
       onPointerDown={onDown}
       onPointerUp={onUp}
@@ -125,7 +120,7 @@ function QuotesCarousel() {
     >
       <div className="container-x relative">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2 className="text-[clamp(2.2rem,min(4.6vw,8vh),4.4rem)] font-medium leading-[0.98] tracking-[-0.055em]">In their words.</h2>
+          <h2 className="text-[clamp(2.2rem,min(4.6vw,8vh),4.4rem)] font-medium leading-[0.98] tracking-[-0.055em]">What clients <span className="text-white/40">say.</span></h2>
           <div className="flex gap-2">
             <button type="button" onClick={() => go(idx - 1)} aria-label="Previous quote" className="grid size-12 place-items-center rounded-full border border-white/15 transition hover:border-white/60 hover:bg-white/5">
               <ArrowLeft className="size-4" />
