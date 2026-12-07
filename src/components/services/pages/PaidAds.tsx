@@ -42,7 +42,7 @@ export default function PaidAds({ o }: { o: Offer }) {
               <Creative img="ad-hero-story" alt="Story ad: Your 7am table is ready" tall />
             </div>
             <Phone className="absolute left-1/2 top-0 -translate-x-1/2">
-              <div className="pt-9">
+              <div className="pb-3">
                 <div className="flex items-center gap-2 px-3 pb-2 text-[12px]">
                   <span className="grid size-7 place-items-center rounded-full bg-[#e0663a] text-[10px] font-bold text-white">BC</span>
                   <span className="leading-tight">

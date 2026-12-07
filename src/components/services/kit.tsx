@@ -132,13 +132,38 @@ export function More({ o }: { o: Offer }) {
   );
 }
 
-/** A phone, for showing what customers see. */
+/**
+ * A phone, for showing what customers see. Every part is sized from the phone's own width (container units),
+ * so the corners, bezel, Dynamic Island and status bar stay in proportion at any size.
+ */
 export function Phone({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={`relative w-[270px] rounded-[42px] bg-[#1b1b1b] p-2.5 shadow-[0_40px_100px_-30px_rgba(0,0,0,.95)] ring-1 ring-white/15 ${className}`}>
-      <div className="relative overflow-hidden rounded-[34px] bg-white text-black">
-        <span className="absolute left-1/2 top-2 z-10 h-5 w-20 -translate-x-1/2 rounded-full bg-black" />
-        {children}
+    <div className={`@container ${/(^|\s)(\w+:)?w-\[/.test(className) ? "" : "w-[270px]"} ${className}`}>
+      <div className="relative rounded-[16cqw] bg-[#1a1a1a] p-[2.6cqw] shadow-[0_40px_100px_-30px_rgba(0,0,0,.95)] ring-1 ring-white/20">
+        {/* side buttons */}
+        <span className="absolute -left-[0.9cqw] top-[19%] h-[5%] w-[1cqw] rounded-l-sm bg-[#2c2c2c]" />
+        <span className="absolute -left-[0.9cqw] top-[27%] h-[9%] w-[1cqw] rounded-l-sm bg-[#2c2c2c]" />
+        <span className="absolute -right-[0.9cqw] top-[24%] h-[12%] w-[1cqw] rounded-r-sm bg-[#2c2c2c]" />
+        <div className="relative overflow-hidden rounded-[13.4cqw] bg-white text-black">
+          {/* status bar with the Dynamic Island */}
+          <div className="relative flex h-[12.5cqw] items-center justify-between px-[7.5cqw] pt-[1cqw] text-[4.4cqw] font-semibold">
+            <span>9:41</span>
+            <span className="absolute left-1/2 top-[2.4cqw] h-[8.6cqw] w-[30cqw] -translate-x-1/2 rounded-full bg-black" />
+            <span className="flex items-center gap-[1.2cqw]">
+              <span className="flex items-end gap-[0.5cqw]">
+                {[35, 55, 75, 100].map((h) => (
+                  <span key={h} className="w-[0.9cqw] rounded-[0.3cqw] bg-black" style={{ height: `${h * 0.032}cqw` }} />
+                ))}
+              </span>
+              <span className="relative h-[3.6cqw] w-[6.8cqw] rounded-[1cqw] border-[0.4cqw] border-black/40 p-[0.4cqw]">
+                <span className="block h-full w-[80%] rounded-[0.5cqw] bg-black" />
+              </span>
+            </span>
+          </div>
+          {children}
+          {/* home indicator */}
+          <span className="pointer-events-none absolute bottom-[1.8cqw] left-1/2 z-20 h-[1.3cqw] w-[34cqw] -translate-x-1/2 rounded-full bg-black/80" />
+        </div>
       </div>
     </div>
   );

@@ -70,11 +70,11 @@ function Gauge({ v, label, good }: { v: number; label: string; good?: boolean })
 }
 
 /** A full-page design, gliding slowly from top to bottom inside a fixed frame. */
-function Scroll({ img, alt, ratio, end, dur = 16, sizes }: { img: string; alt: string; ratio: string; end: string; dur?: number; sizes: string }) {
+function Scroll({ img, alt, ratio, end, dur = 16, sizes, w = 1024, h = 1824 }: { img: string; alt: string; ratio: string; end: string; dur?: number; sizes: string; w?: number; h?: number }) {
   return (
     <div className={`relative overflow-hidden bg-white ${ratio}`}>
       <div className="site-scroll absolute inset-x-0 top-0" style={{ animation: `siteScroll ${dur}s ease-in-out infinite alternate`, ["--end" as string]: end }}>
-        <Image src={`/images/ai-${img}.jpg`} alt={alt} width={1024} height={1824} quality={90} sizes={sizes} className="h-auto w-full" />
+        <Image src={`/images/ai-${img}.jpg`} alt={alt} width={w} height={h} quality={90} sizes={sizes} className="h-auto w-full" />
       </div>
     </div>
   );
@@ -106,8 +106,8 @@ export default function Websites({ o }: { o: Offer }) {
               <Scroll img="web-clinic" alt="A clinic homepage designed by our team" ratio="aspect-[16/10]" end="-64.8%" sizes="(min-width:1024px) 600px, 92vw" />
             </Browser>
             <div className="absolute -bottom-4 right-0">
-              <Phone className="!w-[118px] !rounded-[26px] !p-1.5 sm:!w-[150px] sm:!rounded-[30px]">
-                <Scroll img="web-clinic-mobile" alt="The same clinic site on a phone" ratio="aspect-[9/17]" dur={12} end="-12.5%" sizes="150px" />
+              <Phone className="w-[124px] sm:w-[156px]">
+                <Scroll img="web-clinic-mobile" alt="The same clinic site on a phone" ratio="aspect-[9/18.2]" dur={12} end="-6.5%" sizes="160px" w={592} h={1280} />
               </Phone>
             </div>
             <div className="absolute -left-4 bottom-2 z-10 hidden rounded-[16px] bg-white p-3 text-black shadow-2xl sm:block">

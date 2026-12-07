@@ -25,7 +25,7 @@ export default function SocialMedia({ o }: { o: Offer }) {
         art={
           <div className="relative mx-auto flex max-w-[520px] justify-center pb-6">
             <Phone>
-              <div className="px-3 pb-4 pt-9">
+              <div className="px-3 pb-6 pt-1">
                 <div className="flex items-center gap-3">
                   <span className="grid size-14 shrink-0 place-items-center rounded-full bg-[conic-gradient(#d4ff3f,#c66b3d,#d4ff3f)] p-[2px]">
                     <span className="grid size-full place-items-center rounded-full bg-[#3b2a20] text-[13px] font-bold text-[#e9d8c4]">CB</span>
