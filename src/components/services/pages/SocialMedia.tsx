@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Check, Play } from "lucide-react";
+import { Check, Clapperboard, Grid3x3, Home, Play, Search, SquarePlay, SquarePlus, UserSquare } from "lucide-react";
 import KpiChart from "@/components/services/KpiChart";
 import { Hero, Head, Section, Included, Phone } from "@/components/services/kit";
 import type { Offer } from "@/lib/offers";
@@ -25,7 +25,7 @@ export default function SocialMedia({ o }: { o: Offer }) {
         art={
           <div className="relative mx-auto flex max-w-[520px] justify-center pb-6">
             <Phone>
-              <div className="px-3 pb-6 pt-1">
+              <div className="px-3 pt-1">
                 <div className="flex items-center gap-3">
                   <span className="grid size-14 shrink-0 place-items-center rounded-full bg-[conic-gradient(#d4ff3f,#c66b3d,#d4ff3f)] p-[2px]">
                     <span className="grid size-full place-items-center rounded-full bg-[#3b2a20] text-[13px] font-bold text-[#e9d8c4]">CB</span>
@@ -41,7 +41,28 @@ export default function SocialMedia({ o }: { o: Offer }) {
                 </div>
                 <p className="mt-2 text-[11px] font-semibold">Crumb Bakery · JLT</p>
                 <p className="text-[10.5px] leading-snug text-black/60">Baked fresh from 7am · Order on WhatsApp</p>
-                <div className="mt-3 grid grid-cols-3 gap-0.5">
+                <div className="mt-2.5 grid grid-cols-2 gap-1.5 text-center text-[11px] font-semibold">
+                  <span className="rounded-lg bg-[#0095f6] py-1.5 text-white">Follow</span>
+                  <span className="rounded-lg bg-black/[0.06] py-1.5">Message</span>
+                </div>
+                <div className="mt-3 flex gap-3.5">
+                  {["Menu", "Eid", "Brunch", "Team"].map((h, i) => (
+                    <span key={h} className="flex flex-col items-center gap-1 text-[9.5px]">
+                      <span className="grid size-11 place-items-center rounded-full p-[2px] ring-1 ring-black/15">
+                        <span className={`size-full rounded-full ${["bg-[#e9d8c4]", "bg-[#c66b3d]", "bg-[#d4ff3f]", "bg-[#3b2a20]"][i]}`} />
+                      </span>
+                      {h}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="mt-3 flex shrink-0 justify-around border-t border-black/10 text-black/35">
+                <Grid3x3 className="-mb-px box-content size-[6cqw] border-b border-black px-[6cqw] py-[2.4cqw] text-black" />
+                <SquarePlay className="box-content size-[6cqw] py-[2.4cqw]" />
+                <UserSquare className="box-content size-[6cqw] py-[2.4cqw]" />
+              </div>
+              <div className="min-h-0 overflow-hidden">
+                <div className="grid grid-cols-3 gap-0.5">
                   {TILES.map((t) => (
                     <span key={t.n} className="relative aspect-square overflow-hidden bg-black/5">
                       <Image src={`/images/ai-social-${t.n}.jpg`} alt={t.alt} fill quality={90} sizes="96px" className="object-cover" />
@@ -49,6 +70,10 @@ export default function SocialMedia({ o }: { o: Offer }) {
                     </span>
                   ))}
                 </div>
+              </div>
+              <div className="mt-auto flex shrink-0 items-center justify-around border-t border-black/10 bg-white px-2 pb-[9cqw] pt-[3cqw]">
+                <Home className="size-[7cqw]" /> <Search className="size-[7cqw]" /> <SquarePlus className="size-[7cqw]" /> <Clapperboard className="size-[7cqw]" />
+                <span className="size-[7cqw] rounded-full bg-[#3b2a20] ring-1 ring-black" />
               </div>
             </Phone>
             <div className="absolute -left-4 bottom-10 z-10 hidden w-[200px] rounded-[16px] bg-white p-3 text-black shadow-2xl sm:block">

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Check, Heart, MessageCircle, Send } from "lucide-react";
+import { Check, Heart, MessageCircle, Send, Home, Search, SquarePlus, Clapperboard } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import KpiChart from "@/components/services/KpiChart";
 import { Hero, Head, Section, Included, Phone, RAIL } from "@/components/services/kit";
@@ -29,7 +29,7 @@ export default function PaidAds({ o }: { o: Offer }) {
       <Hero
         o={o}
         art={
-          <div className="relative mx-auto h-[560px] max-w-[520px]">
+          <div className="relative mx-auto h-[600px] max-w-[520px]">
             {/* the Google ad and a story, behind the phone */}
             <div className="absolute bottom-10 left-0 z-10 w-[240px] -rotate-3 rounded-[16px] bg-white p-4 text-black shadow-2xl ring-1 ring-black/5">
               <p className="text-[11px] text-black/50">
@@ -42,7 +42,7 @@ export default function PaidAds({ o }: { o: Offer }) {
               <Creative img="ad-hero-story" alt="Story ad: Your 7am table is ready" tall />
             </div>
             <Phone className="absolute left-1/2 top-0 -translate-x-1/2">
-              <div className="pb-3">
+              <div className="min-h-0 overflow-hidden">
                 <div className="flex items-center gap-2 px-3 pb-2 text-[12px]">
                   <span className="grid size-7 place-items-center rounded-full bg-[#e0663a] text-[10px] font-bold text-white">BC</span>
                   <span className="leading-tight">
@@ -57,9 +57,15 @@ export default function PaidAds({ o }: { o: Offer }) {
                 <div className="flex gap-3 px-3 pt-2.5">
                   <Heart className="size-5" /> <MessageCircle className="size-5" /> <Send className="size-5" />
                 </div>
-                <p className="px-3 pb-5 pt-1.5 text-[11px] leading-snug">
+                <p className="px-3 pt-1.5 text-[11px] leading-snug">
                   <b>beirutcafe</b> Weekday breakfast is back. Bring a friend, it&rsquo;s on us after 4 visits ☕
                 </p>
+                <p className="px-3 pt-1 text-[10.5px] text-black/45">View all 24 comments</p>
+                <p className="px-3 pt-0.5 text-[9.5px] text-black/40">2 hours ago</p>
+              </div>
+              <div className="mt-auto flex shrink-0 items-center justify-around border-t border-black/10 bg-white px-2 pb-[9cqw] pt-[3cqw]">
+                <Home className="size-[7cqw]" /> <Search className="size-[7cqw]" /> <SquarePlus className="size-[7cqw]" /> <Clapperboard className="size-[7cqw]" />
+                <span className="size-[7cqw] rounded-full bg-[#8a6f5a] ring-1 ring-black" />
               </div>
             </Phone>
           </div>

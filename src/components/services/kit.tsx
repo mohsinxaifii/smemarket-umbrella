@@ -144,9 +144,9 @@ export function Phone({ children, className = "" }: { children: React.ReactNode;
         <span className="absolute -left-[0.9cqw] top-[19%] h-[5%] w-[1cqw] rounded-l-sm bg-[#2c2c2c]" />
         <span className="absolute -left-[0.9cqw] top-[27%] h-[9%] w-[1cqw] rounded-l-sm bg-[#2c2c2c]" />
         <span className="absolute -right-[0.9cqw] top-[24%] h-[12%] w-[1cqw] rounded-r-sm bg-[#2c2c2c]" />
-        <div className="relative overflow-hidden rounded-[13.4cqw] bg-white text-black">
+        <div className="relative flex aspect-[9/19.5] flex-col overflow-hidden rounded-[13.4cqw] bg-white text-black">
           {/* status bar with the Dynamic Island */}
-          <div className="relative flex h-[12.5cqw] items-center justify-between px-[7.5cqw] pt-[1cqw] text-[4.4cqw] font-semibold">
+          <div className="relative flex h-[12.5cqw] shrink-0 items-center justify-between px-[7.5cqw] pt-[1cqw] text-[4.4cqw] font-semibold">
             <span>9:41</span>
             <span className="absolute left-1/2 top-[2.4cqw] h-[8.6cqw] w-[30cqw] -translate-x-1/2 rounded-full bg-black" />
             <span className="flex items-center gap-[1.2cqw]">
@@ -160,7 +160,7 @@ export function Phone({ children, className = "" }: { children: React.ReactNode;
               </span>
             </span>
           </div>
-          {children}
+          <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">{children}</div>
           {/* home indicator */}
           <span className="pointer-events-none absolute bottom-[1.8cqw] left-1/2 z-20 h-[1.3cqw] w-[34cqw] -translate-x-1/2 rounded-full bg-black/80" />
         </div>
