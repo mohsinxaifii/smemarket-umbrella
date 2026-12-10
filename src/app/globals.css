@@ -718,3 +718,98 @@ html[data-intro="play"] .intro .grain { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   .site-scroll { animation: none !important; }
 }
+
+/* ── Websites concept pages ── */
+@keyframes cxRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes cxBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes cxUp { to { transform: translateY(calc(-50% - 6px)); } }
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-[cx"], [style*="cxUp"] { animation: none !important; }
+}
+
+/* websites concept: hero wall of live sites */
+@keyframes cxWall {
+  to { transform: translateY(-50%); }
+}
+.audit-in:focus-visible { outline: none; }
+@media (prefers-reduced-motion: reduce) {
+  .cx-col { animation: none !important; }
+}
+/* headline graphic: a cursor that keeps clicking the call to action */
+.cx-pill-cursor { left: 0.5em; top: 0.12em; animation: cxCursor 3.2s cubic-bezier(.6,0,.2,1) infinite; }
+.cx-pill-btn { animation: cxPress 3.2s ease infinite; }
+@keyframes cxCursor {
+  0%, 10% { transform: translate(0, 0); }
+  45%, 58% { transform: translate(0.62em, 0.4em); }
+  52% { transform: translate(0.62em, 0.4em) scale(.85); }
+  90%, 100% { transform: translate(0, 0); }
+}
+@keyframes cxPress {
+  0%, 48% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212,255,63,0); }
+  52% { transform: scale(.9); box-shadow: 0 0 0 .06em rgba(212,255,63,.45); }
+  62%, 100% { transform: scale(1); box-shadow: 0 0 0 .14em rgba(212,255,63,0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cx-pill-cursor, .cx-pill-btn { animation: none !important; }
+}
+@keyframes cxChip {
+  0% { opacity: 0; transform: translateY(8px) scale(.85); }
+  10% { opacity: 1; transform: translateY(0) scale(1.04); }
+  16%, 86% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-6px) scale(.92); }
+}
+@keyframes cxPan {
+  0%, 8% { object-position: 50% 0%; }
+  92%, 100% { object-position: 50% 100%; }
+}
+
+/* websites hero showcase */
+@keyframes pageGlide { from { transform: translateY(0); } to { transform: translateY(calc(-100% + 100cqh)); } }
+@keyframes phoneGlide { from { transform: translateY(0); } to { transform: translateY(calc(-100% + 100cqh)); } }
+@keyframes scanIn { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes scanLine { 0% { top: 0; opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+@keyframes tabFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* soft light falling from above onto the hero showcase */
+.hero-beam {
+  background: radial-gradient(50% 60% at 50% 0%, rgba(255, 255, 255, 0.07), transparent 70%),
+    conic-gradient(from 180deg at 50% -10%, transparent 160deg, rgba(212, 255, 63, 0.05) 175deg, rgba(212, 255, 63, 0.08) 180deg, rgba(212, 255, 63, 0.05) 185deg, transparent 200deg);
+  mask-image: linear-gradient(to bottom, #000 30%, transparent);
+}
+
+/* accent word inside a heading: italic serif, sized up to sit with the sans */
+/* the accent word takes the heading's own colour (black on lime, white on dark), never the muted grey of .display em */
+.display em.accent:not([class*="text-"]) {
+  color: inherit;
+}
+.accent {
+  font-family: var(--ff-accent), ui-serif, Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.12em;
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  padding-right: 0.06em;
+}
+/* a soft ring that keeps pulsing out of the WhatsApp button */
+@keyframes waPing { 0% { transform: scale(1); opacity: 0.7; } 80%, 100% { transform: scale(1.18, 1.45); opacity: 0; } }
+@keyframes ctaShine { 0%, 55% { transform: translateX(0) skewX(-12deg); } 100% { transform: translateX(520%) skewX(-12deg); } }
+/* audit popup */
+@keyframes popIn { from { opacity: 0; transform: translateY(24px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes popScan { 0% { top: 0; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+@keyframes popPin { from { opacity: 0; transform: translateY(8px) scale(.8); } to { opacity: 1; transform: none; } }
+/* popup fields show focus with their own lime ring, not the global square outline */
+.pop-field:focus-visible { outline: none; border-radius: 1rem; }
+/* phones: a row of cards becomes a swipe row, the next card peeking in from the right */
+@media (max-width: 639px) {
+  .swipe-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .swipe-row::-webkit-scrollbar { display: none; }
+  .swipe-row > * { flex: 0 0 84%; scroll-snap-align: start; }
+}
+@keyframes sheetUp { from { transform: translateY(100%); } to { transform: none; } }
+/* phones: room under the footer for the fixed bottom bar on the Websites page */
+@media (max-width: 767px) {
+  body:has(#web-dock) { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+}
+/* big monitors: the Websites page grows with the screen instead of floating small in the middle */
+@media (min-width: 2200px) { html:has(#web-dock) { zoom: 1.25; } }
+@media (min-width: 3000px) { html:has(#web-dock) { zoom: 1.6; } }

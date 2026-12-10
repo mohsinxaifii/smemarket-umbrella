@@ -10,3 +10,5 @@
 /listing/ /advisory/#deals 301
 /sell /advisory#deals 301
 /sell/ /advisory/#deals 301
+/concepts/websites /webstudio 301
+/concepts/websites/ /webstudio/ 301

@@ -10,6 +10,7 @@ import { Avatar } from "@/components/ui/Character";
 import { PILLARS, SITE, waLink } from "@/lib/site";
 import { MARKETING } from "@/lib/offers";
 import { getLenis } from "./SmoothScroll";
+import { LandingHeader, isLanding } from "@/components/concepts/LandingChrome";
 
 /** About first, then the five services with Marketing & Growth leading, in the same order as everywhere else. */
 type Sub = { href: string; label: string; hint: string; wrap?: [string, string] };
@@ -63,6 +64,9 @@ export default function Header() {
   }, [open]);
 
   const here = (href: string) => href.startsWith("/") && (pathname === href || pathname === `${href}/`);
+
+  // stand-alone landing pages get their own header that never leaves the page
+  if (isLanding(pathname)) return <LandingHeader />;
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">

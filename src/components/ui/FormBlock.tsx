@@ -12,6 +12,7 @@ export default function FormBlock({
   person,
   tone,
   wa,
+  badge,
   children,
 }: {
   id?: string;
@@ -21,6 +22,8 @@ export default function FormBlock({
   person: { who: Cast; mood: Mood; body: Body; role: string };
   tone: string;
   wa: string;
+  /** Shown instead of the page's floating character, for pages that don't have one. */
+  badge?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
@@ -32,7 +35,7 @@ export default function FormBlock({
           <p className="mt-5 hidden max-w-md text-[19px] leading-relaxed text-ink-2 sm:block">{intro}</p>
           <div className="mt-8 hidden items-center gap-4 sm:flex">
             <span className="relative block size-16 shrink-0">
-              <Dock slug="page" pri={2} className="absolute inset-0 !aspect-auto" />
+              {badge ?? <Dock slug="page" pri={2} className="absolute inset-0 !aspect-auto" />}
             </span>
             <p className="text-[16px] leading-snug">
               <span className="block font-medium">A person reads every message</span>

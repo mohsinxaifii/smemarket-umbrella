@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { SITE, OG_IMAGE } from "@/lib/site";
 import Header from "@/components/layout/Header";
+import FooterSwitch from "@/components/layout/FooterSwitch";
 import Footer from "@/components/layout/Footer";
 import WhatsAppFab from "@/components/layout/WhatsAppFab";
 import SmoothScroll from "@/components/layout/SmoothScroll";
@@ -15,6 +16,8 @@ import EmailCapture from "@/components/layout/EmailCapture";
 
 const sans = Geist({ subsets: ["latin"], variable: "--ff-sans", display: "swap" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--ff-mono", display: "swap" });
+/** Accent face: one italic word per heading, never whole lines. */
+const accent = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic", variable: "--ff-accent", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -58,7 +61,7 @@ const orgLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${mono.variable} ${accent.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: INTRO_GATE }} />
       </head>
@@ -72,7 +75,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main" className="bg-paper">
           {children}
         </main>
-        <Footer />
+        <FooterSwitch>
+          <Footer />
+        </FooterSwitch>
         <WhatsAppFab />
         <Toaster />
         <Curtain />

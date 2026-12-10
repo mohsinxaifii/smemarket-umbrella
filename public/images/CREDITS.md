@@ -73,3 +73,11 @@ Under the Pexels License (free for commercial use, no attribution required).
 
 Made on 2026-12-07 with Growth Studio's own image model, GPT Image 2.6 Sunburst on fal, to show what the service produces. They are not stock photos.
 The Attar House pieces (ai-attar-*.jpg) are edits of attar-bottle.jpg, so the product stays the owner's own. Used only on /marketing/paid-ads (ai-ad-*.jpg), /marketing/ai-content (ai-attar-*.jpg), /marketing/website-redesign (ai-web-*.jpg, full-page website designs) and /marketing/social-media-management (ai-social-*.jpg: posts, highlight covers and the Crumb logo).
+
+## Our website work (public/images/work-*.jpg, poster-*.jpg, public/videos/site-*.webm)
+
+Project images from the founder's portfolio (mohsinxaifii.github.io/work/), saved 2026-12-09 as work-tile-*.jpg: The Bikaneri Kitchen, Solethreads, The Kachori Story, The Trost, Zinara. public/videos/site-*.webm are our own screen recordings of the live sites we built (nicheme.com, thebikanerikitchen.com, kachoristory.com, solethreads.com, rasayanam.in, thetrost.com), made with scripts/record-sites.cjs; poster-*.jpg are still frames from those recordings. Brand logos are Simple Icons (CC0), in src/components/concepts/logos.tsx. Used only on the Web Studio landing page (/webstudio).
+
+## AI-made demo photos (public/images/ai-webbiz-*.jpg, ai-websvc-*.jpg)
+
+Generated 2026-12-09 with GPT Image 2.6 Flare on fal (Growth Studio's image route) for the made-up businesses on the Web Studio page: the eight phones in "Who it's for" and the Oasis Pools "after" site; ai-websvc-*.jpg (stylised 3D, brand colours) illustrate the six "What we build" cards. No real people or brands.
