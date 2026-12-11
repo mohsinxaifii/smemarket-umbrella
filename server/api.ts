@@ -539,7 +539,7 @@ route("POST", "preview", async ({ req, env }) => {
     // a site that is all script (nothing to read) is treated as unreadable too
     if (!site.headings.length && !site.paragraphs.length && !site.description) return json({ unreadable: true, domain: clean.domain }, { status: 422 });
   } else {
-    site = { url: clean?.url || "", domain: clean?.domain || "", title: name, description: about, siteName: name, logo: null, icon: null, themeColor: null, colors: [], neutrals: [], headings: [], nav: [], paragraphs: about ? [about] : [], images: [], phone: null, email: null, logoLight: false, logoColours: [], fonts: { families: [], google: [], faces: [] } };
+    site = { url: clean?.url || "", domain: clean?.domain || "", title: name, description: about, siteName: name, logo: null, icon: null, themeColor: null, colors: [], neutrals: [], headings: [], nav: [], paragraphs: about ? [about] : [], words: `${name} ${about}`, images: [], phone: null, email: null, logoLight: false, logoColours: [], fonts: { families: [], google: [], faces: [] } };
   }
 
   // Grok looks at their site, fonts, logo and photos and writes the page as a spec; Grok Imagine paints the hero visual from their photos

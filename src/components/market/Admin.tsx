@@ -1,11 +1,10 @@
 "use client";
-import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import clsx from "clsx";
 import { Check, Download, Loader2, X } from "lucide-react";
-import { api, aed, ago, useMe } from "@/lib/api";
-import { APP } from "@/lib/site";
+import { api, aed, ago, refreshMe, useMe } from "@/lib/api";
 import AppPage, { Empty, Notice } from "./AppPage";
+import { LoginCard } from "./Login";
 
 type Row = Record<string, string | number | null>;
 type Data = { listings: Row[]; ndas: Row[]; providers: Row[]; leads: Row[]; users: number; emails: Row[] };
@@ -41,12 +40,24 @@ export default function Admin() {
   if (!user)
     return (
       <AppPage title="Admin">
-        <Link href={`${APP.login}?next=${encodeURIComponent(APP.admin)}`} className="inline-flex h-12 items-center rounded-[10px] bg-ink px-6 text-[15px] font-medium text-black">
-          Team log in
-        </Link>
+        <LoginCard title="Team log in" className="!mx-0" onDone={() => {}} />
       </AppPage>
     );
-  if (user.role !== "admin") return <AppPage title="Admin"><Notice tone="error">This page is for the SMEmarket team.</Notice></AppPage>;
+  if (user.role !== "admin")
+    return (
+      <AppPage title="Admin">
+        <Notice tone="error">You&apos;re signed in as {user.email}, which isn&apos;t a team account.</Notice>
+        <button
+          onClick={async () => {
+            await api("auth/logout", { body: {} }).catch(() => {});
+            refreshMe();
+          }}
+          className="mt-5 inline-flex h-12 items-center rounded-[10px] bg-ink px-6 text-[15px] font-medium text-black"
+        >
+          Sign in with another account
+        </button>
+      </AppPage>
+    );
 
   const count = (rows: Row[] | undefined, k: string, v: string) => rows?.filter((r) => r[k] === v).length ?? 0;
   const tabs: { k: Tab; l: string; n: number }[] = [

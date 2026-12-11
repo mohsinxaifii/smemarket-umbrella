@@ -22,6 +22,8 @@ export type SiteRead = {
   headings: string[];
   nav: string[];
   paragraphs: string[];
+  /** All the words their homepage shows, so every fact in the design can be checked against it. */
+  words: string;
   images: string[];
   phone: string | null;
   email: string | null;
@@ -244,6 +246,7 @@ export async function readSite(url: string): Promise<SiteRead> {
     headings,
     nav,
     paragraphs,
+    words: text(noStyle).slice(0, 12000),
     images: uniq(imgs).slice(0, 14),
     phone,
     email: email && /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email) ? email : null,
@@ -441,7 +444,8 @@ Copy, in their voice, from their real offer:
 - headline: a clear, specific promise (not "We build brands", not "Welcome to"). highlight: 1-3 words of it.
 - sub: who it is for and what they get.
 - primary: the action their business wants (Shop the range, Book a chair, Get a quote...). secondary: softer (See the menu, Our work...).
-- proof: 3 reassurances their site actually states (delivery, walk-ins, dermatologist tested, family-run since...). Never invent numbers, ratings, awards, prices or clients.
+- proof: 3 reassurances their site actually states (delivery, walk-ins, dermatologist tested...).
+- Facts are sacred. Every number, year, time, price, rating, location and claim (premier, best, leading, award-winning, since...) must be written in their text (allText). If it is not there, leave it out: never guess a founding year, team size or rating. When opening hours differ by branch or service, do not quote hours.
 - services: 3 real products or services with a benefit line and the photo that shows each (0 if none fits).
 
 Layout, pick what suits them:
@@ -557,6 +561,7 @@ export async function design(env: Env, site: SiteRead) {
     menu: site.nav,
     headings: site.headings,
     text: site.paragraphs.slice(0, 12),
+    allText: site.words.slice(0, 6000),
     phone: site.phone,
   };
   const user: Content = [
@@ -588,7 +593,14 @@ export async function design(env: Env, site: SiteRead) {
     { bg: hex(d.theme?.bg, "#f6f3ee"), surface: hex(d.theme?.surface, "#ebe6de"), ink: hex(d.theme?.ink, "#141414"), accent: hex(d.theme?.accent, "#141414") },
     { brand: uniq([...site.logoColours, site.themeColor, ...site.colors].filter((c): c is string => !!c)), neutrals: site.neutrals },
   );
-  const headline = s(d.headline, 80);
+  // anything Grok wrote that their site does not say (a year, an hour, "premier") is dropped
+  const corpus = [site.title, site.description, site.siteName, ...site.headings, ...site.nav, ...site.paragraphs, site.words].join(" ");
+  const ok = (t: string) => grounded(t, corpus);
+  const keep = (t: string) => (ok(t) ? t : "");
+  const sentences = (t: string) => (t.match(/[^.!?]+[.!?]*/g) || []).filter(ok).join("").trim();
+  const firstHeading = site.headings.find((h) => h.length > 8 && h.length < 80 && ok(h)) || site.siteName || site.domain;
+  const headlineRaw = s(d.headline, 80);
+  const headline = ok(headlineRaw) ? headlineRaw : firstHeading;
   const highlight = s(d.highlight, 40);
 
   const spec: Spec = {
@@ -602,22 +614,34 @@ export async function design(env: Env, site: SiteRead) {
     fonts: { display, body, displaySerif: !!d.displaySerif, google: needGoogle, faces: usedFaces },
     nav: (d.nav || []).map((t) => s(t, 20)).filter(Boolean).slice(0, 4),
     navCta: s(d.navCta, 24),
-    eyebrow: s(d.eyebrow, 50),
+    eyebrow: keep(s(d.eyebrow, 50)),
     headline,
     highlight: highlight && headline.toLowerCase().includes(highlight.toLowerCase()) ? highlight : "",
-    sub: s(d.sub, 200),
+    sub: sentences(s(d.sub, 200)),
     primary: s(d.primary, 30),
     secondary: s(d.secondary, 30),
-    proof: (d.proof || []).map((t) => s(t, 40)).filter(Boolean).slice(0, 3),
-    sectionLabel: s(d.sectionLabel, 30),
-    sectionTitle: s(d.sectionTitle, 70),
-    services: (d.services || []).slice(0, 3).map((x) => ({ title: s(x.title, 40), line: s(x.line, 110), image: x.photo >= 1 && x.photo <= photos.length ? photos[x.photo - 1].url : null })),
-    closing: s(d.closing, 80),
+    proof: (d.proof || []).map((t) => s(t, 40)).filter((t) => t && ok(t)).slice(0, 3),
+    sectionLabel: keep(s(d.sectionLabel, 30)),
+    sectionTitle: keep(s(d.sectionTitle, 70)) || "What we do",
+    services: (d.services || []).slice(0, 3).map((x) => ({ title: s(x.title, 40), line: keep(s(x.line, 110)), image: x.photo >= 1 && x.photo <= photos.length ? photos[x.photo - 1].url : null })),
+    closing: keep(s(d.closing, 80)) || "Ready when you are.",
     concept: s(d.concept, 300),
     changes: (d.changes || []).map((t) => s(t, 90)).filter(Boolean).slice(0, 3),
     phone: site.phone,
   };
   return { spec, art: renumber(s(d.art, 3000)), assets: picked.map((n) => photos[n - 1].d) };
+}
+
+/** Claims that must be on their own site before we print them. */
+const CLAIMS = /\b(premier|best|leading|top[- ]rated|no\.?\s?1|number one|award[- ]?winning|award|finest|trusted by|first|oldest|largest|biggest|official|certified|licensed|guaranteed?|since)\b|#1/gi;
+
+/** True when every number and every big claim in `t` also appears in their own text. */
+export function grounded(t: string, corpus: string): boolean {
+  const c = corpus.toLowerCase();
+  const digits = c.replace(/[^0-9]+/g, " ");
+  for (const n of t.match(/\d+/g) || []) if (!new RegExp(`(^| )${n}( |$)`).test(digits)) return false;
+  for (const m of t.match(CLAIMS) || []) if (!c.includes(m.toLowerCase())) return false;
+  return true;
 }
 
 /* ───────────── 3 · the visual (Grok Imagine paints it) ───────────── */

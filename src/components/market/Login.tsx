@@ -16,27 +16,6 @@ export default function Login() {
   const params = useSearchParams();
   const router = useRouter();
   const allowSignup = params.get("tab") === "signup";
-  const [tab, setTab] = useState<"signup" | "login">(allowSignup ? "signup" : "login");
-  const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState("");
-  const [show, setShow] = useState(false);
-
-  async function submit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const fd = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
-    setBusy(true);
-    setErr("");
-    try {
-      if (tab === "signup") await api("auth/signup", { body: { name: fd.name, email: fd.email, phone: fd.phone, password: fd.password } });
-      else await api("auth/login", { body: { email: fd.email, password: fd.password } });
-      refreshMe();
-      router.push(safeNext(params.get("next")));
-    } catch (x) {
-      setErr((x as Error).message);
-      setBusy(false);
-    }
-  }
-
   return (
     <section className="min-h-screen bg-paper pb-20 pt-[108px] md:pt-[128px]">
       <div className="container-x grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
@@ -58,8 +37,37 @@ export default function Login() {
             </div>
           </div>
         </div>
+        <LoginCard allowSignup={allowSignup} onDone={() => router.push(safeNext(params.get("next")))} />
+      </div>
+    </section>
+  );
+}
 
-        <div className="mx-auto w-full max-w-[480px] rounded-[28px] bg-card p-6 shadow-[0_40px_80px_-60px_rgba(21,19,15,.6)] ring-1 ring-rule md:p-9">
+/** The log-in (and, when allowed, sign-up) card. Used on /login and, when signed out, on /admin itself. */
+export function LoginCard({ allowSignup = false, onDone, title, className = "" }: { allowSignup?: boolean; onDone: () => void; title?: string; className?: string }) {
+  const [tab, setTab] = useState<"signup" | "login">(allowSignup ? "signup" : "login");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const [show, setShow] = useState(false);
+
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const fd = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+    setBusy(true);
+    setErr("");
+    try {
+      if (tab === "signup") await api("auth/signup", { body: { name: fd.name, email: fd.email, phone: fd.phone, password: fd.password } });
+      else await api("auth/login", { body: { email: fd.email, password: fd.password } });
+      refreshMe();
+      onDone();
+    } catch (x) {
+      setErr((x as Error).message);
+      setBusy(false);
+    }
+  }
+
+  return (
+        <div className={`mx-auto w-full max-w-[480px] rounded-[28px] bg-card p-6 ${className} shadow-[0_40px_80px_-60px_rgba(21,19,15,.6)] ring-1 ring-rule md:p-9`}>
           {allowSignup && (
           <div role="tablist" className="relative mb-7 grid grid-cols-2 rounded-full bg-paper-2 p-1">
             <span className={clsx("absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-white transition-transform duration-500 ease-out-expo", tab === "login" && "translate-x-full")} />
@@ -70,7 +78,7 @@ export default function Login() {
             ))}
           </div>
           )}
-          <h2 className="display text-[clamp(1.7rem,2.6vw,2.2rem)]">{tab === "signup" ? "Create your team account" : "Team log in"}</h2>
+          <h2 className="display text-[clamp(1.7rem,2.6vw,2.2rem)]">{tab === "signup" ? "Create your team account" : title || "Team log in"}</h2>
 
           <form onSubmit={submit} className="mt-6 grid gap-4">
             {tab === "signup" && (
@@ -111,7 +119,5 @@ export default function Login() {
             {tab === "login" && <p className="text-[14px] text-muted">Forgot your password? Ask a team admin to reset it.</p>}
           </form>
         </div>
-      </div>
-    </section>
   );
 }
