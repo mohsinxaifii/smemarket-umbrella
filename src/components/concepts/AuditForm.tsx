@@ -6,16 +6,16 @@ import { WhatsAppPending } from "@/components/forms/LeadForm";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { WA_AUDIT } from "./Enquire";
 
-const TOPICS = ["Free conversion audit", "New website", "Redesign", "Online store", "Landing pages", "Custom build", "Other"];
+const TOPICS = ["New website", "Redesign", "Online store", "Landing pages", "Custom build", "Other"];
 
 /**
  * The Websites page's own enquiry form: short on purpose.
  * Website, name, phone, optional email; what they need as one swipeable row of chips;
  * a note only if they want one (or another part of the page drops text in).
- * Listens to the same prefill event as the shared LeadForm, so every "Free audit" button still lands here.
+ * Listens to the same prefill event as the shared LeadForm, so a "Get a quote" card can fill it in.
  */
 export default function AuditForm({ source }: { source: string }) {
-  const [picked, setPicked] = useState<string[]>(["Free conversion audit"]);
+  const [picked, setPicked] = useState<string[]>([]);
   const [note, setNote] = useState(false);
   const [err, setErr] = useState<Record<string, string>>({});
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
@@ -28,8 +28,7 @@ export default function AuditForm({ source }: { source: string }) {
     const on = (e: Event) => {
       const { text, topic } = (e as CustomEvent<{ text: string; topic?: string }>).detail;
       if (topic && TOPICS.includes(topic)) setPicked((s) => (s.includes(topic) ? s : [...s, topic]));
-      // the generic "I'd like a free audit" line adds nothing; anything more specific opens the note
-      if (text && !/^I'd like a free website audit\.?\s*$/.test(text)) {
+      if (text) {
         setNote(true);
         requestAnimationFrame(() => {
           if (msg.current) msg.current.value = text;
@@ -64,8 +63,8 @@ export default function AuditForm({ source }: { source: string }) {
       name: v("name"),
       phone: v("phone"),
       email: v("email"),
-      services: picked.length ? picked : ["Free conversion audit"],
-      message: v("message") || (v("site") ? `Free audit request for ${v("site")}` : "Free audit request (no website yet)"),
+      services: picked.length ? picked : ["New website"],
+      message: v("message") || (v("site") ? `Wants to talk about a new website for ${v("site")}` : "Wants to talk about a new website (no website yet)"),
       meta: { source, ...(v("site") ? { Website: v("site") } : {}) },
       website: v("website"),
     });
@@ -86,7 +85,7 @@ export default function AuditForm({ source }: { source: string }) {
           <Check className="size-7" strokeWidth={3} />
         </span>
         <p className="display text-[36px] leading-none">You&apos;re in{first ? `, ${first}` : ""}.</p>
-        <p className="max-w-[36ch] text-[16px] leading-relaxed text-white/65">Our specialists are on it. Expect your audit within one business day. Want it sooner? Say hi on WhatsApp.</p>
+        <p className="max-w-[36ch] text-[16px] leading-relaxed text-white/65">A project lead will be in touch within one business day. Want it sooner? Say hi on WhatsApp.</p>
         <a href={WA_AUDIT} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-full bg-[#25D366] px-5 font-semibold text-white">
           <WhatsAppIcon className="size-5" /> WhatsApp us now
         </a>
@@ -98,7 +97,7 @@ export default function AuditForm({ source }: { source: string }) {
   const bad = (k: string) => (err[k] ? <span className="mt-1 block text-[12.5px] text-[#ff8a6b]">{err[k]}</span> : null);
 
   return (
-    <form onSubmit={send} noValidate aria-label="Free website audit" className="flex flex-col gap-4">
+    <form onSubmit={send} noValidate aria-label="Talk to a project lead" className="flex flex-col gap-4">
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
 
       {/* what they need: one swipe row on phones, wraps from tablets up */}
@@ -179,7 +178,7 @@ export default function AuditForm({ source }: { source: string }) {
           <Loader2 className="size-5 animate-spin" />
         ) : (
           <>
-            <span className="relative">Get my free audit</span>
+            <span className="relative">Talk to a project lead</span>
             <span className="relative grid size-9 place-items-center rounded-full bg-black text-lime transition-transform group-hover:translate-x-1">
               <ArrowRight className="size-4" />
             </span>

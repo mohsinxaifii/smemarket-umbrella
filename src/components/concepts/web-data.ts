@@ -96,6 +96,8 @@ export const TEAMS = {
 };
 
 export const FAQ = [
+  { q: "Is the homepage design really free?", a: "Yes. Type your website and you see a new homepage for your business in under a minute, in your own logo, fonts and colours. No sign-up, no obligation. If you like it, a project lead walks you through building the full site." },
+  { q: "Do you work with businesses like mine?", a: "Shops, restaurants and cafes, clinics and salons, trades and services, B2B and professional firms. Every site starts from how your customers decide to buy, so it fits your business rather than a template." },
   { q: "What results can I expect?", a: "Our clients have seen conversion rates rise up to 10x after moving to a site we built. Every site launches with tracking in place, so you see the enquiries and sales it brings in from day one, not guesses." },
   { q: "Shopify, WordPress or custom: which do I need?", a: "It depends on what the site has to do. Shops usually start on Shopify, service businesses on WordPress, and custom-built makes sense when you need speed or features no template has. We recommend one on the first call and tell you why." },
   { q: "Who actually builds my site?", a: "Our own design and engineering teams. A project lead is your one contact from the first call to launch." },

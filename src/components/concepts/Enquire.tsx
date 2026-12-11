@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Check, Globe, ListChecks, Loader2, ScanSearch, X } from "lucide-react";
+import { ArrowRight, Check, Globe, Loader2, MonitorSmartphone, PenTool, X } from "lucide-react";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
-import { prefill } from "@/lib/prefill";
+import { goDesign, openDesign } from "./DesignPreview";
 import { waLink } from "@/lib/site";
 import { submitLead, isPhone, isEmail } from "@/lib/leads";
 
@@ -12,19 +12,18 @@ import { submitLead, isPhone, isEmail } from "@/lib/leads";
  * a CTA row to drop between sections, a floating dock, and a timed popup.
  */
 
-export const WA_AUDIT = waLink("Hi SMEmarket, I'd like a free audit of my website.");
-const goAudit = (text = "I'd like a free website audit. ") => prefill("marketing", text, "Free conversion audit");
+export const WA_AUDIT = waLink("Hi SMEmarket, I'd like to talk about a new website.");
 
-/** Two buttons, side by side: the free audit (scrolls to the form) and WhatsApp. On phones, two equal halves. */
+/** Two buttons, side by side: "Design my website" (brings the nearest address bar into view) and WhatsApp. On phones, two equal halves. */
 export function CtaPair({ className = "", center, light }: { className?: string; center?: boolean; light?: boolean }) {
   return (
     <div className={`grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-3 ${center ? "sm:justify-center" : ""} ${className}`}>
       <button
-        onClick={() => goAudit()}
+        onClick={goDesign}
         className={`group inline-flex h-12 items-center justify-center gap-2 rounded-full pl-4 pr-1.5 text-[15px] font-semibold tracking-[-0.01em] transition active:scale-[.98] sm:h-14 sm:justify-start sm:gap-3 sm:pl-6 sm:pr-2 sm:text-[16px] ${light ? "bg-black text-lime hover:bg-[#1a1a1a]" : "bg-lime text-black hover:bg-white"}`}
       >
-        <span className="sm:hidden">Free audit</span>
-        <span className="hidden sm:inline">Get my free audit</span>
+        <span className="whitespace-nowrap sm:hidden">Design it</span>
+        <span className="hidden sm:inline">Design my website</span>
         <span className={`grid size-9 place-items-center rounded-full transition-transform group-hover:translate-x-0.5 sm:size-10 ${light ? "bg-lime text-black" : "bg-black text-lime"}`}>
           <ArrowRight className="size-4" />
         </span>
@@ -79,7 +78,7 @@ export function EnquiryDock() {
       document.removeEventListener("focusout", off);
     };
   }, []);
-  const pill = "inline-flex items-center justify-center gap-2.5 font-semibold transition md:h-12 md:w-[150px] md:justify-start md:rounded-full md:pl-3.5 md:pr-4 md:text-[14.5px] md:hover:-translate-y-0.5";
+  const pill = "inline-flex items-center justify-center gap-2.5 whitespace-nowrap font-semibold transition md:h-12 md:w-[178px] md:justify-start md:rounded-full md:pl-3.5 md:pr-4 md:text-[14.5px] md:hover:-translate-y-0.5";
   return (
     <div
       id="web-dock"
@@ -89,10 +88,10 @@ export function EnquiryDock() {
         <WhatsAppIcon className="size-5 shrink-0" />
         WhatsApp
       </a>
-      <button onClick={() => goAudit()} className={`${pill} relative h-12 overflow-hidden rounded-2xl bg-lime text-[15px] font-bold text-black shadow-[0_14px_34px_-8px_rgba(212,255,63,.8)] active:scale-[.98] max-md:order-first`}>
+      <button onClick={goDesign} className={`${pill} relative h-12 overflow-hidden rounded-2xl bg-lime text-[15px] font-bold text-black shadow-[0_14px_34px_-8px_rgba(212,255,63,.8)] active:scale-[.98] max-md:order-first`}>
         <span aria-hidden className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 animate-[ctaShine_3.2s_ease-in-out_infinite] bg-gradient-to-r from-transparent via-white/70 to-transparent" />
         <Globe className="relative size-5 shrink-0" />
-        <span className="relative">Free audit</span>
+        <span className="relative">Design my site</span>
       </button>
     </div>
   );
@@ -117,7 +116,7 @@ const remember = (k: string) => {
 /**
  * Opens 10s after the page opens, on every visit, unless they closed it in the last half hour
  * or have already sent us a lead. Waits while someone is typing in the form; never after a lead is sent.
- * Short form: name, WhatsApp number, website. Sends a real lead.
+ * Short form: website, name, email, phone. Sends a real lead, then opens their new homepage design straight away.
  */
 export function EnquiryPopup({ delay = 10000 }: { delay?: number }) {
   const [open, setOpen] = useState(false);
@@ -138,7 +137,7 @@ export function EnquiryPopup({ delay = 10000 }: { delay?: number }) {
     const fire = () => {
       if (blocked()) return;
       // typing in the form right now: try again a little later instead of interrupting
-      if (formInView()) {
+      if (formInView() || document.documentElement.dataset.studio) {
         t = window.setTimeout(fire, 5000);
         return;
       }
@@ -222,14 +221,17 @@ export function EnquiryPopup({ delay = 10000 }: { delay?: number }) {
       name: v("name"),
       phone: v("phone"),
       email: v("email"),
-      services: ["Free conversion audit"],
-      message: site ? `Free audit request for ${site}` : "Free audit request (no website yet)",
-      meta: { source: "webstudio popup", ...(site ? { Website: site } : {}) },
+      services: ["Design my website"],
+      message: `Asked to see a new homepage design for ${site}`,
+      meta: { Form: "Design my website (popup)", source: "webstudio popup", Website: site },
       website: v("website"),
     });
     if (res.ok) {
       remember(SENT);
       setState("done");
+      // the lead is in: now show them what they came for
+      setOpen(false);
+      openDesign(site);
     }
     else {
       setState("idle");
@@ -253,25 +255,24 @@ export function EnquiryPopup({ delay = 10000 }: { delay?: number }) {
           <X className="size-5" />
         </button>
 
-        {/* why act: the result, how the audit works, what it gives you */}
+        {/* why act: what they get, and how fast */}
         <div className="relative hidden flex-col justify-center overflow-hidden bg-[radial-gradient(120%_80%_at_20%_0%,rgba(212,255,63,.2),transparent_60%),#101010] p-10 lg:flex">
-          <p className="text-[14px] font-medium text-white/60">Our clients have seen up to</p>
-          <p className="mt-1 flex items-end gap-3">
-            <span className="display text-[104px] leading-[0.8] tracking-[-0.07em] text-lime">10x</span>
+          <p className="text-[14px] font-medium text-white/60">See it before you pay a thing</p>
+          <p className="mt-2 flex items-end gap-3">
+            <span className="display text-[96px] leading-[0.8] tracking-[-0.07em] text-lime">60s</span>
             <span className="pb-2 text-[20px] font-medium leading-tight tracking-[-0.03em]">
-              higher
+              to your new
               <br />
-              conversion rates
+              homepage
             </span>
           </p>
 
-          {/* how the audit works */}
           <ol className="relative mt-10 space-y-6">
             <span aria-hidden className="absolute bottom-5 left-[21px] top-5 w-px bg-gradient-to-b from-lime via-lime/40 to-white/10" />
             {[
-              [Globe, "You send your website", "Takes ten seconds. Just the address."],
-              [ScanSearch, "Our specialists go through it", "Every page, on phone and desktop, like your customers see it."],
-              [ListChecks, "You get your fix list", "Within one business day: what's costing you customers, and what to fix first."],
+              [Globe, "You type your website", "Takes ten seconds. Just the address."],
+              [PenTool, "We design it in your brand", "Your logo, your fonts, your colours and your products."],
+              [MonitorSmartphone, "You see it, desktop and phone", "In under a minute. Like it? We build it."],
             ].map(([I, t, d], n) => {
               const Icon = I as typeof Globe;
               return (
@@ -287,20 +288,6 @@ export function EnquiryPopup({ delay = 10000 }: { delay?: number }) {
               );
             })}
           </ol>
-
-          <div className="mt-10 border-t border-white/10 pt-8">
-            <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-white/45">Your audit shows you</p>
-            <ul className="mt-3 space-y-2.5 text-[15px] text-white/85">
-              {["Exactly where visitors drop off", "What to fix first for more enquiries", "A clear plan, yours to keep"].map((t) => (
-                <li key={t} className="flex items-center gap-2.5">
-                  <span className="grid size-5 shrink-0 place-items-center rounded-full bg-lime text-black">
-                    <Check className="size-3" strokeWidth={3.5} />
-                  </span>
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
 
         {/* the offer and the form */}
@@ -311,7 +298,7 @@ export function EnquiryPopup({ delay = 10000 }: { delay?: number }) {
                 <Check className="size-7" strokeWidth={3} />
               </span>
               <p className="display text-[40px] leading-none">You&apos;re in.</p>
-              <p className="max-w-[36ch] text-[16px] leading-relaxed text-white/65">Our specialists are on it. Expect your audit within one business day. Want it sooner? Say hi on WhatsApp.</p>
+              <p className="max-w-[36ch] text-[16px] leading-relaxed text-white/65">Your new homepage is being designed now. A project lead will also be in touch within one business day.</p>
               <a href={WA_AUDIT} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 w-fit items-center gap-2 rounded-full bg-[#25D366] px-5 font-semibold text-white">
                 <WhatsAppIcon className="size-5" /> WhatsApp us now
               </a>
@@ -337,12 +324,12 @@ export function EnquiryPopup({ delay = 10000 }: { delay?: number }) {
               </div>
               <span className="sr-only">100% free.</span>
               <p id="pop-t" className="display mt-4 text-[clamp(2.1rem,4.4vw,3.4rem)] leading-[0.92] sm:mt-5">
-                Get your free <em className="accent text-lime">website audit.</em>
+                See your new <em className="accent text-lime">homepage.</em>
               </p>
               <p className="mt-3 max-w-[40ch] text-[15.5px] leading-relaxed text-white/65 sm:mt-4 sm:text-[16px]">
-                Our specialists find exactly what&apos;s costing you customers, and show you how to fix it. <span className="text-white">Sent to you within one business day.</span>
+                We design it in your own logo, fonts and colours, on desktop and phone. <span className="text-white">Ready in under a minute.</span>
               </p>
-              <form onSubmit={send} aria-label="Free website audit (popup)" className="mt-5 flex sm:mt-7 flex-col gap-3">
+              <form onSubmit={send} aria-label="Design my website (popup)" className="mt-5 flex sm:mt-7 flex-col gap-3">
                 <div className="grid gap-x-3 gap-y-3.5 sm:grid-cols-2">
                   {[
                     { n: "site", l: "Website URL", t: "url", ac: "url", ph: "yourwebsite.com", wide: true, ref: first, raw: true },
@@ -380,7 +367,7 @@ export function EnquiryPopup({ delay = 10000 }: { delay?: number }) {
                     <Loader2 className="size-5 animate-spin" />
                   ) : (
                     <>
-                      <span className="relative">Get my free audit</span>
+                      <span className="relative">Design my website</span>
                       <span className="relative grid size-9 place-items-center rounded-full bg-black text-lime transition-transform group-hover:translate-x-1">
                         <ArrowRight className="size-4" />
                       </span>
@@ -392,7 +379,7 @@ export function EnquiryPopup({ delay = 10000 }: { delay?: number }) {
                   <span className="inline-flex items-center gap-1"><Check className="size-3.5 text-lime" strokeWidth={3} /> No obligation</span>
                 </p>
                 <a href={WA_AUDIT} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center justify-center gap-2 text-[14.5px] text-white/60 transition hover:text-white">
-                  <WhatsAppIcon className="size-4 text-[#25D366]" /> or get it on WhatsApp instead
+                  <WhatsAppIcon className="size-4 text-[#25D366]" /> or talk to us on WhatsApp
                 </a>
               </form>
             </>

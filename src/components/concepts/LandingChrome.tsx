@@ -5,9 +5,9 @@ import clsx from "clsx";
 import { ArrowRight, ArrowUp, Globe, LayoutGrid, MessageCircleQuestion, Phone, Route, X } from "lucide-react";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { getLenis, scrollToId } from "@/components/layout/SmoothScroll";
-import { prefill } from "@/lib/prefill";
 import { SITE } from "@/lib/site";
 import { WA_AUDIT } from "./Enquire";
+import { goDesign, openDesign } from "./DesignPreview";
 
 /**
  * Header and footer for stand-alone landing pages (the Websites page).
@@ -20,13 +20,11 @@ export const isLanding = (path: string | null) => /^\/webstudio\/?$/.test(path |
 
 /** This page's sections, in the order they're read on a phone. Ids live on the section wrappers in the page. */
 const SECTIONS: { id: string; label: string; hint: string; top?: boolean }[] = [
-  { id: "work", label: "Case studies", hint: "Live sites we designed and built", top: true },
-  { id: "results", label: "Results", hint: "What a rebuild does for enquiries", top: true },
-  { id: "services", label: "Services", hint: "New sites, redesigns, stores and custom builds", top: true },
-  { id: "who", label: "Industries", hint: "Healthcare, retail, professional services and more" },
+  { id: "work", label: "Our work", hint: "Before and after, and live sites we built", top: true },
+  { id: "services", label: "What you get", hint: "New sites, redesigns, stores and custom builds", top: true },
   { id: "included", label: "What's included", hint: "Tracking, SEO, Arabic and more, as standard" },
-  { id: "process", label: "Our process", hint: "Who does what, from brief to launch", top: true },
-  { id: "platforms", label: "Platforms", hint: "Shopify, WordPress or custom" },
+  { id: "process", label: "How it works", hint: "Three steps, the first one free", top: true },
+  { id: "design", label: "Design my website", hint: "See your new homepage in under a minute" },
   { id: "faq", label: "FAQ", hint: "Costs, timelines and ownership", top: true },
 ];
 
@@ -35,16 +33,6 @@ const toTop = () => {
   if (l) l.scrollTo(0, { duration: 1.2 });
   else window.scrollTo({ top: 0, behavior: "smooth" });
 };
-/** Same as the hero's address bar: the site goes into the form, and the page glides there. */
-function startAudit(url: string) {
-  const u = url.trim();
-  const site = u ? (/^https?:\/\//.test(u) ? u : `https://${u}`) : "";
-  const field = document.querySelector<HTMLInputElement>('#ask input[name="site"]');
-  if (field && site) field.value = site;
-  prefill("marketing", "I'd like a free website audit. ", "Free conversion audit");
-}
-const audit = () => prefill("marketing", "I'd like a free website audit. ", "Free conversion audit");
-
 function Mark({ onClick, className = "h-6 w-auto md:h-7" }: { onClick: () => void; className?: string }) {
   return (
     <button onClick={onClick} aria-label="Back to the top" className="flex shrink-0 items-center">
@@ -116,8 +104,8 @@ export function LandingHeader() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <button onClick={audit} className="group hidden h-11 items-center gap-2 rounded-full bg-lime pl-5 pr-1.5 text-[15px] font-semibold text-black transition hover:bg-white sm:flex">
-              Free audit
+            <button onClick={goDesign} className="group hidden h-11 items-center gap-2 rounded-full bg-lime pl-5 pr-1.5 text-[15px] font-semibold text-black transition hover:bg-white sm:flex">
+              Design my website
               <span className="grid size-8 place-items-center rounded-full bg-black text-lime transition-transform group-hover:translate-x-0.5">
                 <ArrowRight className="size-4" />
               </span>
@@ -141,7 +129,7 @@ export function LandingHeader() {
         </div>
       </div>
 
-      {/* the menu: start with the audit, then the work, three ways in, and how to reach us */}
+      {/* the menu: start with "Design my website", then the work, three ways in, and how to reach us */}
       <div
         data-lenis-prevent
         className={clsx(
@@ -151,17 +139,17 @@ export function LandingHeader() {
         )}
       >
         <div className="container-x flex min-h-full flex-col gap-3 py-5 pb-[max(20px,env(safe-area-inset-bottom))]">
-          {/* start here: the free audit, right in the menu */}
+          {/* start here: design my website, right in the menu */}
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              go(() => startAudit(url));
+              if (/\w\.\w/.test(url)) go(() => openDesign(url));
             }}
             style={rise(0)}
             className="rounded-[24px] bg-lime p-5 text-black"
           >
             <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-black/55">Start here</p>
-            <p className="mt-1.5 text-[24px] font-medium leading-[1.1] tracking-[-0.04em]">Get a free audit of your website.</p>
+            <p className="mt-1.5 text-[24px] font-medium leading-[1.1] tracking-[-0.04em]">See your new homepage in under a minute.</p>
             <div className="mt-4 flex items-center gap-2 rounded-full bg-white p-1.5 pl-4">
               <Globe className="size-4 shrink-0 text-black/35" />
               <input
@@ -176,11 +164,11 @@ export function LandingHeader() {
                 placeholder="yourwebsite.com"
                 className="pop-field min-w-0 flex-1 bg-transparent text-[16px] text-black outline-none placeholder:text-black/35"
               />
-              <button type="submit" aria-label="Get my free audit" className="grid size-10 shrink-0 place-items-center rounded-full bg-black text-lime transition active:scale-95">
+              <button type="submit" aria-label="Design my website" className="grid size-10 shrink-0 place-items-center rounded-full bg-black text-lime transition active:scale-95">
                 <ArrowRight className="size-4" />
               </button>
             </div>
-            <p className="mt-3 text-[13px] text-black/60">Reviewed by our specialists. Reply within one business day.</p>
+            <p className="mt-3 text-[13px] text-black/60">In your own logo, fonts and colours. Free, no sign-up.</p>
           </form>
 
           {/* the work, as a strip of three live sites */}
@@ -243,8 +231,9 @@ export function LandingFooter() {
               Websites built to <em className="accent text-lime">sell.</em>
             </p>
             <div className="mt-7 grid grid-cols-2 gap-2 sm:flex sm:gap-3">
-              <button onClick={audit} className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-lime px-6 text-[15px] font-semibold text-black transition hover:bg-white">
-                Free audit <ArrowRight className="size-4" />
+              <button onClick={goDesign} className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-lime px-6 text-[15px] font-semibold text-black transition hover:bg-white">
+                <span className="sm:hidden">Design my site</span>
+                <span className="hidden sm:inline">Design my website</span> <ArrowRight className="size-4" />
               </button>
               <a href={WA_AUDIT} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 text-[15px] font-semibold text-white transition hover:brightness-110">
                 <WhatsAppIcon className="size-4" /> WhatsApp

@@ -147,3 +147,10 @@ For a database change, add a file in `migrations/`, then run
 
 Optional, for Google directory results:
 `npx wrangler pages secret put GOOGLE_PLACES_KEY --project-name smemarket-site`, then redeploy.
+
+For "Design my website" on /webstudio (Grok reads the visitor's site, logo, fonts, colours and photos and writes the new
+homepage as a spec; Grok Imagine paints one hero visual from their own photos; the page is drawn in code with their real
+logo, fonts and colours; about 30 seconds and roughly $0.10 a design, measured 2026-12-11):
+`npx wrangler pages secret put XAI_API_KEY --project-name smemarket-site` (the same xAI key as Growth Studio), then redeploy.
+It needs migration `0005_previews.sql`; the hero visuals are kept in the `files` table, and their web fonts are passed through /api/preview/:id/fN. A website gets the same design back
+for a week, and a visitor can make 6 new designs a day.

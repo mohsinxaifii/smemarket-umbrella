@@ -1,73 +1,27 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, MessageCircle, Globe, PenTool, ScanSearch, TrendingUp, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, KeyRound, MessageCircle, PenLine, MonitorSmartphone, PenTool, ShieldCheck, TrendingUp, X } from "lucide-react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { SplitHeading } from "@/components/ui/Reveal";
-import { prefill } from "@/lib/prefill";
 import { waLink } from "@/lib/site";
 import MockSite from "./MockSite";
 import { TechField, Showcase } from "./HeroShow";
 import GooseField from "./GooseField";
-import { CtaRow, CtaPair } from "./Enquire";
+import { CtaRow } from "./Enquire";
+import { DesignBar } from "./DesignPreview";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { WORK } from "./web-data";
 
 /**
  * Websites · plain story, no scroll tricks:
- * the promise (hero) → the difference, side by side → the proof (live work) → three steps → the free audit → form.
+ * the promise and the "Design my website" bar (hero) → proof: before/after, then live work → (what you get, More.tsx)
+ * → how it works → design it now → form and questions (End.tsx).
  * Only small floating cards drift as you scroll; sections never pin or wait for the reader.
  */
 
 const img = (n: string) => `/images/${n}.jpg`;
-const WA = waLink("Hi SMEmarket, I'd like a free audit of my website.");
-
-function startAudit(url: string) {
-  const u = url.trim();
-  const site = u ? (/^https?:\/\//.test(u) ? u : `https://${u}`) : "";
-  const field = document.querySelector<HTMLInputElement>('#ask input[name="site"]');
-  if (field && site) field.value = site;
-  prefill("marketing", site ? `Please audit ${site}. ` : "I'd like a free website audit. ", "Free conversion audit");
-}
-
-function AuditBar({ className = "", dark }: { className?: string; dark?: boolean }) {
-  const [url, setUrl] = useState("");
-  return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        startAudit(url);
-      }}
-      className={`flex w-full max-w-[600px] items-center gap-2 rounded-full bg-white p-2 transition-shadow ${dark ? "shadow-[0_20px_50px_-20px_rgba(0,0,0,.45)] focus-within:!shadow-[0_0_0_4px_rgba(0,0,0,.25)]" : "focus-within:!shadow-[0_0_0_3px_rgba(212,255,63,.8)]"} ${className}`}
-    >
-      <Globe className="ml-4 size-5 shrink-0 text-black/35" />
-      <input
-        value={url}
-        onChange={(e) => setUrl(e.target.value)}
-        inputMode="url"
-        autoCapitalize="none"
-        autoCorrect="off"
-        spellCheck={false}
-        enterKeyHint="go"
-        aria-label="Your website address"
-        placeholder="yourwebsite.com"
-        className="audit-in min-w-0 flex-1 bg-transparent py-3 text-[17px] text-black outline-none placeholder:text-black/40"
-      />
-      <button
-        type="submit"
-        className={`group relative inline-flex h-14 shrink-0 items-center gap-2 overflow-hidden rounded-full px-5 text-[16px] font-semibold tracking-[-0.01em] transition sm:pl-7 ${dark ? "bg-black text-lime hover:bg-[#1a1a1a]" : "bg-lime text-black shadow-[0_0_0_1px_rgba(0,0,0,.08),0_10px_30px_-6px_rgba(212,255,63,.85),0_0_60px_-10px_rgba(212,255,63,.7)] hover:scale-[1.03] hover:shadow-[0_0_0_1px_rgba(0,0,0,.08),0_14px_40px_-6px_rgba(212,255,63,1),0_0_80px_-6px_rgba(212,255,63,.9)]"}`}
-      >
-        {/* a light sweep across the button every few seconds */}
-        <span aria-hidden className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 animate-[ctaShine_3.2s_ease-in-out_infinite] bg-gradient-to-r from-transparent via-white/70 to-transparent" />
-        <span className="relative sm:hidden">Free audit</span>
-        <span className="relative hidden sm:inline">Get my free audit</span>
-        <span className={`relative grid size-8 place-items-center rounded-full transition-transform group-hover:translate-x-1 ${dark ? "bg-lime text-black" : "bg-black text-lime"}`}>
-          <ArrowRight className="size-4" />
-        </span>
-      </button>
-    </form>
-  );
-}
+const WA = waLink("Hi SMEmarket, I'd like to talk about a new website.");
 
 /** A small card that drifts a little as the page scrolls past. Purely decorative. */
 function Drift({ speed = 1, className = "", children }: { speed?: number; className?: string; children: React.ReactNode }) {
@@ -187,7 +141,7 @@ export function Hero() {
           Website design and development that pays for itself. <span className="text-white">Shopify, WordPress and custom builds</span>, made in-house to turn your visitors into enquiries and sales, with every one tracked.
         </p>
         <div className="mt-7 flex w-full animate-[pageIn_.9s_cubic-bezier(.16,1,.3,1)_.45s_both] flex-col items-center">
-          <AuditBar className="max-w-[560px]" />
+          <DesignBar className="max-w-[560px]" />
           <div className="mt-5 flex justify-center">
             <a
               href={WA}
@@ -206,11 +160,11 @@ export function Hero() {
             <span className="inline-flex items-center gap-1.5">
               <Check className="size-4 text-lime" strokeWidth={3} />
               <span>
-                Free<span className="hidden sm:inline">, no obligation</span>
+                Free<span className="hidden sm:inline">, no sign-up</span>
               </span>
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Check className="size-4 text-lime" strokeWidth={3} /> Reply in 1 business day
+              <Check className="size-4 text-lime" strokeWidth={3} /> See it in under a minute
             </span>
           </p>
         </div>
@@ -245,7 +199,8 @@ function Frame({ url, children }: { url: string; children: React.ReactNode }) {
   );
 }
 
-export function Difference() {
+/** Before and after, side by side: the opening of the work section. */
+function Difference() {
   // below lg the two sites would stack into a very long scroll: show one, with a switch
   const [side, setSide] = useState<0 | 1>(0);
   const [touched, setTouched] = useState(false);
@@ -269,8 +224,7 @@ export function Difference() {
     setSide(n);
   };
   return (
-    <section className="bg-paper py-16 sm:py-24 md:py-36">
-      <div className="container-x">
+    <div>
         <div className="mx-auto max-w-[900px] text-center">
           <SplitHeading className="display text-[clamp(2.6rem,6vw,6rem)] leading-[0.92]">Same business. Different <em className="accent">website.</em></SplitHeading>
           <p className="mx-auto mt-4 max-w-[34ch] text-[16px] leading-relaxed text-ink-2 sm:hidden">Same visitors, ten times the enquiries. Here&apos;s what changes.</p>
@@ -347,9 +301,7 @@ export function Difference() {
             </Drift>
           </div>
         </div>
-        <CtaRow line="Find out where your site is leaking customers." sub="Free audit from our specialists. Clear fixes, in one business day." />
-      </div>
-    </section>
+    </div>
   );
 }
 
@@ -380,131 +332,86 @@ function InView({ src, poster, label }: { src: string; poster: string; label: st
   return <video ref={ref} src={src} poster={poster} muted loop playsInline disablePictureInPicture preload="none" aria-label={label} className="absolute inset-0 size-full object-cover object-top" />;
 }
 
-/** On phones the brief and the build list fold away behind one tap; from tablets up they are always open. */
-function Story({ children }: { children: React.ReactNode }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <div className={open ? "animate-[cxRise_.4s_cubic-bezier(.16,1,.3,1)_both]" : "max-sm:hidden"}>{children}</div>
-      <button onClick={() => setOpen((o) => !o)} aria-expanded={open} className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-medium text-white/60 sm:hidden">
-        {open ? "Show less" : "Read the story"}
-        <ChevronDown className={`size-4 transition-transform ${open ? "rotate-180" : ""}`} />
-      </button>
-    </>
-  );
-}
-
+/** The live work as one showcase: the list of projects beside one player, moving on by itself until someone picks one. */
 export function Work() {
+  const [at, setAt] = useState(0);
+  const [held, setHeld] = useState(false); // someone picked a project: stop moving on
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (held || !box.current) return;
+    let t = 0;
+    const io = new IntersectionObserver(([e]) => {
+      clearInterval(t);
+      if (e.isIntersecting) t = window.setInterval(() => setAt((n) => (n + 1) % WORK.length), 9000);
+    }, { threshold: 0.4 });
+    io.observe(box.current);
+    return () => {
+      clearInterval(t);
+      io.disconnect();
+    };
+  }, [held]);
+  const pick = (n: number) => {
+    setHeld(true);
+    setAt(n);
+  };
+  const w = WORK[at];
+
   return (
-    <section id="work" className="scroll-mt-20 bg-paper-2 py-16 sm:py-24 md:py-36">
+    <section id="work" className="scroll-mt-20 bg-paper-2 py-16 sm:py-24 md:py-32">
       <div className="container-x">
-        <div className="grid gap-4 sm:gap-8 lg:grid-cols-12 lg:items-end">
+        <Difference />
+
+        <div className="mt-20 grid gap-4 sm:mt-28 sm:gap-8 md:mt-36 lg:grid-cols-12 lg:items-end">
           <SplitHeading className="display text-[clamp(2.6rem,6vw,6rem)] leading-[0.92] lg:col-span-7">Built by us. <em className="accent">Selling</em> right now.</SplitHeading>
-          <div className="lg:col-span-5">
-            <p className="text-[16px] leading-relaxed text-ink-2 sm:hidden">Live sites we planned, wrote, designed and built. <span className="text-white">Swipe through them.</span></p>
-            <p className="hidden text-[18px] leading-relaxed text-ink-2 sm:block">
-              Every one of these started with a brief like yours: <span className="text-white">a business that wanted more from its website.</span> We planned, wrote, designed and built each one, and they&apos;re live and selling today.
-            </p>
-            <p className="mt-5 hidden flex-wrap gap-2 text-[13px] sm:flex">
-              {["Heritage food", "Footwear", "Restaurants", "Wellness", "Supplements"].map((t) => (
-                <span key={t} className="rounded-full bg-white/[.05] px-3 py-1.5 text-white/65 ring-1 ring-white/10">{t}</span>
-              ))}
-            </p>
+          <p className="text-[16px] leading-relaxed text-ink-2 sm:text-[18px] lg:col-span-5">
+            Live sites we planned, wrote, designed and built. <span className="text-white">Every one started with a brief like yours.</span>
+          </p>
+        </div>
+
+        <div ref={box} className="mx-auto mt-8 max-w-[1100px] sm:mt-14">
+          {/* the player */}
+          <a href={w.url} target="_blank" rel="noopener noreferrer" aria-label={`${w.name}, open the live site`} className="block overflow-hidden rounded-[18px] bg-[#1b1b1b] p-[6px] shadow-[0_50px_100px_-40px_rgba(0,0,0,1)] ring-1 ring-white/10">
+            <div className="relative aspect-video overflow-hidden rounded-[12px] bg-black">
+              {w.video ? (
+                <InView key={w.k} src={`/videos/site-${w.k}.webm`} poster={`/images/poster-${w.k}.jpg`} label={`${w.name} live site, being browsed`} />
+              ) : (
+                <Image key={w.k} src={img(w.img)} alt={`${w.name}, designed and built by our team`} fill quality={90} sizes="(min-width:1024px) 1100px, 94vw" className="object-cover object-top" />
+              )}
+            </div>
+          </a>
+
+          {/* the projects, as plain names; the chosen one's result underneath */}
+          <div role="tablist" aria-label="Our work" className="-mx-4 mt-6 flex gap-x-7 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0">
+            {WORK.map((p, n) => (
+              <button key={p.k} role="tab" aria-selected={n === at} onClick={() => pick(n)} className={`shrink-0 border-b-2 pb-2 text-[15px] font-medium transition sm:text-[16px] ${n === at ? "border-lime text-white" : "border-transparent text-white/40 hover:text-white/75"}`}>
+                {p.name}
+              </button>
+            ))}
           </div>
+          <p className="mx-auto mt-5 max-w-[56ch] text-center text-[15.5px] leading-relaxed text-white/60 sm:text-[17px]">
+            {w.result}{" "}
+            <a href={w.url} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap font-medium text-white underline decoration-white/25 underline-offset-4 transition hover:text-lime">
+              Visit the live site <ArrowUpRight className="inline size-4" />
+            </a>
+          </p>
         </div>
-
-        <div className="swipe-row mt-8 sm:mt-16 sm:space-y-20 md:mt-24 md:space-y-28">
-          {WORK.map((w, n) => (
-            <article key={w.k} className="grid content-start items-center gap-5 max-sm:rounded-[24px] max-sm:bg-paper max-sm:p-2.5 max-sm:pb-5 max-sm:ring-1 max-sm:ring-white/10 sm:gap-10 lg:grid-cols-12 lg:gap-14">
-              {/* the site itself */}
-              <a href={w.url} target="_blank" rel="noopener noreferrer" className={`group block lg:col-span-7 ${n % 2 ? "lg:order-2" : ""}`}>
-                <div className="overflow-hidden rounded-[18px] bg-[#1b1b1b] p-[6px] shadow-[0_50px_100px_-40px_rgba(0,0,0,1)] ring-1 ring-white/10 transition duration-700 group-hover:ring-lime/40">
-                  <div className="flex items-center gap-1.5 px-3 pb-2.5 pt-1.5 max-sm:hidden">
-                    <span className="size-2.5 rounded-full bg-white/15" />
-                    <span className="size-2.5 rounded-full bg-white/15" />
-                    <span className="size-2.5 rounded-full bg-white/15" />
-                    <span className="ml-3 truncate font-mono text-[11.5px] text-white/45">
-                      <span className="text-lime/70">https://</span>
-                      {w.host}
-                    </span>
-                    <span className="ml-auto inline-flex items-center gap-1.5 text-[11.5px] text-white/50">
-                      <span className="size-1.5 animate-pulse rounded-full bg-lime" /> Live
-                    </span>
-                  </div>
-                  <div className="relative aspect-video overflow-hidden rounded-[12px] bg-black">
-                    {w.video ? (
-                      <InView src={`/videos/site-${w.k}.webm`} poster={`/images/poster-${w.k}.jpg`} label={`${w.name} live site, being browsed`} />
-                    ) : (
-                      <Image src={img(w.img)} alt={`${w.name}, designed and built by our team`} fill quality={90} sizes="(min-width:1024px) 58vw, 94vw" className="object-cover object-top transition-transform duration-[1.4s] ease-out-expo group-hover:scale-[1.03]" />
-                    )}
-                  </div>
-                </div>
-              </a>
-
-              {/* the story */}
-              <div className={`max-sm:px-2.5 lg:col-span-5 ${n % 2 ? "lg:order-1" : ""}`}>
-                <p className="flex items-center gap-3 text-[14px] text-white/50">
-                  <span className="font-medium text-lime">0{n + 1}</span>
-                  <span className="h-px w-8 bg-white/20" />
-                  {w.industry}
-                </p>
-                <h3 className="mt-3 text-[clamp(1.75rem,3.4vw,3rem)] font-medium leading-none tracking-[-0.05em] sm:mt-4">{w.name}</h3>
-                {/* the headline result comes first on phones */}
-                <p className="mt-4 rounded-2xl bg-lime/[.08] px-4 py-3 text-[15px] font-medium leading-snug text-lime ring-1 ring-lime/20 sm:hidden">{w.result}</p>
-                <Story>
-                <p className="mt-5 text-[13px] font-semibold uppercase tracking-[0.12em] text-white/40">The brief</p>
-                <p className="mt-2 text-[15.5px] leading-relaxed text-white/75 sm:text-[17px]">{w.challenge}</p>
-                <p className="mt-7 text-[13px] font-semibold uppercase tracking-[0.12em] text-white/40">What we built</p>
-                <ul className="mt-3 space-y-2.5">
-                  {w.built.map((b) => (
-                    <li key={b} className="flex items-start gap-3 text-[15px] leading-snug sm:text-[16px]">
-                      <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-lime text-black">
-                        <Check className="size-3" strokeWidth={3.5} />
-                      </span>
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-7 hidden rounded-2xl bg-lime/[.08] px-5 py-4 text-[16px] font-medium leading-snug text-lime ring-1 ring-lime/20 sm:block">{w.result}</p>
-                <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-                  <span className="flex flex-wrap gap-1.5">
-                    {w.scope.map((t) => (
-                      <span key={t} className="rounded-full bg-white/[.05] px-2.5 py-1 text-[12px] text-white/60 ring-1 ring-white/10">{t}</span>
-                    ))}
-                  </span>
-                </div>
-                </Story>
-                <div className="mt-5 grid grid-cols-2 gap-2 sm:mt-7 sm:flex sm:flex-wrap sm:items-center sm:gap-5">
-                  <a href={w.url} target="_blank" rel="noopener noreferrer" className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-4 text-[14.5px] font-semibold text-black transition hover:bg-lime sm:px-5 sm:text-[15px]">
-                    <span className="sm:hidden">Live site</span>
-                    <span className="hidden sm:inline">Visit the live site</span> <ArrowUpRight className="size-4 transition group-hover:rotate-45" />
-                  </a>
-                  <button onClick={() => prefill("marketing", `I'd like a site like ${w.name}. `, "New website")} className="inline-flex h-12 items-center justify-center rounded-full text-[14.5px] font-medium text-white/80 ring-1 ring-white/15 transition hover:text-lime sm:h-auto sm:text-[15px] sm:text-white/70 sm:underline sm:decoration-white/25 sm:underline-offset-4 sm:ring-0 sm:hover:decoration-lime">
-                    <span className="sm:hidden">One like this</span>
-                    <span className="hidden sm:inline">I want one like this</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-        <CtaRow line="Your site could be next on this list." sub="Start with a free audit, or tell us what you're planning." />
+        <CtaRow line="Your site could be next on this list." sub="See your new homepage first. It takes under a minute, and it's free." />
       </div>
     </section>
   );
 }
 
-/* ───────────────────────── 4 · three steps ───────────────────────── */
+/* ───────────────────────── 4 · how it works ───────────────────────── */
 
 const STEPS = [
-  { i: ScanSearch, t: "Free audit", m: "Send your site. Get your fix list in one business day.", d: "Send us your site. Within one business day you get a clear list of what's costing you customers, and what to fix first." },
-  { i: PenTool, t: "We build it", m: "We write, design and build it. You approve each stage.", d: "Our team writes, designs and builds it on Shopify, WordPress or custom. You approve every stage. We handle everything else." },
+  { i: MonitorSmartphone, t: "See your new homepage", m: "Type your website. See it redesigned in under a minute.", d: "Type your website and see your new homepage, in your own logo, fonts and colours, in under a minute. Free." },
+  { i: PenTool, t: "We build it", m: "We write, design and build it. You approve each stage.", d: "One project lead, with our writers, designers and engineers, on Shopify, WordPress or custom. You approve every stage." },
   { i: TrendingUp, t: "You get more customers", m: "Live, fast on every phone, every enquiry tracked.", d: "Live on your domain, fast on every phone, with every enquiry and sale tracked, so you see the return." },
 ];
 
 export function Steps() {
   return (
-    <section className="bg-paper-2 py-16 sm:py-24 md:py-36">
+    <section id="process" className="scroll-mt-4 bg-paper pb-6 pt-16 sm:pt-24 md:pt-32">
       <div className="container-x">
         <SplitHeading className="display mx-auto max-w-[14ch] text-center text-[clamp(2.6rem,6vw,6rem)] leading-[0.92]">Three steps. The first one&apos;s <em className="accent">free.</em></SplitHeading>
         <ol className="relative mt-8 grid gap-5 sm:mt-16 sm:gap-12 md:grid-cols-3 md:gap-8">
@@ -512,7 +419,7 @@ export function Steps() {
           <span aria-hidden className="absolute left-[16%] right-[16%] top-8 hidden h-px bg-gradient-to-r from-lime via-lime/30 to-white/15 md:block" />
           {STEPS.map((s, i) => (
             <li key={s.t} className="relative grid grid-cols-[48px_1fr] gap-x-4 text-left sm:block sm:text-center">
-              <span className={`relative grid size-12 place-items-center sm:mx-auto sm:size-16 rounded-full text-[22px] font-semibold ${i === 0 ? "bg-lime text-black shadow-[0_0_50px_-8px_rgba(212,255,63,.7)]" : "bg-paper-2 text-white ring-1 ring-white/20"}`}>
+              <span className={`relative grid size-12 place-items-center sm:mx-auto sm:size-16 rounded-full text-[22px] font-semibold ${i === 0 ? "bg-lime text-black shadow-[0_0_50px_-8px_rgba(212,255,63,.7)]" : "bg-paper text-white ring-1 ring-white/20"}`}>
                 <s.i className="size-5 sm:size-6" />
               </span>
               <span>
@@ -524,55 +431,45 @@ export function Steps() {
             </li>
           ))}
         </ol>
-        <CtaPair center className="mt-10 sm:mt-16" />
+
+        {/* the team promise: who does the work, and what stays theirs */}
+        <div className="mx-auto mt-12 flex max-w-[980px] flex-col gap-4 rounded-[24px] bg-white/[.04] px-5 py-5 ring-1 ring-white/10 sm:mt-16 sm:px-8 sm:py-6 md:flex-row md:items-center md:justify-between">
+          <span>
+            <span className="block text-[19px] font-semibold leading-tight tracking-[-0.03em] sm:text-[22px]">Your part: a few calls and your <span className="text-lime">approvals.</span></span>
+            <span className="mt-1 block text-[15px] text-white/55">One project lead runs everything. Everything else is on us.</span>
+          </span>
+          <ul className="flex flex-wrap gap-2">
+            {(
+              [
+                [KeyRound, "You own everything"],
+                [PenLine, "Edit it yourself"],
+                [ShieldCheck, "No lock-in"],
+              ] as const
+            ).map(([I, t]) => (
+              <li key={t} className="flex items-center gap-2 whitespace-nowrap rounded-full bg-white/[.05] px-3.5 py-2 text-[14px] font-medium ring-1 ring-white/10">
+                <I className="size-4 text-lime" /> {t}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
 }
 
-/* ───────────────────────── 5 · the free audit ───────────────────────── */
+/* ───────────────────────── 5 · the last push: design it now ───────────────────────── */
 
-export function Offer() {
+export function DesignBand() {
   return (
-    <section className="bg-paper py-12 sm:py-20 md:py-28">
+    <section className="bg-paper pb-16 pt-10 sm:pb-24 sm:pt-14 md:pb-28">
       <div className="container-x">
-        <div className="relative overflow-hidden rounded-[28px] bg-lime px-5 py-8 text-black sm:rounded-[32px] sm:px-6 sm:py-10 md:px-12 md:py-12">
-          <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-8 sm:gap-10 lg:grid-cols-12">
-            <div className="min-w-0 lg:col-span-7">
-              <p className="inline-flex items-center gap-2 rounded-full bg-black px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-lime">
-                <ScanSearch className="size-3.5" /> Free website audit
-              </p>
-              <p className="display mt-5 text-[clamp(2.2rem,4vw,3.6rem)] leading-[0.95]">See what your website is <em className="accent">costing</em> you.</p>
-              <p className="mt-3 text-[16px] leading-snug text-black/70 sm:hidden">Our specialists show you what&apos;s stopping visitors buying, and what to fix first. Free.</p>
-              <p className="mt-4 hidden max-w-[46ch] text-[17px] leading-relaxed text-black/70 sm:block">Send us your website. Our specialists go through it page by page and show you exactly what&apos;s stopping visitors from buying or enquiring, and what to fix first. Free, no strings, yours to keep.</p>
-              <AuditBar dark className="mt-7" />
-              <a href={WA} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 pl-2 text-[15px] font-semibold text-black/75 underline decoration-black/25 underline-offset-4 transition hover:text-black">
-                <MessageCircle className="size-4 shrink-0" /> Prefer WhatsApp?<span className="hidden sm:inline"> Send us your link there</span>
-              </a>
-            </div>
-
-            {/* a peek at the report */}
-            <div className="min-w-0 lg:col-span-5">
-              <div className="mx-auto max-w-[400px] rotate-[2deg] rounded-[20px] bg-[#0b0b0b] p-5 text-white shadow-[0_40px_80px_-30px_rgba(0,0,0,.6)]">
-                <div className="flex items-center justify-between text-[11px] text-white/45">
-                  <span className="font-semibold text-white">Your audit</span>
-                  <span>yourbusiness.ae</span>
-                </div>
-                <div className="mt-4 flex items-end gap-3">
-                  <span className="text-[48px] font-medium leading-none tracking-[-0.06em] text-[#ff7a5c]">38</span>
-                  <span className="pb-1.5 text-[12.5px] leading-snug text-white/55">/100 at turning visitors into customers</span>
-                </div>
-                <ol className="mt-4 space-y-2">
-                  {["Headline doesn't say what you sell", "Quote form asks for 9 things", "No WhatsApp button on mobile"].map((t, i) => (
-                    <li key={t} className="flex items-center gap-2.5 text-[13px]">
-                      <span className="grid size-5 shrink-0 place-items-center rounded-full bg-lime text-[10px] font-bold text-black">{i + 1}</span>
-                      {t}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            </div>
-          </div>
+        <div className="relative overflow-hidden rounded-[28px] bg-lime px-5 py-10 text-center text-black sm:rounded-[32px] sm:px-8 sm:py-14 md:py-20">
+          <p className="display mx-auto max-w-[16ch] text-[clamp(2.4rem,5vw,4.6rem)] leading-[0.95]">See your new homepage <em className="accent">now.</em></p>
+          <p className="mx-auto mt-4 max-w-[46ch] text-[16px] leading-relaxed text-black/70 sm:text-[17px]">Your logo, your fonts, your colours and your products, redesigned to sell. Free, in under a minute, no sign-up.</p>
+          <DesignBar dark className="mx-auto mt-8" />
+          <a href={WA} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-[15px] font-semibold text-black/75 underline decoration-black/25 underline-offset-4 transition hover:text-black">
+            <MessageCircle className="size-4 shrink-0" /> Rather talk? WhatsApp a project lead
+          </a>
         </div>
       </div>
     </section>

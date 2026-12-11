@@ -2,9 +2,16 @@
 
 export interface Env {
   DB: D1Database;
+  /** the site's own static files (Pages) */
+  ASSETS?: Fetcher;
   ADMIN_EMAILS?: string;
   /** optional: Google Places (New) key. Without it the directory searches OpenStreetMap. */
   GOOGLE_PLACES_KEY?: string;
+  /** "Design my website" (/webstudio): Grok writes the brief and Grok Imagine paints the screenshots. Same key as Growth Studio. */
+  XAI_API_KEY?: string;
+  /** optional overrides: the text model (default grok-4.20-0309-non-reasoning) and the image model (default grok-imagine-image-2.0) */
+  XAI_MODEL?: string;
+  XAI_IMAGE_MODEL?: string;
 }
 
 export type User = { id: string; name: string; email: string; phone: string | null; role: "user" | "admin"; created_at: number };

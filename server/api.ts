@@ -1,7 +1,8 @@
 import { currentUser, endSession, login, requireAdmin, requireUser, signup, startSession } from "./auth";
 import { searchDirectory } from "./directory";
 import { getFile, putFile } from "./files";
-import { type Env, type User, HttpError, body, fail, id, isEmail, json, now, num, str } from "./util";
+import { type SiteRead, cleanUrl, design, heroArt, readSite } from "./preview";
+import { type Env, type User, HttpError, body, fail, id, isEmail, json, now, num, sha256, str } from "./util";
 
 /*
  * SMEmarket marketplace API. One router for everything under /api.
@@ -502,6 +503,89 @@ route("POST", "leads", async ({ req, env }) => {
     .run();
   if (str(b.email, 200)) await saveEmail(env, { ...b, site: new URL(req.url).hostname, form: `${type} form`, submitted: true }).catch(() => {});
   return json({ ok: true });
+});
+
+/* ───────────── "Design my website" previews (/webstudio) ───────────── */
+
+const DAY = 86_400_000;
+/** new designs one visitor can ask for in a day (a cached domain doesn't count) */
+const PREVIEWS_PER_DAY = 6;
+
+route("POST", "preview", async ({ req, env }) => {
+  const b = await body(req);
+  const clean = cleanUrl(str(b.url, 300));
+  const name = str(b.name, 80);
+  const about = str(b.about, 300);
+  if (!clean && !name) fail(400, "Type your website address, like yourbusiness.com");
+  const domain = clean?.domain || `name:${name.toLowerCase()}`;
+
+  // the same site within a week gets the same design back, instantly
+  if (!about) {
+    const hit = await env.DB.prepare("SELECT id, spec FROM previews WHERE domain = ? AND created_at > ? ORDER BY created_at DESC LIMIT 1").bind(domain, now() - 7 * DAY).first<{ id: string; spec: string }>();
+    if (hit && hit.spec.includes('"layout"')) return json({ id: hit.id, ...JSON.parse(hit.spec) });
+  }
+
+  const ip = await sha256(`${req.headers.get("cf-connecting-ip") || "local"}:preview`);
+  const used = await env.DB.prepare("SELECT COUNT(*) AS n FROM previews WHERE ip = ? AND created_at > ?").bind(ip, now() - DAY).first<{ n: number }>();
+  if ((used?.n || 0) >= PREVIEWS_PER_DAY) fail(429, "You've made a few designs today. Message us on WhatsApp and a designer will make the next one with you.");
+
+  let site: SiteRead;
+  if (clean && !about) {
+    try {
+      site = await readSite(clean.url);
+    } catch {
+      return json({ unreadable: true, domain: clean.domain }, { status: 422 });
+    }
+    // a site that is all script (nothing to read) is treated as unreadable too
+    if (!site.headings.length && !site.paragraphs.length && !site.description) return json({ unreadable: true, domain: clean.domain }, { status: 422 });
+  } else {
+    site = { url: clean?.url || "", domain: clean?.domain || "", title: name, description: about, siteName: name, logo: null, icon: null, themeColor: null, colors: [], neutrals: [], headings: [], nav: [], paragraphs: about ? [about] : [], images: [], phone: null, email: null, logoLight: false, logoColours: [], fonts: { families: [], google: [], faces: [] } };
+  }
+
+  // Grok looks at their site, fonts, logo and photos and writes the page as a spec; Grok Imagine paints the hero visual from their photos
+  if (!env.XAI_API_KEY) fail(503, "Design previews aren't switched on yet. Message us on WhatsApp and a designer will make one for you.");
+  const pid = id(9);
+  let data;
+  try {
+    const d = await design(env, site);
+    const art = await heroArt(env, d.spec.layout, d.art, d.assets);
+    await putFile(env, `preview/${pid}/art`, art, "image/jpeg");
+    data = { ...d.spec, domain: site.domain || name };
+  } catch (e) {
+    console.log("preview failed", (e as Error).message);
+    fail(502, "We couldn't design it just now. Please try again in a minute, or message us on WhatsApp.");
+  }
+  await env.DB.prepare("INSERT INTO previews (id, domain, url, spec, source, ip, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)")
+    .bind(pid, domain, site.url || name, JSON.stringify(data), "grok", ip, now())
+    .run();
+  return json({ id: pid, ...data });
+});
+
+/** A design's hero visual ("art"), or one of their web font files ("f0".."f9"): the ids are random and these never change. */
+route("GET", "preview/:id/:file", async ({ env, params }) => {
+  const cache = { "cache-control": "public, max-age=604800, immutable" };
+  if (params[1] === "art") {
+    const f = await getFile(env, `preview/${params[0]}/art`);
+    if (!f) fail(404, "That design has expired.");
+    return new Response(f!.body, { headers: { "content-type": f!.type, ...cache } });
+  }
+  // their fonts come through us, because most sites only let their own pages load them; only files named in the design
+  const n = params[1].match(/^f(\d)$/)?.[1];
+  if (n === undefined) fail(404, "Not found.");
+  const row = await env.DB.prepare("SELECT spec FROM previews WHERE id = ?").bind(params[0]).first<{ spec: string }>();
+  const src = row ? (JSON.parse(row.spec) as { fonts?: { faces?: { src: string }[] } }).fonts?.faces?.[Number(n)]?.src : null;
+  if (!src || !cleanUrl(src)) fail(404, "Not found.");
+  const res = await fetch(src!, { signal: AbortSignal.timeout(8000), headers: { "user-agent": "Mozilla/5.0 (compatible; SMEmarketPreview/1.0)" } });
+  const len = Number(res.headers.get("content-length") || 0);
+  if (!res.ok || len > 2_000_000) fail(404, "Not found.");
+  const ext = src!.match(/\.(woff2?|ttf|otf)/i)?.[1]?.toLowerCase() || "woff2";
+  return new Response(res.body, { headers: { "content-type": ext === "ttf" ? "font/ttf" : ext === "otf" ? "font/otf" : `font/${ext}`, ...cache } });
+});
+
+route("GET", "preview/:id", async ({ env, params }) => {
+  const row = await env.DB.prepare("SELECT id, spec FROM previews WHERE id = ?").bind(params[0]).first<{ id: string; spec: string }>();
+  if (!row) fail(404, "That design has expired.");
+  return json({ id: row!.id, ...JSON.parse(row!.spec) });
 });
 
 /* ───────────── email bank (every email typed on our sites, sent or not) ───────────── */

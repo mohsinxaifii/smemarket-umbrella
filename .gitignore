@@ -50,3 +50,6 @@ next-env.d.ts
 .wrangler/
 
 /.next-local/
+
+# local Pages Functions secrets (wrangler)
+.dev.vars
