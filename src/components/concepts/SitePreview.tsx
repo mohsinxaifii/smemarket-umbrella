@@ -182,19 +182,20 @@ function HeroDesktop({ d, p }: { d: Spec; p: Pal }) {
 
   if (d.layout === "cinematic")
     return (
-      <section style={{ position: "relative", height: 880, overflow: "hidden", background: p.bg }}>
+      <section style={{ position: "relative", minHeight: 880, display: "flex", flexDirection: "column", overflow: "hidden", background: p.bg }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={art(d)} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "70% center" }} />
         <div style={{ position: "absolute", inset: 0, background: `linear-gradient(90deg, ${p.bg} 0%, ${alpha(p.bg, 0.92)} 30%, ${alpha(p.bg, 0.35)} 58%, ${alpha(p.bg, 0)} 75%)` }} />
         <div style={{ position: "absolute", inset: "auto 0 0 0", height: 160, background: `linear-gradient(0deg, ${alpha(p.bg, 0.85)}, ${alpha(p.bg, 0)})` }} />
         <Header d={d} p={p} onDark={p.dark} over />
-        <div style={{ position: "relative", zIndex: 2, display: "grid", gap: 30, maxWidth: 660, padding: "210px 0 0 64px" }}>
+        <div style={{ position: "relative", zIndex: 2, display: "grid", gap: 30, maxWidth: 660, padding: "210px 0 56px 64px" }}>
           <Eyebrow d={d} p={p} />
           <Headline d={d} p={p} size={86} />
           {sub(540)}
           <Buttons d={d} p={p} />
         </div>
-        <div style={{ position: "absolute", zIndex: 2, left: 64, right: 64, bottom: 44, display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: `1px solid ${p.line}`, paddingTop: 24 }}>
+        {/* in the flow, not pinned: a long headline pushes it down instead of running into it */}
+        <div style={{ position: "relative", zIndex: 2, margin: "auto 64px 44px", display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: `1px solid ${p.line}`, paddingTop: 24 }}>
           <Proof d={d} p={p} />
           {d.services[0] && <span style={{ fontFamily: fam(d.fonts.body, false), fontSize: 14, color: p.muted }}>Scroll to explore ↓</span>}
         </div>

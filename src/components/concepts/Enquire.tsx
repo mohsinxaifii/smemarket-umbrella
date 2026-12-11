@@ -5,6 +5,7 @@ import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { goDesign, openDesign } from "./DesignPreview";
 import { waLink } from "@/lib/site";
 import { submitLead, isPhone, isEmail } from "@/lib/leads";
+import { getLenis } from "@/components/layout/SmoothScroll";
 
 
 /**
@@ -172,10 +173,12 @@ export function EnquiryPopup({ delay = 10000 }: { delay?: number }) {
     const root = document.documentElement;
     const was = root.style.overflow;
     root.style.overflow = "hidden";
+    getLenis()?.stop();
     return () => {
       clearTimeout(ft);
       window.removeEventListener("keydown", esc);
       root.style.overflow = was;
+      getLenis()?.start();
     };
   }, [open]);
 
@@ -245,6 +248,7 @@ export function EnquiryPopup({ delay = 10000 }: { delay?: number }) {
       <button aria-label="Close" tabIndex={-1} onClick={close} className="fixed inset-0 animate-[pageIn_.4s_ease_both] bg-black/80 backdrop-blur-md" />
       <div
         ref={sheet}
+        data-lenis-prevent
         className="relative max-h-[92dvh] w-full max-w-[1040px] animate-[sheetUp_.5s_cubic-bezier(.16,1,.3,1)_both] overflow-y-auto overscroll-contain rounded-t-[28px] bg-[#0b0b0b] shadow-[0_40px_120px_-30px_rgba(0,0,0,.9)] ring-1 ring-lime/25 sm:my-auto sm:max-h-none sm:animate-[popIn_.7s_cubic-bezier(.16,1,.3,1)_both] sm:overflow-hidden sm:rounded-[30px] lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]"
       >
         {/* phones: a grab handle to swipe the sheet away */}

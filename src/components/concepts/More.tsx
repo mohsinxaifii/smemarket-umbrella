@@ -94,7 +94,7 @@ const PLAT_LOGOS: LogoKey[] = ["shopify", "wordpress", "woocommerce", "nextdotjs
 function Included() {
   return (
     <div id="included" className="relative mt-16 scroll-mt-4 sm:mt-24 md:mt-32">
-      <div aria-hidden className="pointer-events-none absolute -right-40 top-1/3 size-[620px] rounded-full bg-lime/[.06] blur-[120px]" />
+      <div aria-hidden className="pointer-events-none absolute -right-40 top-1/3 hidden size-[620px] rounded-full bg-lime/[.06] blur-[120px] lg:block" />
       <div className="relative grid items-center gap-8 sm:gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <p className="text-[15px] text-lime">Everything included</p>

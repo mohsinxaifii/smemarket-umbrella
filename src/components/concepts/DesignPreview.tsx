@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowRight, Check, Globe, Loader2, Lock, MonitorSmartphone, X } from "lucide-react";
+import { getLenis } from "@/components/layout/SmoothScroll";
+import { ArrowRight, Check, Globe, Loader2, Lock, Monitor, MonitorSmartphone, Smartphone, X } from "lucide-react";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { waLink } from "@/lib/site";
 import { submitLead, isPhone, isEmail } from "@/lib/leads";
@@ -104,6 +105,18 @@ export function DesignStudio() {
   const [st, setSt] = useState<State>({ s: "closed" });
   const [step, setStep] = useState(0);
   const [sent, setSent] = useState(false);
+  // phones and tablets: once the "build it" form is on screen, the sticky button below steps aside
+  const formRef = useRef<HTMLElement>(null);
+  const [formSeen, setFormSeen] = useState(false);
+  const ready = st.s === "ready";
+  useEffect(() => {
+    const el = formRef.current;
+    if (!ready || !el) return;
+    // "seen" once the form reaches the upper half of the screen, not when its top edge first peeks in
+    const io = new IntersectionObserver(([e]) => setFormSeen(e.isIntersecting), { rootMargin: "0px 0px -50% 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ready]);
   const run = useRef(0);
 
   const start = useCallback(async (url: string, extra?: { name: string; about: string }) => {
@@ -142,13 +155,17 @@ export function DesignStudio() {
   useEffect(() => {
     if (!open) return;
     document.documentElement.dataset.studio = "open"; // the enquiry popup stays away while this is open
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    // the page behind stays put: pause the smooth scroller (it moves the page on wheel even when overflow is hidden)
+    const root = document.documentElement;
+    const prev = root.style.overflow;
+    root.style.overflow = "hidden";
+    getLenis()?.stop();
     const key = (e: KeyboardEvent) => e.key === "Escape" && close();
     window.addEventListener("keydown", key);
     return () => {
       delete document.documentElement.dataset.studio;
-      document.body.style.overflow = prev;
+      root.style.overflow = prev;
+      getLenis()?.start();
       window.removeEventListener("keydown", key);
     };
   }, [open]);
@@ -161,7 +178,7 @@ export function DesignStudio() {
 
   const d = st.s === "ready" ? st.d : null;
   return (
-    <div role="dialog" aria-modal="true" aria-label="Your new homepage" className="fixed inset-0 z-[70] flex flex-col bg-[#060606]/95 backdrop-blur-md">
+    <div role="dialog" aria-modal="true" aria-label="Your new homepage" data-lenis-prevent className="fixed inset-0 z-[70] flex flex-col bg-[#060606]/95 backdrop-blur-md">
       {/* top bar */}
       <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3 sm:px-6">
         <span className="grid size-8 place-items-center rounded-full bg-lime text-black">
@@ -191,13 +208,25 @@ export function DesignStudio() {
         </div>
 
         {/* the side panel: progress, then what changed and the "build it" form */}
-        <aside className="border-t border-white/10 p-5 pb-10 sm:p-6 lg:overflow-y-auto lg:border-l lg:border-t-0">
+        <aside ref={formRef} className="border-t border-white/10 p-5 pb-10 sm:p-6 lg:overflow-y-auto lg:border-l lg:border-t-0">
           {st.s === "loading" && <Progress step={step} />}
           {st.s === "unreadable" && <Unreadable domain={st.domain} onSend={(name, about) => start(st.url, { name, about })} />}
           {st.s === "error" && <Failed message={st.message} />}
           {d && <Build d={d} sent={sent} onSent={() => setSent(true)} onAgain={close} />}
         </aside>
       </div>
+
+      {/* phones and tablets: the form sits below the preview, so keep the way to it in reach */}
+      {d && !sent && !formSeen && (
+        <div className="border-t border-white/10 bg-[#060606] px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 lg:hidden">
+          <button
+            onClick={() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-lime text-[16px] font-semibold text-black active:scale-[.98]"
+          >
+            Build my new website <ArrowRight className="size-4" />
+          </button>
+        </div>
+      )}
     </div>
   );
 }
@@ -426,24 +455,60 @@ function Skeleton() {
 
 /* ───────────────────────── the glimpse ───────────────────────── */
 
-/** The desktop homepage in a browser, the phone version in a phone leaning on its corner. */
+/**
+ * Large screens: the desktop homepage in a browser, the phone version in a phone leaning on its corner.
+ * Phones and tablets: one at a time, with a Phone / Desktop switch; phones open on the phone version.
+ */
 function Glimpse({ d }: { d: Design }) {
-  return (
-    <div className="mx-auto w-full lg:pb-10 lg:pr-[7%]" style={{ maxWidth: "calc((100svh - 170px) * 16 / 10)" }}>
-      <div className="relative">
-        <div className="animate-[pageIn_.9s_cubic-bezier(.16,1,.3,1)_both]">
-          <Browser domain={d.domain}>
-            <SitePreview d={d} aspect={16 / 10} />
-          </Browser>
-        </div>
-        <div className="mx-auto mt-6 w-[62%] max-w-[300px] animate-[pageIn_1s_cubic-bezier(.16,1,.3,1)_.25s_both] lg:absolute lg:-bottom-10 lg:-right-[7%] lg:mt-0 lg:w-[23%]">
-          <div className="rounded-[34px] bg-[#111] p-[7px] shadow-[0_40px_80px_-20px_rgba(0,0,0,.95)] ring-1 ring-white/20 lg:rounded-[28px] lg:p-[6px]">
-            <div className="relative overflow-hidden rounded-[28px] lg:rounded-[22px]">
-              <SitePreview d={d} phone aspect={9 / 19.5} />
-            </div>
-          </div>
-        </div>
+  const [view, setView] = useState<"phone" | "desktop">(() => (typeof window !== "undefined" && window.innerWidth < 640 ? "phone" : "desktop"));
+  const phoneFrame = (
+    <div className="rounded-[34px] bg-[#111] p-[7px] shadow-[0_40px_80px_-20px_rgba(0,0,0,.95)] ring-1 ring-white/20 lg:rounded-[28px] lg:p-[6px]">
+      <div className="relative overflow-hidden rounded-[28px] lg:rounded-[22px]">
+        <SitePreview d={d} phone aspect={9 / 19.5} />
       </div>
     </div>
+  );
+  const browser = (
+    <Browser domain={d.domain}>
+      <SitePreview d={d} aspect={16 / 10} />
+    </Browser>
+  );
+  return (
+    <>
+      {/* phones and tablets */}
+      <div className="lg:hidden">
+        <div role="tablist" aria-label="Preview size" className="mx-auto mb-4 flex w-max rounded-full bg-white/[.06] p-1 ring-1 ring-white/10">
+          {(["phone", "desktop"] as const).map((v) => (
+            <button
+              key={v}
+              role="tab"
+              aria-selected={view === v}
+              onClick={() => setView(v)}
+              className={`flex h-9 items-center gap-2 rounded-full px-4 text-[14px] font-medium transition ${view === v ? "bg-white text-black" : "text-white/60 hover:text-white"}`}
+            >
+              {v === "phone" ? <Smartphone className="size-4" /> : <Monitor className="size-4" />}
+              {v === "phone" ? "Phone" : "Desktop"}
+            </button>
+          ))}
+        </div>
+        {view === "phone" ? (
+          <div key="p" className="mx-auto animate-[pageIn_.5s_cubic-bezier(.16,1,.3,1)_both]" style={{ width: "min(78vw, max(220px, calc((100dvh - 230px) * 9 / 19.5)), 320px)" }}>
+            {phoneFrame}
+          </div>
+        ) : (
+          <div key="d" className="mx-auto w-full animate-[pageIn_.5s_cubic-bezier(.16,1,.3,1)_both]" style={{ maxWidth: "max(calc((100dvh - 230px) * 16 / 10), 560px)" }}>
+            {browser}
+          </div>
+        )}
+      </div>
+
+      {/* large screens */}
+      <div className="mx-auto hidden w-full pb-10 pr-[7%] lg:block" style={{ maxWidth: "calc((100svh - 170px) * 16 / 10)" }}>
+        <div className="relative">
+          <div className="animate-[pageIn_.9s_cubic-bezier(.16,1,.3,1)_both]">{browser}</div>
+          <div className="absolute -bottom-10 -right-[7%] w-[23%] animate-[pageIn_1s_cubic-bezier(.16,1,.3,1)_.25s_both]">{phoneFrame}</div>
+        </div>
+      </div>
+    </>
   );
 }
