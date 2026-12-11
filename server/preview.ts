@@ -440,13 +440,15 @@ Brand, taken from what you are given:
 - displayFont and bodyFont: copy family names exactly from their font list when it has any. Only if it is empty, choose Google Fonts that match their personality (never Inter, Roboto, Arial or Poppins).
 - logoOnDark: look at their logo. True only if it is white or very light.
 
-Copy, in their voice, from their real offer:
-- headline: a clear, specific promise (not "We build brands", not "Welcome to"). highlight: 1-3 words of it.
-- sub: who it is for and what they get.
-- primary: the action their business wants (Shop the range, Book a chair, Get a quote...). secondary: softer (See the menu, Our work...).
-- proof: 3 reassurances their site actually states (delivery, walk-ins, dermatologist tested...).
+Copy: THEIR words, not new ones. Everything a visitor reads must come from their own site (allText, headings, text). You choose, trim and order their best lines; you do not write new claims, benefits or adjectives (no "impeccable", "perfect fit", "premium", "world-class" unless they say it).
+- headline: their own main promise or heading, tightened (not "Welcome to"). highlight: 1-3 words of it.
+- sub: one or two of their own sentences about what they offer, shortened. Keep their wording.
+- eyebrow: a short phrase taken from their site (their tagline, area or category), or empty.
+- primary: the action their site offers (their booking, shop or contact button wording). secondary: softer, also from their site.
+- proof: 3 short phrases copied exactly from their site (e.g. "Free delivery", "Walk-ins welcome"). Fewer if they have fewer.
+- services: 3 of their products or services by their exact names, each line taken from their own description of it, and the photo that shows each (0 if none fits).
+- sectionLabel, sectionTitle, closing: their own words where possible (a heading or call to action from their site).
 - Facts are sacred. Every number, year, time, price, rating, location and claim (premier, best, leading, award-winning, since...) must be written in their text (allText). If it is not there, leave it out: never guess a founding year, team size or rating. When opening hours differ by branch or service, do not quote hours.
-- services: 3 real products or services with a benefit line and the photo that shows each (0 if none fits).
 
 Layout, pick what suits them:
 - cinematic: full-bleed visual, text on its calm left side. Places, services, food, atmosphere.
@@ -595,12 +597,19 @@ export async function design(env: Env, site: SiteRead) {
   );
   // anything Grok wrote that their site does not say (a year, an hour, "premier") is dropped
   const corpus = [site.title, site.description, site.siteName, ...site.headings, ...site.nav, ...site.paragraphs, site.words].join(" ");
-  const ok = (t: string) => grounded(t, corpus);
+  // their facts AND their words: a line made mostly of words their site never uses is Grok's, not theirs
+  const vocab = wordsOf(corpus);
+  const ok = (t: string, min = 0.75) => grounded(t, corpus) && ownWords(t, vocab) >= min;
   const keep = (t: string) => (ok(t) ? t : "");
-  const sentences = (t: string) => (t.match(/[^.!?]+[.!?]*/g) || []).filter(ok).join("").trim();
+  // proof lines are quotes: the exact phrase must be on their page (case and punctuation aside)
+  const flat = (t: string) => ` ${t.toLowerCase().replace(/[^a-z0-9\u00c0-\u024f+%]+/g, " ").trim()} `;
+  const page = flat(corpus);
+  const quoted = (t: string) => page.includes(flat(t));
+  const sentences = (t: string) => (t.match(/[^.!?]+[.!?]*/g) || []).filter((x) => ok(x)).join("").trim();
+  const theirSub = site.paragraphs.find((x) => x.length > 50 && x.length < 220) || site.description.slice(0, 200);
   const firstHeading = site.headings.find((h) => h.length > 8 && h.length < 80 && ok(h)) || site.siteName || site.domain;
   const headlineRaw = s(d.headline, 80);
-  const headline = ok(headlineRaw) ? headlineRaw : firstHeading;
+  const headline = ok(headlineRaw, 0.6) ? headlineRaw : firstHeading;
   const highlight = s(d.highlight, 40);
 
   const spec: Spec = {
@@ -617,14 +626,14 @@ export async function design(env: Env, site: SiteRead) {
     eyebrow: keep(s(d.eyebrow, 50)),
     headline,
     highlight: highlight && headline.toLowerCase().includes(highlight.toLowerCase()) ? highlight : "",
-    sub: sentences(s(d.sub, 200)),
+    sub: sentences(s(d.sub, 200)) || theirSub,
     primary: s(d.primary, 30),
     secondary: s(d.secondary, 30),
-    proof: (d.proof || []).map((t) => s(t, 40)).filter((t) => t && ok(t)).slice(0, 3),
+    proof: (d.proof || []).map((t) => s(t, 40)).filter((t) => t && ok(t, 1) && quoted(t)).slice(0, 3),
     sectionLabel: keep(s(d.sectionLabel, 30)),
-    sectionTitle: keep(s(d.sectionTitle, 70)) || "What we do",
-    services: (d.services || []).slice(0, 3).map((x) => ({ title: s(x.title, 40), line: keep(s(x.line, 110)), image: x.photo >= 1 && x.photo <= photos.length ? photos[x.photo - 1].url : null })),
-    closing: keep(s(d.closing, 80)) || "Ready when you are.",
+    sectionTitle: (ok(s(d.sectionTitle, 70), 0.6) ? s(d.sectionTitle, 70) : "") || "What we do",
+    services: (d.services || []).filter((x) => ok(s(x.title, 40), 0.75)).slice(0, 3).map((x) => ({ title: s(x.title, 40), line: keep(s(x.line, 110)), image: x.photo >= 1 && x.photo <= photos.length ? photos[x.photo - 1].url : null })),
+    closing: (ok(s(d.closing, 80), 0.6) ? s(d.closing, 80) : "") || "Ready when you are.",
     concept: s(d.concept, 300),
     changes: (d.changes || []).map((t) => s(t, 90)).filter(Boolean).slice(0, 3),
     phone: site.phone,
@@ -634,6 +643,18 @@ export async function design(env: Env, site: SiteRead) {
 
 /** Claims that must be on their own site before we print them. */
 const CLAIMS = /\b(premier|best|leading|top[- ]rated|no\.?\s?1|number one|award[- ]?winning|award|finest|trusted by|first|oldest|largest|biggest|official|certified|licensed|guaranteed?|since)\b|#1/gi;
+
+const STOP = new Set("the and for with your our you are from that this into all any can get has have its not out was were will per who what when where how their them they then than more most just only also each every very".split(" "));
+/** Root of a word, so "suits" and "suit", "tailored" and "tailoring" match. */
+const root = (w: string) => w.replace(/(ings?|ed|es|s|ly)$/, "");
+function wordsOf(t: string): Set<string> {
+  return new Set((t.toLowerCase().match(/[a-z\u00c0-\u024f']{3,}/g) || []).map((w) => root(w.replace(/'s?$/, ""))));
+}
+/** Share of a line's meaningful words that their own site also uses (1 for a line with none). */
+export function ownWords(t: string, vocab: Set<string>): number {
+  const ws = [...wordsOf(t)].filter((w) => !STOP.has(w) && w.length > 2);
+  return ws.length ? ws.filter((w) => vocab.has(w)).length / ws.length : 1;
+}
 
 /** True when every number and every big claim in `t` also appears in their own text. */
 export function grounded(t: string, corpus: string): boolean {
