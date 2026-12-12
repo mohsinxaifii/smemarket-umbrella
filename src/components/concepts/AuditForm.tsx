@@ -26,9 +26,11 @@ type FormCopy = {
   /** The label over the website field. */
   siteLabel?: string;
   sitePlaceholder?: string;
+  /** Ask for an email too (optional field). Off keeps the form short. */
+  email?: boolean;
 };
 
-export default function AuditForm({ source, topics = TOPICS, subject = "a new website", button = "Talk to a project lead", who = "A project lead", note: notePh = "What you sell, and what you want the site to do more of.", wa: waHref = WA_AUDIT, siteLabel = "Your website", sitePlaceholder = "yourwebsite.com" }: { source: string } & FormCopy) {
+export default function AuditForm({ source, topics = TOPICS, subject = "a new website", button = "Talk to a project lead", who = "A project lead", note: notePh = "What you sell, and what you want the site to do more of.", wa: waHref = WA_AUDIT, siteLabel = "Your website", sitePlaceholder = "yourwebsite.com", email = true }: { source: string } & FormCopy) {
   const [picked, setPicked] = useState<string[]>([]);
   const [note, setNote] = useState(false);
   const [err, setErr] = useState<Record<string, string>>({});
@@ -157,13 +159,13 @@ export default function AuditForm({ source, topics = TOPICS, subject = "a new we
           <input name="phone" type="tel" inputMode="tel" autoComplete="tel" enterKeyHint="next" placeholder="Your number" aria-invalid={!!err.phone} className={field} />
           {bad("phone")}
         </label>
-        <label className="block sm:col-span-2">
+        {email && <label className="block sm:col-span-2">
           <span className={label}>
             Email <span className="font-normal text-white/35">(optional)</span>
           </span>
           <input name="email" type="email" autoComplete="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint={note ? "next" : "send"} placeholder="you@company.com" aria-invalid={!!err.email} className={field} />
           {bad("email")}
-        </label>
+        </label>}
       </div>
 
       {note ? (

@@ -13,6 +13,7 @@ export default function FormBlock({
   tone,
   wa,
   badge,
+  aside,
   children,
 }: {
   id?: string;
@@ -24,6 +25,8 @@ export default function FormBlock({
   wa: string;
   /** Shown instead of the page's floating character, for pages that don't have one. */
   badge?: React.ReactNode;
+  /** Extra content under the WhatsApp link, for pages that show what the form gets you. */
+  aside?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
@@ -45,6 +48,7 @@ export default function FormBlock({
           <a href={waLink(wa)} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex h-12 items-center gap-2.5 rounded-full bg-[#25D366] sm:mt-6 px-5 text-[15px] font-medium text-white transition hover:brightness-95">
             <WhatsAppIcon className="size-5" /> Rather WhatsApp us?
           </a>
+          {aside}
         </div>
         <div className="min-w-0 rounded-[28px] bg-card p-6 shadow-[0_40px_80px_-60px_rgba(21,19,15,.6)] ring-1 ring-rule md:p-9">{children}</div>
       </div>

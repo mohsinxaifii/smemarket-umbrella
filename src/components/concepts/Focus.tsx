@@ -47,7 +47,67 @@ function Drift({ speed = 1, className = "", children }: { speed?: number; classN
 // the oval is the top layer; "subtract" (source-out in WebKit) removes the lens from it
 const POOL_MASK = "radial-gradient(50% 50% at 50% 50%, #000 55%, transparent 100%), radial-gradient(var(--lr) circle at var(--lx) var(--ly), rgba(0,0,0,.85), rgba(0,0,0,.45) 45%, transparent 100%)";
 
+/** The landing pages' hero frame: the lit field, the dark pool behind the copy, and a stage below it. */
 export function Hero() {
+  return (
+    <HeroShell
+      stage={<Showcase />}
+      copy={
+        <>
+        <a
+          href="#work"
+          className="inline-flex animate-[pageIn_.8s_cubic-bezier(.16,1,.3,1)_both] items-center gap-2.5 whitespace-nowrap rounded-full border border-white/12 bg-black/40 py-1.5 pl-1.5 pr-3.5 text-[13px] sm:gap-3 sm:pr-4 sm:text-[14px] text-white/70 backdrop-blur transition hover:border-lime/40 hover:text-white"
+        >
+          <span className="rounded-full bg-lime px-2.5 py-0.5 text-[12.5px] font-semibold text-black">Up to 10x</span>
+          <span>
+            higher conversion<span className="hidden sm:inline"> rates for our clients</span>
+          </span>
+          <ArrowRight className="size-3.5" />
+        </a>
+        <SplitHeading as="h1" immediate className="display mt-6 text-[clamp(3rem,min(7.2vw,13vh),7.6rem)] leading-[0.95] tracking-[-0.06em]">
+          Websites <span className="text-white/40">built to</span> <em className="accent text-lime">sell.</em>
+        </SplitHeading>
+        <p className="mt-5 max-w-[30ch] animate-[pageIn_.8s_cubic-bezier(.16,1,.3,1)_.3s_both] text-[17px] leading-snug text-white/65 sm:hidden">
+          Shopify, WordPress and custom websites that turn visitors into <span className="text-white">enquiries and sales.</span>
+        </p>
+        <p className="mt-6 hidden max-w-[52ch] animate-[pageIn_.8s_cubic-bezier(.16,1,.3,1)_.3s_both] text-[17px] leading-relaxed text-white/60 sm:block md:text-[19px]">
+          Website design and development that pays for itself. <span className="text-white">Shopify, WordPress and custom builds</span>, made in-house to turn your visitors into enquiries and sales, with every one tracked.
+        </p>
+        <div className="mt-7 flex w-full animate-[pageIn_.9s_cubic-bezier(.16,1,.3,1)_.45s_both] flex-col items-center">
+          <DesignBar className="max-w-[560px]" />
+          <div className="mt-5 flex justify-center">
+            <a
+              href={WA}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex h-11 items-center gap-2.5 rounded-full bg-white/[.06] pl-1.5 pr-4 text-[14.5px] font-medium text-white/85 ring-1 ring-white/15 backdrop-blur transition hover:bg-white/10 hover:text-white hover:ring-[#25D366]/60"
+            >
+              <span className="grid size-8 place-items-center rounded-full bg-[#25D366] text-white">
+                <WhatsAppIcon className="size-[18px]" />
+              </span>
+              or chat with us on WhatsApp
+              <ArrowRight className="size-3.5 text-white/50 transition-transform group-hover:translate-x-0.5" />
+            </a>
+          </div>
+          <p className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px] text-white/55 sm:text-[14px]">
+            <span className="inline-flex items-center gap-1.5">
+              <Check className="size-4 text-lime" strokeWidth={3} />
+              <span>
+                Free<span className="hidden sm:inline">, no sign-up</span>
+              </span>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Check className="size-4 text-lime" strokeWidth={3} /> See it in under a minute
+            </span>
+          </p>
+        </div>
+        </>
+      }
+    />
+  );
+}
+
+export function HeroShell({ copy, stage: show }: { copy: React.ReactNode; stage: React.ReactNode }) {
   const stage = useRef<HTMLDivElement>(null);
   const pool = useRef<HTMLDivElement>(null);
   const hero = useRef<HTMLElement>(null);
@@ -121,58 +181,12 @@ export function Hero() {
             ref={pool}
             style={{ ["--lx" as string]: "-999px", ["--ly" as string]: "-999px", ["--lr" as string]: "0px", maskImage: POOL_MASK, WebkitMaskImage: POOL_MASK, maskComposite: "subtract", WebkitMaskComposite: "source-out" } as React.CSSProperties}
           />
-        <a
-          href="#work"
-          className="inline-flex animate-[pageIn_.8s_cubic-bezier(.16,1,.3,1)_both] items-center gap-2.5 whitespace-nowrap rounded-full border border-white/12 bg-black/40 py-1.5 pl-1.5 pr-3.5 text-[13px] sm:gap-3 sm:pr-4 sm:text-[14px] text-white/70 backdrop-blur transition hover:border-lime/40 hover:text-white"
-        >
-          <span className="rounded-full bg-lime px-2.5 py-0.5 text-[12.5px] font-semibold text-black">Up to 10x</span>
-          <span>
-            higher conversion<span className="hidden sm:inline"> rates for our clients</span>
-          </span>
-          <ArrowRight className="size-3.5" />
-        </a>
-        <SplitHeading as="h1" immediate className="display mt-6 text-[clamp(3rem,min(7.2vw,13vh),7.6rem)] leading-[0.95] tracking-[-0.06em]">
-          Websites <span className="text-white/40">built to</span> <em className="accent text-lime">sell.</em>
-        </SplitHeading>
-        <p className="mt-5 max-w-[30ch] animate-[pageIn_.8s_cubic-bezier(.16,1,.3,1)_.3s_both] text-[17px] leading-snug text-white/65 sm:hidden">
-          Shopify, WordPress and custom websites that turn visitors into <span className="text-white">enquiries and sales.</span>
-        </p>
-        <p className="mt-6 hidden max-w-[52ch] animate-[pageIn_.8s_cubic-bezier(.16,1,.3,1)_.3s_both] text-[17px] leading-relaxed text-white/60 sm:block md:text-[19px]">
-          Website design and development that pays for itself. <span className="text-white">Shopify, WordPress and custom builds</span>, made in-house to turn your visitors into enquiries and sales, with every one tracked.
-        </p>
-        <div className="mt-7 flex w-full animate-[pageIn_.9s_cubic-bezier(.16,1,.3,1)_.45s_both] flex-col items-center">
-          <DesignBar className="max-w-[560px]" />
-          <div className="mt-5 flex justify-center">
-            <a
-              href={WA}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex h-11 items-center gap-2.5 rounded-full bg-white/[.06] pl-1.5 pr-4 text-[14.5px] font-medium text-white/85 ring-1 ring-white/15 backdrop-blur transition hover:bg-white/10 hover:text-white hover:ring-[#25D366]/60"
-            >
-              <span className="grid size-8 place-items-center rounded-full bg-[#25D366] text-white">
-                <WhatsAppIcon className="size-[18px]" />
-              </span>
-              or chat with us on WhatsApp
-              <ArrowRight className="size-3.5 text-white/50 transition-transform group-hover:translate-x-0.5" />
-            </a>
-          </div>
-          <p className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px] text-white/55 sm:text-[14px]">
-            <span className="inline-flex items-center gap-1.5">
-              <Check className="size-4 text-lime" strokeWidth={3} />
-              <span>
-                Free<span className="hidden sm:inline">, no sign-up</span>
-              </span>
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Check className="size-4 text-lime" strokeWidth={3} /> See it in under a minute
-            </span>
-          </p>
-        </div>
+          {copy}
         </div>
 
         {/* the work: live sites we built, standing on the floor */}
         <div ref={stage} className="relative mt-10 w-full max-w-[1120px] animate-[pageIn_1.2s_cubic-bezier(.16,1,.3,1)_.55s_both] pb-16 sm:mt-12 sm:pb-24 md:mt-14 md:pb-32">
-          <Showcase />
+          {show}
         </div>
       </div>
     </section>

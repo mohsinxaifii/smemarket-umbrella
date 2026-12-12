@@ -48,7 +48,7 @@ const VIDEO_SECTIONS: Section[] = [
 function useLanding() {
   const video = /^\/videostudio/.test(usePathname() || "");
   return video
-    ? { video, sections: VIDEO_SECTIONS, cta: "Get a free storyboard", ctaShort: "Free storyboard", act: () => scrollToId("brief"), wa: WA_FILM, line: <>Films that look real. <em className="accent text-lime">Made with AI.</em></> }
+    ? { video, sections: VIDEO_SECTIONS, cta: "Get a free storyboard", ctaShort: "Free storyboard", act: () => scrollToId("brief"), wa: WA_FILM, line: <>Video ads for your brand, made with <em className="accent text-lime">AI.</em></> }
     : { video, sections: WEB_SECTIONS, cta: "Design my website", ctaShort: "Design my site", act: goDesign, wa: WA_AUDIT, line: <>Websites built to <em className="accent text-lime">sell.</em></> };
 }
 
@@ -171,7 +171,7 @@ export function LandingHeader() {
           <button onClick={() => go(() => scrollToId("brief"))} style={rise(0)} className="flex items-center justify-between gap-4 rounded-[24px] bg-lime p-5 text-left text-black">
             <span>
               <span className="block text-[13px] font-semibold uppercase tracking-[0.12em] text-black/55">Start here</span>
-              <span className="mt-1.5 block text-[24px] font-medium leading-[1.1] tracking-[-0.04em]">Get your film&apos;s storyboard, free.</span>
+              <span className="mt-1.5 block text-[24px] font-medium leading-[1.1] tracking-[-0.04em]">Get your free storyboard.</span>
               <span className="mt-2 block text-[13px] text-black/60">Script and key shots, before you pay a dirham.</span>
             </span>
             <span className="grid size-11 shrink-0 place-items-center rounded-full bg-black text-lime">
@@ -190,7 +190,7 @@ export function LandingHeader() {
             <span className="flex items-center justify-between p-4">
               <span>
                 <span className="block text-[18px] font-medium tracking-[-0.03em]">Watch the film</span>
-                <span className="block text-[13px] text-white/45">The Bikaneri Kitchen, made with AI</span>
+                <span className="block text-[13px] text-white/45">A brand film made with AI</span>
               </span>
               <span className="text-[13px] tabular-nums text-white/45">2:12</span>
             </span>

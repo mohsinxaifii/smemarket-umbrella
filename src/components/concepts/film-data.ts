@@ -5,7 +5,7 @@ export const WA_FILM = waLink("Hi SMEmarket, I'd like to talk about an AI video 
 
 export const FILM_FAQ = [
   { q: "Is the storyboard really free?", a: "Yes. Tell us your brand and a producer sends the script, the key shots and the look of your film, at no cost and with no obligation. If you love it, we make the film." },
-  { q: "Will it look fake?", a: "Not when it's made properly. Every film is scripted, directed shot by shot and finished by editors: colour grade, sound design and music. Every frame of The Bikaneri Kitchen film on this page is AI." },
+  { q: "Will it look fake?", a: "No. Every film is scripted, directed shot by shot and finished by editors: colour grade, sound design and music. Every frame of the films on this page is AI." },
   { q: "Can you use our real product and logo?", a: "Yes. We work from your own product photos, packaging and logo, so what people see on screen is what they buy." },
   { q: "Can you make an AI presenter for our brand?", a: "Yes. A presenter who looks and sounds the same in every video, speaking English or Arabic, for explainers, launches, training and social." },
   { q: "Do we need to film anything?", a: "No. There's no shoot day, no crew and no location. Your part is the brief and your approvals." },

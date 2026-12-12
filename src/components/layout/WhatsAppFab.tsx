@@ -10,7 +10,7 @@ export default function WhatsAppFab() {
   const [show, setShow] = useState(false);
   const [blocked, setBlocked] = useState(false);
   const pathname = usePathname();
-  const onListing = /^\/listing\/?$/.test(pathname) || /^\/webstudio\/?$/.test(pathname); // the Web Studio landing page has its own enquiry dock
+  const onListing = /^\/listing\/?$/.test(pathname) || /^\/(webstudio|videostudio)\/?$/.test(pathname); // the landing pages have their own enquiry dock
 
   useEffect(() => {
     const on = () => setShow(window.scrollY > 500);
