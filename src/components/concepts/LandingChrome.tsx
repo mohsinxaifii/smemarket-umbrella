@@ -1,13 +1,16 @@
 "use client";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import clsx from "clsx";
-import { ArrowRight, ArrowUp, Globe, LayoutGrid, MessageCircleQuestion, Phone, Route, X } from "lucide-react";
+import { ArrowRight, ArrowUp, Clapperboard, Globe, LayoutGrid, MessageCircleQuestion, Phone, Play, Route, X } from "lucide-react";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { getLenis, scrollToId } from "@/components/layout/SmoothScroll";
 import { SITE } from "@/lib/site";
+import { WA_FILM } from "./film-data";
 import { WA_AUDIT } from "./Enquire";
 import { goDesign, openDesign } from "./DesignPreview";
+import { playFilm } from "./film-events";
 
 /**
  * Header and footer for stand-alone landing pages (the Websites page).
@@ -16,17 +19,38 @@ import { goDesign, openDesign } from "./DesignPreview";
  */
 
 /** Pages that get the landing header and footer instead of the site's. */
-export const isLanding = (path: string | null) => /^\/webstudio\/?$/.test(path || "");
+export const isLanding = (path: string | null) => /^\/(webstudio|videostudio)\/?$/.test(path || "");
 
-/** This page's sections, in the order they're read on a phone. Ids live on the section wrappers in the page. */
-const SECTIONS: { id: string; label: string; hint: string; top?: boolean }[] = [
+type Section = { id: string; label: string; hint: string; top?: boolean };
+
+/** Each page's sections, in the order they're read on a phone. Ids live on the section wrappers in the page. */
+const WEB_SECTIONS: Section[] = [
+  { id: "process", label: "How it works", hint: "Three steps, the first one free", top: true },
   { id: "work", label: "Our work", hint: "Before and after, and live sites we built", top: true },
   { id: "services", label: "What you get", hint: "New sites, redesigns, stores and custom builds", top: true },
   { id: "included", label: "What's included", hint: "Tracking, SEO, Arabic and more, as standard" },
-  { id: "process", label: "How it works", hint: "Three steps, the first one free", top: true },
   { id: "design", label: "Design my website", hint: "See your new homepage in under a minute" },
   { id: "faq", label: "FAQ", hint: "Costs, timelines and ownership", top: true },
 ];
+
+const VIDEO_SECTIONS: Section[] = [
+  { id: "film", label: "The film", hint: "Watch a brand film we made with AI", top: true },
+  { id: "formats", label: "What we make", hint: "Films, ads, reels, AI presenters and more", top: true },
+  { id: "toolkit", label: "Our toolkit", hint: "The AI tools behind every shot" },
+  { id: "process", label: "How it works", hint: "From brief to final cut", top: true },
+  { id: "storyboard", label: "Free storyboard", hint: "See your film before you pay" },
+  { id: "brief", label: "Get yours", hint: "Claim your free storyboard" },
+  { id: "faq", label: "FAQ", hint: "Realism, ownership and costs", top: true },
+];
+
+
+/** What changes between the landing pages: their sections, main action, WhatsApp opener and footer line. */
+function useLanding() {
+  const video = /^\/videostudio/.test(usePathname() || "");
+  return video
+    ? { video, sections: VIDEO_SECTIONS, cta: "Get a free storyboard", ctaShort: "Free storyboard", act: () => scrollToId("brief"), wa: WA_FILM, line: <>Films that look real. <em className="accent text-lime">Made with AI.</em></> }
+    : { video, sections: WEB_SECTIONS, cta: "Design my website", ctaShort: "Design my site", act: goDesign, wa: WA_AUDIT, line: <>Websites built to <em className="accent text-lime">sell.</em></> };
+}
 
 const toTop = () => {
   const l = getLenis();
@@ -42,6 +66,8 @@ function Mark({ onClick, className = "h-6 w-auto md:h-7" }: { onClick: () => voi
 }
 
 export function LandingHeader() {
+  const L = useLanding();
+  const SECTIONS = L.sections;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
@@ -66,7 +92,7 @@ export function LandingHeader() {
       window.removeEventListener("scroll", on);
       io.disconnect();
     };
-  }, []);
+  }, [SECTIONS]);
 
   useEffect(() => {
     const l = getLenis();
@@ -104,8 +130,8 @@ export function LandingHeader() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <button onClick={goDesign} className="group hidden h-11 items-center gap-2 rounded-full bg-lime pl-5 pr-1.5 text-[15px] font-semibold text-black transition hover:bg-white sm:flex">
-              Design my website
+            <button onClick={L.act} className="group hidden h-11 items-center gap-2 rounded-full bg-lime pl-5 pr-1.5 text-[15px] font-semibold text-black transition hover:bg-white sm:flex">
+              {L.cta}
               <span className="grid size-8 place-items-center rounded-full bg-black text-lime transition-transform group-hover:translate-x-0.5">
                 <ArrowRight className="size-4" />
               </span>
@@ -139,6 +165,40 @@ export function LandingHeader() {
         )}
       >
         <div className="container-x flex min-h-full flex-col gap-3 py-5 pb-[max(20px,env(safe-area-inset-bottom))]">
+{L.video ? (
+<>
+          {/* start here: the brief, then the film */}
+          <button onClick={() => go(() => scrollToId("brief"))} style={rise(0)} className="flex items-center justify-between gap-4 rounded-[24px] bg-lime p-5 text-left text-black">
+            <span>
+              <span className="block text-[13px] font-semibold uppercase tracking-[0.12em] text-black/55">Start here</span>
+              <span className="mt-1.5 block text-[24px] font-medium leading-[1.1] tracking-[-0.04em]">Get your film&apos;s storyboard, free.</span>
+              <span className="mt-2 block text-[13px] text-black/60">Script and key shots, before you pay a dirham.</span>
+            </span>
+            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-black text-lime">
+              <ArrowRight className="size-4" />
+            </span>
+          </button>
+          <button onClick={() => go(() => playFilm())} style={rise(1)} className="group relative overflow-hidden rounded-[24px] bg-[#111] text-left ring-1 ring-white/10">
+            <span className="relative block aspect-[16/8]">
+              <Image src="/images/film-end.jpg" alt="" fill sizes="94vw" className="object-cover transition-transform duration-700 group-active:scale-105" />
+              <span className="absolute inset-0 grid place-items-center bg-black/25">
+                <span className="grid size-14 place-items-center rounded-full bg-white/90 text-black">
+                  <Play className="ml-0.5 size-5 fill-current" />
+                </span>
+              </span>
+            </span>
+            <span className="flex items-center justify-between p-4">
+              <span>
+                <span className="block text-[18px] font-medium tracking-[-0.03em]">Watch the film</span>
+                <span className="block text-[13px] text-white/45">The Bikaneri Kitchen, made with AI</span>
+              </span>
+              <span className="text-[13px] tabular-nums text-white/45">2:12</span>
+            </span>
+          </button>
+
+</>
+) : (
+<>
           {/* start here: design my website, right in the menu */}
           <form
             onSubmit={(e) => {
@@ -191,10 +251,13 @@ export function LandingHeader() {
             </span>
           </button>
 
+</>
+)}
+
           <div className="grid grid-cols-3 gap-2" style={rise(2)}>
             {(
               [
-                ["services", LayoutGrid, "Services"],
+                [L.video ? "formats" : "services", L.video ? Clapperboard : LayoutGrid, L.video ? "Formats" : "Services"],
                 ["process", Route, "Process"],
                 ["faq", MessageCircleQuestion, "FAQ"],
               ] as const
@@ -207,7 +270,7 @@ export function LandingHeader() {
           </div>
 
           <div className="mt-auto grid grid-cols-2 gap-2 pt-2" style={rise(3)}>
-            <a href={WA_AUDIT} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center justify-center gap-2 rounded-full bg-[#25D366] text-[15px] font-semibold text-white">
+            <a href={L.wa} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center justify-center gap-2 rounded-full bg-[#25D366] text-[15px] font-semibold text-white">
               <WhatsAppIcon className="size-4" /> WhatsApp
             </a>
             <a href={SITE.phoneHref} className="flex h-12 items-center justify-center gap-2 rounded-full border border-rule-strong text-[15px] font-medium">
@@ -221,6 +284,8 @@ export function LandingHeader() {
 }
 
 export function LandingFooter() {
+  const L = useLanding();
+  const SECTIONS = L.sections;
   return (
     <footer className="relative overflow-hidden border-t border-white/10 bg-black text-white">
       <div className="container-x py-14 md:py-20">
@@ -228,14 +293,14 @@ export function LandingFooter() {
           <div>
             <Mark onClick={toTop} className="h-7 w-auto" />
             <p className="mt-5 max-w-[18ch] text-[clamp(1.7rem,3vw,2.6rem)] font-medium leading-[1.05] tracking-[-0.045em]">
-              Websites built to <em className="accent text-lime">sell.</em>
+              {L.line}
             </p>
             <div className="mt-7 grid grid-cols-2 gap-2 sm:flex sm:gap-3">
-              <button onClick={goDesign} className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-lime px-6 text-[15px] font-semibold text-black transition hover:bg-white">
-                <span className="sm:hidden">Design my site</span>
-                <span className="hidden sm:inline">Design my website</span> <ArrowRight className="size-4" />
+              <button onClick={L.act} className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-lime px-6 text-[15px] font-semibold text-black transition hover:bg-white">
+                <span className="sm:hidden">{L.ctaShort}</span>
+                <span className="hidden sm:inline">{L.cta}</span> <ArrowRight className="size-4" />
               </button>
-              <a href={WA_AUDIT} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 text-[15px] font-semibold text-white transition hover:brightness-110">
+              <a href={L.wa} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 text-[15px] font-semibold text-white transition hover:brightness-110">
                 <WhatsAppIcon className="size-4" /> WhatsApp
               </a>
             </div>

@@ -411,7 +411,7 @@ const STEPS = [
 
 export function Steps() {
   return (
-    <section id="process" className="scroll-mt-4 bg-paper pb-6 pt-16 sm:pt-24 md:pt-32">
+    <section id="process" className="scroll-mt-4 bg-paper pb-16 pt-12 sm:pb-24 sm:pt-16 md:pb-28 md:pt-20">
       <div className="container-x">
         <SplitHeading className="display mx-auto max-w-[14ch] text-center text-[clamp(2.6rem,6vw,6rem)] leading-[0.92]">Three steps. The first one&apos;s <em className="accent">free.</em></SplitHeading>
         <ol className="relative mt-8 grid gap-5 sm:mt-16 sm:gap-12 md:grid-cols-3 md:gap-8">

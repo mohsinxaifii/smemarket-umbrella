@@ -60,7 +60,12 @@ export function CtaRow({ line, sub, className = "" }: { line: string; sub?: stri
  * it steps aside while the keyboard is up so it never sits on top of a field.
  * Tablets and up: two equal pills on the right edge.
  */
-export function EnquiryDock() {
+export function EnquiryDock({
+  label = "Design my site",
+  Icon = Globe,
+  onPrimary = goDesign,
+  wa = WA_AUDIT,
+}: { label?: string; Icon?: React.ComponentType<{ className?: string }>; onPrimary?: () => void; wa?: string } = {}) {
   const [typing, setTyping] = useState(false);
   useEffect(() => {
     const field = (el: EventTarget | null) => el instanceof HTMLElement && el.matches("input:not([type=checkbox]):not([type=radio]), textarea, select, [contenteditable]");
@@ -85,14 +90,14 @@ export function EnquiryDock() {
       id="web-dock"
       className={`fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-white/10 bg-black/80 px-3 pb-[max(10px,env(safe-area-inset-bottom))] pt-2.5 backdrop-blur-xl transition-transform duration-300 md:inset-x-auto md:bottom-6 md:right-6 md:flex md:flex-col md:border-0 md:bg-transparent md:p-0 md:backdrop-blur-none ${typing ? "max-md:translate-y-full" : ""} animate-[pageIn_.8s_cubic-bezier(.16,1,.3,1)_1s_both]`}
     >
-      <a href={WA_AUDIT} target="_blank" rel="noopener noreferrer" className={`${pill} h-12 rounded-2xl bg-[#25D366] text-[15px] text-white shadow-[0_14px_34px_-10px_rgba(37,211,102,.75)] hover:brightness-110 active:scale-[.98]`}>
+      <a href={wa} target="_blank" rel="noopener noreferrer" className={`${pill} h-12 rounded-2xl bg-[#25D366] text-[15px] text-white shadow-[0_14px_34px_-10px_rgba(37,211,102,.75)] hover:brightness-110 active:scale-[.98]`}>
         <WhatsAppIcon className="size-5 shrink-0" />
         WhatsApp
       </a>
-      <button onClick={goDesign} className={`${pill} relative h-12 overflow-hidden rounded-2xl bg-lime text-[15px] font-bold text-black shadow-[0_14px_34px_-8px_rgba(212,255,63,.8)] active:scale-[.98] max-md:order-first`}>
+      <button onClick={onPrimary} className={`${pill} relative h-12 overflow-hidden rounded-2xl bg-lime text-[15px] font-bold text-black shadow-[0_14px_34px_-8px_rgba(212,255,63,.8)] active:scale-[.98] max-md:order-first`}>
         <span aria-hidden className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 animate-[ctaShine_3.2s_ease-in-out_infinite] bg-gradient-to-r from-transparent via-white/70 to-transparent" />
-        <Globe className="relative size-5 shrink-0" />
-        <span className="relative">Design my site</span>
+        <Icon className="relative size-5 shrink-0" />
+        <span className="relative">{label}</span>
       </button>
     </div>
   );

@@ -14,7 +14,21 @@ const TOPICS = ["New website", "Redesign", "Online store", "Landing pages", "Cus
  * a note only if they want one (or another part of the page drops text in).
  * Listens to the same prefill event as the shared LeadForm, so a "Get a quote" card can fill it in.
  */
-export default function AuditForm({ source }: { source: string }) {
+type FormCopy = {
+  /** The chips under "What do you need?"; the first is sent when none is picked. */
+  topics?: string[];
+  /** What they want to talk about, for the lead's message ("a new website"). */
+  subject?: string;
+  button?: string;
+  who?: string;
+  note?: string;
+  wa?: string;
+  /** The label over the website field. */
+  siteLabel?: string;
+  sitePlaceholder?: string;
+};
+
+export default function AuditForm({ source, topics = TOPICS, subject = "a new website", button = "Talk to a project lead", who = "A project lead", note: notePh = "What you sell, and what you want the site to do more of.", wa: waHref = WA_AUDIT, siteLabel = "Your website", sitePlaceholder = "yourwebsite.com" }: { source: string } & FormCopy) {
   const [picked, setPicked] = useState<string[]>([]);
   const [note, setNote] = useState(false);
   const [err, setErr] = useState<Record<string, string>>({});
@@ -23,11 +37,13 @@ export default function AuditForm({ source }: { source: string }) {
   const [first, setFirst] = useState("");
   const msg = useRef<HTMLTextAreaElement>(null);
   const site = useRef<HTMLInputElement>(null);
+  const nameRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const on = (e: Event) => {
-      const { text, topic } = (e as CustomEvent<{ text: string; topic?: string }>).detail;
-      if (topic && TOPICS.includes(topic)) setPicked((s) => (s.includes(topic) ? s : [...s, topic]));
+      const { text, topic, site: given } = (e as CustomEvent<{ text?: string; topic?: string; site?: string }>).detail;
+      if (given && site.current) site.current.value = given;
+      if (topic && topics.includes(topic)) setPicked((s) => (s.includes(topic) ? s : [...s, topic]));
       if (text) {
         setNote(true);
         requestAnimationFrame(() => {
@@ -35,11 +51,12 @@ export default function AuditForm({ source }: { source: string }) {
         });
       }
       // with a mouse, start them on the first field; on touch the keyboard would jump up mid-scroll
-      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) setTimeout(() => site.current?.focus({ preventScroll: true }), 600);
+      // (and when they already gave their site, start them on their name)
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) setTimeout(() => (given ? nameRef.current : site.current)?.focus({ preventScroll: true }), 900);
     };
     window.addEventListener("smem:prefill-marketing", on);
     return () => window.removeEventListener("smem:prefill-marketing", on);
-  }, []);
+  }, [topics]);
 
   const toggle = (t: string) => setPicked((s) => (s.includes(t) ? s.filter((x) => x !== t) : [...s, t]));
 
@@ -63,8 +80,8 @@ export default function AuditForm({ source }: { source: string }) {
       name: v("name"),
       phone: v("phone"),
       email: v("email"),
-      services: picked.length ? picked : ["New website"],
-      message: v("message") || (v("site") ? `Wants to talk about a new website for ${v("site")}` : "Wants to talk about a new website (no website yet)"),
+      services: picked.length ? picked : [topics[0]],
+      message: v("message") || (v("site") ? `Wants to talk about ${subject} for ${v("site")}` : `Wants to talk about ${subject}${subject === "a new website" ? " (no website yet)" : ""}`),
       meta: { source, ...(v("site") ? { Website: v("site") } : {}) },
       website: v("website"),
     });
@@ -85,8 +102,8 @@ export default function AuditForm({ source }: { source: string }) {
           <Check className="size-7" strokeWidth={3} />
         </span>
         <p className="display text-[36px] leading-none">You&apos;re in{first ? `, ${first}` : ""}.</p>
-        <p className="max-w-[36ch] text-[16px] leading-relaxed text-white/65">A project lead will be in touch within one business day. Want it sooner? Say hi on WhatsApp.</p>
-        <a href={WA_AUDIT} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-full bg-[#25D366] px-5 font-semibold text-white">
+        <p className="max-w-[36ch] text-[16px] leading-relaxed text-white/65">{who} will be in touch within one business day. Want it sooner? Say hi on WhatsApp.</p>
+        <a href={waHref} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-full bg-[#25D366] px-5 font-semibold text-white">
           <WhatsAppIcon className="size-5" /> WhatsApp us now
         </a>
       </div>
@@ -97,7 +114,7 @@ export default function AuditForm({ source }: { source: string }) {
   const bad = (k: string) => (err[k] ? <span className="mt-1 block text-[12.5px] text-[#ff8a6b]">{err[k]}</span> : null);
 
   return (
-    <form onSubmit={send} noValidate aria-label="Talk to a project lead" className="flex flex-col gap-4">
+    <form onSubmit={send} noValidate aria-label={button} className="flex flex-col gap-4">
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
 
       {/* what they need: one swipe row on phones, wraps from tablets up */}
@@ -105,7 +122,7 @@ export default function AuditForm({ source }: { source: string }) {
       <fieldset className="min-w-0">
         <legend className={label}>What do you need?</legend>
         <div className="-mx-6 flex gap-2 overflow-x-auto overscroll-x-contain px-6 pb-1 [scrollbar-width:none] [mask-image:linear-gradient(to_right,transparent,#000_24px,#000_calc(100%-40px),transparent)] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:[mask-image:none]">
-          {TOPICS.map((t) => {
+          {topics.map((t) => {
             const on = picked.includes(t);
             return (
               <button
@@ -126,13 +143,13 @@ export default function AuditForm({ source }: { source: string }) {
       <div className="grid gap-3.5 sm:grid-cols-2">
         <label className="block sm:col-span-2">
           <span className={label}>
-            Your website <span className="font-normal text-white/35">(if you have one)</span>
+            {siteLabel} <span className="font-normal text-white/35">(if you have one)</span>
           </span>
-          <input ref={site} name="site" type="text" inputMode="url" autoComplete="url" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="next" placeholder="yourwebsite.com" className={field} />
+          <input ref={site} name="site" type="text" inputMode="url" autoComplete="url" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="next" placeholder={sitePlaceholder} className={field} />
         </label>
         <label className="block">
           <span className={label}>Name</span>
-          <input name="name" autoComplete="name" autoCapitalize="words" enterKeyHint="next" placeholder="Your full name" aria-invalid={!!err.name} className={field} />
+          <input ref={nameRef} name="name" autoComplete="name" autoCapitalize="words" enterKeyHint="next" placeholder="Your full name" aria-invalid={!!err.name} className={field} />
           {bad("name")}
         </label>
         <label className="block">
@@ -154,7 +171,7 @@ export default function AuditForm({ source }: { source: string }) {
           <span className={label}>
             A note <span className="font-normal text-white/35">(optional)</span>
           </span>
-          <textarea ref={msg} name="message" rows={3} placeholder="What you sell, and what you want the site to do more of." className={`${field} h-auto resize-none py-3`} />
+          <textarea ref={msg} name="message" rows={3} placeholder={notePh} className={`${field} h-auto resize-none py-3`} />
         </label>
       ) : (
         <button type="button" onClick={() => setNote(true)} className="inline-flex w-fit items-center gap-1.5 text-[14px] font-medium text-white/60 transition hover:text-white">
@@ -178,7 +195,7 @@ export default function AuditForm({ source }: { source: string }) {
           <Loader2 className="size-5 animate-spin" />
         ) : (
           <>
-            <span className="relative">Talk to a project lead</span>
+            <span className="relative">{button}</span>
             <span className="relative grid size-9 place-items-center rounded-full bg-black text-lime transition-transform group-hover:translate-x-1">
               <ArrowRight className="size-4" />
             </span>
